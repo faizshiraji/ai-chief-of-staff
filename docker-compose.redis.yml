@@ -1,0 +1,22 @@
+# DEPRECATED — use main docker-compose.yml instead.
+#
+# The full Docker stack joins mime-go_laravel directly and talks to
+# laravel_redis / laravel_mysql by service name (redis / mysql).
+#
+# This tunnel is only for local (non-Docker) backend development:
+#   docker compose -f docker-compose.redis.yml up -d
+
+services:
+  redis-tunnel:
+    image: alpine/socat
+    container_name: ai-cos-redis-tunnel
+    command: tcp-listen:6379,fork,reuseaddr tcp-connect:redis:6379
+    ports:
+      - "6379:6379"
+    networks:
+      - mime-go_laravel
+    restart: unless-stopped
+
+networks:
+  mime-go_laravel:
+    external: true

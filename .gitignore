@@ -1,0 +1,12 @@
+backend/src/main/resources/application-local.properties
+backend/target/
+tokens/
+*.DS_Store
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+.env
+.docker/
+stardust_contact_v1.csv
+{backend/
+

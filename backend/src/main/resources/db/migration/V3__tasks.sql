@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS tasks (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    message_record_id BIGINT,
+    message_source VARCHAR(16),
+    title VARCHAR(512),
+    action_detail TEXT,
+    urgency VARCHAR(32),
+    status VARCHAR(32) NOT NULL DEFAULT 'PENDING',
+    delegate_contact_id BIGINT,
+    delegate_message TEXT,
+    reminder_at DATETIME(6),
+    reminder_label VARCHAR(255),
+    reminder_sent BIT(1) NOT NULL DEFAULT 0,
+    created_at DATETIME(6) NOT NULL,
+    approved_at DATETIME(6),
+    completed_at DATETIME(6),
+    KEY idx_tasks_status (status),
+    KEY idx_tasks_reminder (reminder_at, reminder_sent),
+    KEY idx_tasks_message (message_record_id, message_source)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

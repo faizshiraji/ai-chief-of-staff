@@ -1,0 +1,78 @@
+# AI Chief of Staff — Docker Compose
+#
+# Uses existing MiME Go Laravel infrastructure:
+#   - MySQL  → service `mysql` on network mime-go_laravel
+#   - Redis  → service `redis` on network mime-go_laravel
+#
+# Prerequisite: Laravel stack must be running:
+#   cd ~/Sites/MiME_Go_v2/mime-go && docker compose up -d mysql redis
+#
+# Quick start:
+#   cp .env.example .env   # set MYSQL_ROOT_PASSWORD + CLAUDE_API_KEY
+#   docker compose up -d --build
+#
+# URLs:
+#   Dashboard  → http://localhost:8082  (admin / changeme)
+#   Backend    → http://localhost:8083  (direct API)
+#   WhatsApp   → http://localhost:3001  (scan QR on first run)
+#   Swagger    → http://localhost:8082/swagger-ui.html
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-cos-backend
+    restart: unless-stopped
+    ports:
+      - "8083:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+      APP_WHATSAPP_BRIDGE_SEND_SECRET: ${BRIDGE_SEND_SECRET:-}
+      APP_SECURITY_USERNAME: ${APP_USERNAME:-admin}
+      APP_SECURITY_PASSWORD: ${APP_PASSWORD:-changeme}
+    networks:
+      - ai-cos
+      - mime-go_laravel
+
+  whatsapp-bridge:
+    build:
+      context: ./whatsapp-bridge
+      dockerfile: Dockerfile
+    container_name: ai-cos-whatsapp
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      SPRING_BOOT_URL: http://backend:8080
+      BRIDGE_SEND_SECRET: ${BRIDGE_SEND_SECRET:-}
+    volumes:
+      - whatsapp_session:/app/session
+    networks:
+      - ai-cos
+    shm_size: "2gb"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai-cos-frontend
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+    networks:
+      - ai-cos
+
+networks:
+  ai-cos:
+    driver: bridge
+  mime-go_laravel:
+    external: true
+
+volumes:
+  whatsapp_session:
