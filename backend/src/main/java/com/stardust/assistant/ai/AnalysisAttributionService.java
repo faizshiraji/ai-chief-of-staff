@@ -74,6 +74,9 @@ public class AnalysisAttributionService {
             action = "Follow up";
         }
         String detail = truncatePlain(result.getSummary(), 100);
+        if (FailedAnalysisGuard.isJunkText(detail)) {
+            detail = truncatePlain(message.getContent(), 100);
+        }
         if (misattributesSender(detail, who, sender)) {
             detail = truncatePlain(message.getContent(), 100);
         }

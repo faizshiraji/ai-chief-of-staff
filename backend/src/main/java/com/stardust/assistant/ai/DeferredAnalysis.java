@@ -6,7 +6,13 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "deferred_analysis")
+@Table(
+    name = "deferred_analysis",
+    uniqueConstraints = @UniqueConstraint(
+        name = "uk_deferred_message",
+        columnNames = {"message_record_id", "message_source"}
+    )
+)
 @Data
 public class DeferredAnalysis {
 

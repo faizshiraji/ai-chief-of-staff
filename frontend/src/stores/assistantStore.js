@@ -7,6 +7,7 @@ export const useAssistantStore = defineStore('assistant', () => {
   const messages = ref([])
   const wsConnected = ref(false)
   const health = ref({ status: '', exchangeConnected: false, exchangeAccount: '' })
+  const pipelineHealth = ref(null)
   const claude = ref({
     apiKeySet: false,
     configured: false,
@@ -41,6 +42,20 @@ export const useAssistantStore = defineStore('assistant', () => {
     enabled: false,
     passwordSet: false,
     connected: false,
+    lastError: null,
+    calendarLastSyncAt: null,
+    calendarLastError: null
+  })
+  const jira = ref({
+    siteUrl: '',
+    accountEmail: '',
+    projectKeys: '',
+    myAccountEmail: '',
+    staleDays: 3,
+    enabled: false,
+    apiTokenSet: false,
+    connected: false,
+    lastSyncAt: null,
     lastError: null
   })
   const apiStats = ref({ todayCalls: 0, todayCostUsd: 0, monthlyEstUsd: 0 })
@@ -108,6 +123,11 @@ export const useAssistantStore = defineStore('assistant', () => {
       senderMatchReason: r.senderMatchReason,
       decisionRationale: r.decisionRationale,
       delegateContactId: r.delegateContactId,
+      routedTo: r.routedTo,
+      skipReason: r.skipReason,
+      mlUrgency: r.mlUrgency,
+      mlAction: r.mlAction,
+      mlConfidence: r.mlConfidence,
       status: 'pending',
       createdAt: r.analyzedAt || r.ingestedAt,
       originalMessage: {
@@ -144,8 +164,13 @@ export const useAssistantStore = defineStore('assistant', () => {
       senderMatchReason: r.senderMatchReason,
       decisionRationale: r.decisionRationale,
       delegateContactId: r.delegateContactId,
+      routedTo: r.routedTo,
+      skipReason: r.skipReason,
+      mlUrgency: r.mlUrgency,
+      mlAction: r.mlAction,
+      mlConfidence: r.mlConfidence,
       status: 'pending',
-      createdAt: r.analyzedAt || r.ingestedAt,
+      createdAt: r.receivedAt || r.analyzedAt || r.ingestedAt,
       originalMessage: {
         source: 'whatsapp',
         senderPhone: r.senderPhone,
@@ -197,6 +222,12 @@ export const useAssistantStore = defineStore('assistant', () => {
       apiStats.value.todayCostUsd = parseFloat(res.data.costStats.todayCostUsd ?? 0)
       apiStats.value.monthlyEstUsd = parseFloat(res.data.costStats.monthlyEstUsd ?? 0)
     }
+  }
+
+  async function loadPipelineHealth() {
+    const res = await api.get('/api/admin/pipeline-health')
+    pipelineHealth.value = res.data
+    return res.data
   }
 
   async function loadCostSettings() {
@@ -299,6 +330,35 @@ export const useAssistantStore = defineStore('assistant', () => {
     return res.data
   }
 
+  async function loadJiraSettings() {
+    const res = await api.get('/api/settings/jira')
+    jira.value = { ...jira.value, ...res.data }
+  }
+
+  async function saveJiraSettings(settings) {
+    const payload = { ...settings }
+    if (!payload.apiToken) delete payload.apiToken
+    const res = await api.put('/api/settings/jira', payload)
+    jira.value = { ...jira.value, ...res.data }
+    await loadHealth()
+  }
+
+  async function testJiraConnection(settings) {
+    const payload = { ...settings }
+    if (!payload.apiToken) delete payload.apiToken
+    const res = await api.post('/api/settings/jira/test', payload)
+    await loadJiraSettings()
+    await loadHealth()
+    return res.data
+  }
+
+  async function syncJira() {
+    const res = await api.post('/api/settings/jira/sync')
+    await loadJiraSettings()
+    await loadTasks()
+    return res.data
+  }
+
   function connectWebSocket() {
     if (stompClient?.active) return
 
@@ -383,8 +443,8 @@ export const useAssistantStore = defineStore('assistant', () => {
   }
 
   async function loadTasks() {
-    const res = await api.get('/api/tasks')
-    tasks.value = res.data
+    const res = await api.get('/api/tasks', { params: { page: 0, size: 500 } })
+    tasks.value = res.data.items || res.data
     syncTaskStatusToMessages()
   }
 
@@ -441,8 +501,9 @@ export const useAssistantStore = defineStore('assistant', () => {
     await loadTasks()
   }
 
-  async function completeTask(taskId) {
-    await api.post(`/api/tasks/${taskId}/complete`)
+  async function completeTask(taskId, outcome = null) {
+    const body = outcome && String(outcome).trim() ? { outcome: String(outcome).trim() } : {}
+    await api.post(`/api/tasks/${taskId}/complete`, body)
     await loadTasks()
   }
 
@@ -453,10 +514,9 @@ export const useAssistantStore = defineStore('assistant', () => {
 
   const sortedMessages = computed(() =>
     [...filteredMessages.value].sort((a, b) => {
-      const order = { HIGH: 0, MEDIUM: 1, LOW: 2 }
-      const urgencyDiff = (order[a.urgency] ?? 3) - (order[b.urgency] ?? 3)
-      if (urgencyDiff !== 0) return urgencyDiff
-      return new Date(b.createdAt) - new Date(a.createdAt)
+      const aTime = a.originalMessage?.receivedAt || a.createdAt
+      const bTime = b.originalMessage?.receivedAt || b.createdAt
+      return new Date(bTime) - new Date(aTime)
     })
   )
 
@@ -464,18 +524,64 @@ export const useAssistantStore = defineStore('assistant', () => {
     messages.value.filter(m => m.status === 'pending').length
   )
 
+  async function loadTeamFollowUpRoster(groupType) {
+    const res = await api.get('/api/team-follow-ups/roster', {
+      params: groupType ? { groupType } : {}
+    })
+    return res.data
+  }
+
+  async function addTeamRosterMember(contactId, groupType) {
+    const res = await api.post('/api/team-follow-ups/roster', { contactId, groupType })
+    return res.data
+  }
+
+  async function removeTeamRosterMember(id) {
+    await api.delete(`/api/team-follow-ups/roster/${id}`)
+  }
+
+  async function loadTeamFollowUpItems(status = 'OPEN', groupType) {
+    const res = await api.get('/api/team-follow-ups/items', {
+      params: { status, ...(groupType ? { groupType } : {}) }
+    })
+    return res.data
+  }
+
+  async function createTeamFollowUpItem(payload) {
+    const res = await api.post('/api/team-follow-ups/items', payload)
+    return res.data
+  }
+
+  async function markTeamFollowUpDone(id) {
+    const res = await api.post(`/api/team-follow-ups/items/${id}/done`)
+    return res.data
+  }
+
+  async function deleteTeamFollowUpItem(id) {
+    await api.delete(`/api/team-follow-ups/items/${id}`)
+  }
+
+  async function updateCalendarNotes(id, { agenda, minutes }) {
+    const res = await api.patch(`/api/calendar/${id}/notes`, { agenda, minutes })
+    return res.data
+  }
+
   return {
-    messages, wsConnected, health, exchange, claude, fcm, costSettings, costStats, reliability,
+    messages, wsConnected, health, pipelineHealth, exchange, jira, claude, fcm, costSettings, costStats, reliability,
     apiStats, messageStats, analytics,
     contacts, tasks,
     loading, refreshing, error, sourceFilter,
     sortedMessages, filteredMessages, pendingCount,
-    bootstrap, loadHealth, loadExchangeSettings, loadClaudeSettings, saveClaudeSettings, testClaudeConnection,
+    bootstrap, loadHealth, loadPipelineHealth, loadExchangeSettings, loadClaudeSettings, saveClaudeSettings, testClaudeConnection,
     loadFcmSettings, saveFcmSettings, testFcmConnection,
+    loadJiraSettings, saveJiraSettings, testJiraConnection, syncJira,
     loadCostSettings, saveCostSettings, loadReliabilitySettings, saveReliabilitySettings,
     loadStoredMessages, saveExchangeSettings, testExchangeConnection,
     loadContacts, createContact, updateContact, deleteContact,
     loadTasks, approveTaskById, dismissTask, completeTask,
+    loadTeamFollowUpRoster, addTeamRosterMember, removeTeamRosterMember,
+    loadTeamFollowUpItems, createTeamFollowUpItem, markTeamFollowUpDone, deleteTeamFollowUpItem,
+    updateCalendarNotes,
     connectWebSocket, disconnectWebSocket,
     approveTask, dismissMessage
   }

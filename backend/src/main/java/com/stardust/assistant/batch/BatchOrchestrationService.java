@@ -1,5 +1,6 @@
 package com.stardust.assistant.batch;
 
+import com.stardust.assistant.ai.AnalysisStatus;
 import com.stardust.assistant.ai.ContentExtractService;
 import com.stardust.assistant.ai.DeferredAnalysis;
 import com.stardust.assistant.ai.DeferredAnalysisRepository;
@@ -10,7 +11,6 @@ import com.stardust.assistant.cache.ContactListCacheService;
 import com.stardust.assistant.contact.Contact;
 import com.stardust.assistant.contact.ContactRepository;
 import com.stardust.assistant.connector.MessageProcessor;
-import com.stardust.assistant.dto.AiAnalysisResult;
 import com.stardust.assistant.dto.IncomingMessage;
 import com.stardust.assistant.intelligence.SenderIntelligenceService;
 import com.stardust.assistant.memory.ContactMemoryService;
@@ -27,18 +27,10 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class BatchOrchestrationService {
-
-    private static final Set<String> REPROCESS_STATUSES = Set.of(
-        "PENDING", "PENDING_DEFERRED", "API_ERROR", "API_KEY_MISSING", "COST_LIMIT",
-        "AI_PAUSED", "PARSE_ERROR", "FALLBACK"
-    );
 
     private final DeferredAnalysisRepository deferredRepository;
     private final DeferredAnalysisService deferredAnalysisService;
@@ -187,8 +179,7 @@ public class BatchOrchestrationService {
     private boolean shouldReprocess(String status, boolean reanalyzeAll) {
         if (reanalyzeAll) return true;
         if (status == null || status.isBlank()) return true;
-        if (REPROCESS_STATUSES.contains(status.toUpperCase(Locale.ROOT))) return true;
-        return status.toUpperCase(Locale.ROOT).startsWith("API_ERROR");
+        return AnalysisStatus.isReprocessCandidate(status);
     }
 
     private IncomingMessage prepareForAnalysis(IncomingMessage message) {

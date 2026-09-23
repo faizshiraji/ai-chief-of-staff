@@ -52,7 +52,8 @@
         v-for="msg in store.sortedMessages"
         :key="msg.id"
         class="msg-card"
-        :class="[`urgency-${(msg.urgency || 'medium').toLowerCase()}`, msg.status]"
+        :class="[`urgency-${(msg.urgency || 'medium').toLowerCase()}`, msg.status, { selected: selectedId === msg.id }]"
+        :data-message-id="msg.id"
         @click="selectedId = selectedId === msg.id ? null : msg.id"
       >
         <div class="msg-header">
@@ -73,6 +74,10 @@
           <span class="urgency-tag" :class="`u-${(msg.urgency || 'medium').toLowerCase()}`">
             {{ msg.urgency || 'MEDIUM' }}
           </span>
+          <span v-if="msg.routedTo === 'RULE_SKIP'" class="skip-badge" title="Skipped by rule">
+            skipped by rule{{ msg.skipReason ? ': ' + msg.skipReason : '' }}
+          </span>
+          <span v-else-if="msg.routedTo === 'ML'" class="ml-badge" title="ML routed">ML</span>
         </div>
 
         <div class="msg-preview">{{ previewText(msg) }}</div>
@@ -155,6 +160,12 @@
               <div class="ai-label">Draft reply</div>
               <div class="draft-text">{{ msg.draftReply }}</div>
             </div>
+            <div v-else class="draft-reply">
+              <button class="btn-outline" :disabled="draftBusyId === msg.id" @click.stop="generateDraft(msg)">
+                <i class="ti ti-pencil"></i>
+                {{ draftBusyId === msg.id ? 'Generating…' : 'Draft reply' }}
+              </button>
+            </div>
 
             <div v-if="delegationDrafts(msg).length" class="delegate-drafts">
               <div class="ai-label">Delegation drafts <span class="draft-hint">(never sent automatically)</span></div>
@@ -184,6 +195,15 @@
             </div>
 
             <div class="quick-actions">
+              <button
+                v-if="msg.routedTo === 'RULE_SKIP'"
+                class="btn-primary"
+                :disabled="forceBusyId === msg.id"
+                @click.stop="forceAnalyze(msg)"
+              >
+                <i class="ti ti-brain"></i>
+                {{ forceBusyId === msg.id ? 'Analyzing…' : 'Send to full analysis' }}
+              </button>
               <button class="btn-outline" @click.stop="openNoteModal(msg)">
                 <i class="ti ti-note"></i> Add note
               </button>
@@ -225,15 +245,13 @@
       <div class="modal">
         <h2>Add note from message</h2>
         <form @submit.prevent="saveNote">
-          <label>
-            <span>Attach to contact (optional)</span>
-            <select v-model="noteModal.form.contactId">
-              <option :value="null">None</option>
-              <option v-for="c in sortedContacts" :key="c.id" :value="c.id">
-                {{ c.name }} (P{{ c.priority }})
-              </option>
-            </select>
-          </label>
+          <ContactSearchSelect
+            v-model="noteModal.form.contactId"
+            :contacts="sortedContacts"
+            label="Attach to contact (optional)"
+            placeholder="Search name, role, email, phone…"
+            :show-all-on-focus="true"
+          />
           <label><span>Title (optional)</span><input v-model="noteModal.form.title" placeholder="Meeting follow-up…" /></label>
           <label>
             <span>Instructions / discussion *</span>
@@ -255,13 +273,8 @@
           <label><span>Start *</span><input v-model="calendarModal.form.startAt" type="datetime-local" required /></label>
           <label><span>End</span><input v-model="calendarModal.form.endAt" type="datetime-local" /></label>
           <label><span>Location</span><input v-model="calendarModal.form.location" placeholder="Office / Zoom" /></label>
-          <label>
-            <span>Contact (optional)</span>
-            <select v-model="calendarModal.form.contactId">
-              <option :value="null">None</option>
-              <option v-for="c in sortedContacts" :key="c.id" :value="c.id">{{ c.name }}</option>
-            </select>
-          </label>
+          <AttendeePicker v-model="calendarModal.form.attendees" :contacts="store.contacts" />
+          <p v-if="calendarModal.error" class="save-error">{{ calendarModal.error }}</p>
           <label><span>Reminder (minutes before)</span><input v-model.number="calendarModal.form.reminderMinutes" type="number" min="0" /></label>
           <label><span>Description</span><textarea v-model="calendarModal.form.description" rows="4" /></label>
           <div class="modal-actions">
@@ -288,15 +301,54 @@
 </template>
 
 <script setup>
-import { ref, computed, reactive, onMounted, watch } from 'vue'
+import { ref, computed, reactive, onMounted, watch, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 import api from '@/api/client'
 import { useAssistantStore } from '@/stores/assistantStore'
+import AttendeePicker from '@/components/AttendeePicker.vue'
+import ContactSearchSelect from '@/components/ContactSearchSelect.vue'
+import { formatDateTime } from '@/utils/datetime'
 
 const store = useAssistantStore()
+const route = useRoute()
 const selectedId = ref(null)
+const forceBusyId = ref(null)
+const draftBusyId = ref(null)
 const messageDrafts = reactive({})
 const draftEdits = reactive({})
 const sendConfirm = reactive({ open: false, draft: null, kind: null, msg: null })
+
+async function forceAnalyze(msg) {
+  if (!msg?.recordId) return
+  const source = msg.originalMessage?.source === 'whatsapp' ? 'WA' : 'EMAIL'
+  forceBusyId.value = msg.id
+  try {
+    await api.post('/api/admin/force-analyze', null, {
+      params: { source, id: msg.recordId },
+      timeout: 3 * 60 * 1000
+    })
+    await store.loadStoredMessages()
+  } catch (e) {
+    window.alert(e.response?.data?.message || e.message || 'Force analyze failed')
+  } finally {
+    forceBusyId.value = null
+  }
+}
+
+async function generateDraft(msg) {
+  if (!msg?.recordId) return
+  const source = msg.originalMessage?.source === 'whatsapp' ? 'WA' : 'EMAIL'
+  draftBusyId.value = msg.id
+  try {
+    await api.post('/api/drafts/generate', null, { params: { source, id: msg.recordId } })
+    await store.loadStoredMessages()
+    await loadDraftsForMessage(msg)
+  } catch (e) {
+    window.alert(e.response?.data?.message || e.message || 'Draft generation failed')
+  } finally {
+    draftBusyId.value = null
+  }
+}
 
 const noteModal = reactive({
   open: false,
@@ -307,13 +359,14 @@ const noteModal = reactive({
 const calendarModal = reactive({
   open: false,
   message: null,
+  error: '',
   form: {
     title: '',
     description: '',
     location: '',
     startAt: '',
     endAt: '',
-    contactId: null,
+    attendees: [],
     reminderMinutes: 30
   }
 })
@@ -328,8 +381,26 @@ watch(selectedId, async (id) => {
   if (msg?.recordId) await loadDraftsForMessage(msg)
 })
 
-onMounted(() => {
+async function applyMessageFromQuery() {
+  const messageId = route.query.message
+  if (!messageId || typeof messageId !== 'string') return
+  const msg = store.sortedMessages.find(m => m.id === messageId)
+  if (!msg) return
+  selectedId.value = messageId
+  if (msg.recordId) await loadDraftsForMessage(msg)
+  await nextTick()
+  const el = document.querySelector(`[data-message-id="${messageId}"]`)
+  el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
+watch(() => route.query.message, async () => {
+  await applyMessageFromQuery()
+})
+
+onMounted(async () => {
   if (!store.contacts.length) store.loadContacts()
+  if (!store.messages.length) await store.loadStoredMessages()
+  await applyMessageFromQuery()
 })
 
 function messageSourceParam(msg) {
@@ -430,9 +501,7 @@ function previewText(msg) {
 
 function formatTime(date) {
   if (!date) return ''
-  return new Date(date).toLocaleString('en-BD', {
-    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-  })
+  return formatDateTime(date, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
 }
 
 function formatMatchReason(reason) {
@@ -520,8 +589,12 @@ function openCalendarModal(msg) {
   calendarModal.form.location = ''
   calendarModal.form.startAt = startAt
   calendarModal.form.endAt = defaultEndAt(startAt)
-  calendarModal.form.contactId = msg.contactId || null
+  const linked = store.contacts.find(c => c.id === msg.contactId)
+  calendarModal.form.attendees = msg.contactId
+    ? [{ contactId: msg.contactId, priority: linked?.priority || 3 }]
+    : []
   calendarModal.form.reminderMinutes = msg.reminderMinutes || 30
+  calendarModal.error = ''
   calendarModal.open = true
 }
 
@@ -539,6 +612,7 @@ async function saveNote() {
 }
 
 async function saveCalendarEvent() {
+  calendarModal.error = ''
   const startAt = calendarModal.form.startAt.length === 16
     ? `${calendarModal.form.startAt}:00`
     : calendarModal.form.startAt
@@ -546,18 +620,25 @@ async function saveCalendarEvent() {
     ? (calendarModal.form.endAt.length === 16 ? `${calendarModal.form.endAt}:00` : calendarModal.form.endAt)
     : null
 
-  await api.post('/api/calendar', {
-    title: calendarModal.form.title,
-    description: calendarModal.form.description || null,
-    location: calendarModal.form.location || null,
-    startAt,
-    endAt,
-    allDay: false,
-    eventType: 'MEETING',
-    contactId: calendarModal.form.contactId,
-    reminderMinutes: calendarModal.form.reminderMinutes || null
-  })
-  calendarModal.open = false
+  try {
+    await api.post('/api/calendar', {
+      title: calendarModal.form.title,
+      description: calendarModal.form.description || null,
+      location: calendarModal.form.location || null,
+      startAt,
+      endAt,
+      allDay: false,
+      eventType: 'MEETING',
+      attendees: calendarModal.form.attendees.map(a => ({
+        contactId: Number(a.contactId),
+        priority: Number(a.priority)
+      })),
+      reminderMinutes: calendarModal.form.reminderMinutes ?? null
+    })
+    calendarModal.open = false
+  } catch (err) {
+    calendarModal.error = err.response?.data?.message || err.message || 'Could not save calendar event.'
+  }
 }
 </script>
 
@@ -622,6 +703,7 @@ async function saveCalendarEvent() {
   transition: box-shadow 0.15s;
 }
 .msg-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.msg-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .msg-card.dismissed { opacity: 0.55; }
 .msg-card.approved { border-left: 3px solid #22c55e; }
 
@@ -642,8 +724,29 @@ async function saveCalendarEvent() {
 }
 .msg-time { font-size: 0.8rem; color: var(--muted); }
 .urgency-tag {
-  font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem;
-  border-radius: 4px; text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.skip-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+  margin-left: 0.35rem;
+}
+.ml-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  background: #e0e7ff;
+  color: #3730a3;
+  margin-left: 0.35rem;
 }
 .u-high { background: #fef2f2; color: #dc2626; }
 .u-medium { background: #eff6ff; color: #2563eb; }
@@ -716,6 +819,7 @@ async function saveCalendarEvent() {
 .modal input, .modal select, .modal textarea { padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; }
 .modal textarea { resize: vertical; }
 .modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
+.save-error { margin: 0 0 0.75rem; color: #dc2626; font-size: 0.85rem; }
 .status-approved { color: #16a34a; font-size: 0.9rem; display: flex; align-items: center; gap: 0.35rem; }
 
 .empty-state {

@@ -11,5 +11,7 @@ public class ActionCenterDto {
     private List<ActionItemDto> waitingOnOthers;
     private List<ActionItemDto> dueReminders;
     private List<ActionItemDto> weekMeetings;
+    private List<ActionItemDto> teamJiraFollowUps;
+    private List<ActionItemDto> teamFollowUps;
     private Map<String, Integer> counts;
 }

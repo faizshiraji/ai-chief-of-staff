@@ -73,6 +73,7 @@ public class ClaudeSettingsService {
         dto.setSonnetPriorityThreshold(runtime.getSonnetPriorityThreshold());
         dto.setEnabled(runtime.isEnabled());
         dto.setConfigured(runtime.isConfigured());
+        dto.setRegisterModel(s.getRegisterModel());
         return dto;
     }
 
@@ -93,6 +94,9 @@ public class ClaudeSettingsService {
         }
         if (request.getSonnetModel() != null && !request.getSonnetModel().isBlank()) {
             s.setSonnetModel(request.getSonnetModel().trim());
+        }
+        if (request.getRegisterModel() != null) {
+            s.setRegisterModel(request.getRegisterModel().isBlank() ? null : request.getRegisterModel().trim());
         }
         if (request.getSonnetPriorityThreshold() != null) {
             s.setSonnetPriorityThreshold(request.getSonnetPriorityThreshold());

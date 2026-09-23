@@ -11,4 +11,5 @@ public class ClaudeSettingsRequest {
     private String sonnetModel;
     private Integer sonnetPriorityThreshold;
     private Boolean enabled;
+    private String registerModel;
 }

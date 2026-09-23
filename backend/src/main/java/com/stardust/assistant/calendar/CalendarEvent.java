@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "calendar_events")
@@ -21,6 +23,14 @@ public class CalendarEvent {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String agenda;
+
+    @Lob
+    @Column(columnDefinition = "TEXT")
+    private String minutes;
+
     private String location;
 
     @Column(nullable = false)
@@ -35,7 +45,18 @@ public class CalendarEvent {
     @Column(nullable = false)
     private CalendarEventType eventType = CalendarEventType.MEETING;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private CalendarEventSource source = CalendarEventSource.MANUAL;
+
+    private String externalId;
+
+    private String mailboxEmail;
+
     private Long contactId;
+
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<CalendarEventAttendee> attendees = new ArrayList<>();
 
     private Integer reminderMinutes;
 
@@ -55,5 +76,18 @@ public class CalendarEvent {
     @PreUpdate
     void preUpdate() {
         updatedAt = LocalDateTime.now();
+    }
+
+    public boolean includesContact(Long id) {
+        if (id == null) {
+            return false;
+        }
+        if (id.equals(contactId)) {
+            return true;
+        }
+        if (attendees == null) {
+            return false;
+        }
+        return attendees.stream().anyMatch(a -> id.equals(a.getContactId()));
     }
 }

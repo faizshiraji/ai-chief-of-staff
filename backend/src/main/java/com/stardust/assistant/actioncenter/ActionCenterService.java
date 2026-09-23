@@ -4,6 +4,7 @@ import com.stardust.assistant.calendar.CalendarEvent;
 import com.stardust.assistant.calendar.CalendarEventRepository;
 import com.stardust.assistant.calendar.CalendarEventType;
 import com.stardust.assistant.contact.Contact;
+import com.stardust.assistant.connector.jira.JiraFollowUpService;
 import com.stardust.assistant.contact.ContactRepository;
 import com.stardust.assistant.message.EmailMessageRecord;
 import com.stardust.assistant.message.EmailMessageRepository;
@@ -11,6 +12,7 @@ import com.stardust.assistant.message.WhatsAppMessageRecord;
 import com.stardust.assistant.message.WhatsAppMessageRepository;
 import com.stardust.assistant.task.Task;
 import com.stardust.assistant.task.TaskRepository;
+import com.stardust.assistant.teamfollowup.TeamFollowUpService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -35,6 +37,8 @@ public class ActionCenterService {
     private final EmailMessageRepository emailMessageRepository;
     private final WhatsAppMessageRepository whatsAppMessageRepository;
     private final ContactRepository contactRepository;
+    private final JiraFollowUpService jiraFollowUpService;
+    private final TeamFollowUpService teamFollowUpService;
 
     public ActionCenterDto build() {
         ActionCenterDto dto = new ActionCenterDto();
@@ -42,12 +46,16 @@ public class ActionCenterService {
         dto.setWaitingOnOthers(buildWaitingOnOthers());
         dto.setDueReminders(buildDueReminders());
         dto.setWeekMeetings(buildWeekMeetings());
+        dto.setTeamJiraFollowUps(jiraFollowUpService.buildActionItems());
+        dto.setTeamFollowUps(teamFollowUpService.buildActionItems());
 
         Map<String, Integer> counts = new LinkedHashMap<>();
         counts.put("needsDecisionToday", dto.getNeedsDecisionToday().size());
         counts.put("waitingOnOthers", dto.getWaitingOnOthers().size());
         counts.put("dueReminders", dto.getDueReminders().size());
         counts.put("weekMeetings", dto.getWeekMeetings().size());
+        counts.put("teamJiraFollowUps", dto.getTeamJiraFollowUps().size());
+        counts.put("teamFollowUps", dto.getTeamFollowUps().size());
         dto.setCounts(counts);
         return dto;
     }
@@ -142,6 +150,8 @@ public class ActionCenterService {
             item.setTimestamp(t.getReminderAt());
             items.add(item);
         }
+
+        items.addAll(teamFollowUpService.buildDueReminderItems());
         return items;
     }
 

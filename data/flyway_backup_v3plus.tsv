@@ -1,0 +1,11 @@
+installed_rank	version	description	type	script	checksum	installed_by	installed_on	execution_time	success
+3	3	tasks	SQL	V3__tasks.sql	1606309457	root	2026-06-05 13:31:22	26	1
+4	4	device tokens and deferred	SQL	V4__device_tokens_and_deferred.sql	1470836490	root	2026-06-05 13:31:22	40	1
+5	5	notes	SQL	V5__notes.sql	1940525503	root	2026-06-05 13:31:22	25	1
+6	6	calendar events	SQL	V6__calendar_events.sql	-1353864094	root	2026-06-05 13:31:22	24	1
+7	7	task calendar link	SQL	V7__task_calendar_link.sql	540259073	root	2026-06-05 13:31:22	36	1
+8	8	memory and profiles	SQL	V8__memory_and_profiles.sql	-752385652	root	2026-06-05 13:31:22	68	1
+9	9	outbound drafts	SQL	V9__outbound_drafts.sql	-26373020	root	2026-06-05 13:31:22	60	1
+10	10	integration settings	SQL	V10__integration_settings.sql	1209163672	root	2026-06-05 13:31:22	33	1
+11	11	tier5 tier6	SQL	V11__tier5_tier6.sql	-1728075716	root	2026-06-05 13:31:23	133	1
+12	12	sender attribution	SQL	V12__sender_attribution.sql	1361558185	root	2026-06-05 13:31:23	115	1

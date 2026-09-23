@@ -40,6 +40,9 @@ public class ExchangeSettings {
     private LocalDateTime lastSuccessAt;
     private String lastError;
 
+    private LocalDateTime calendarLastSyncAt;
+    private String calendarLastError;
+
     public String loginUsername() {
         if (username != null && !username.isBlank()) return username;
         return email;

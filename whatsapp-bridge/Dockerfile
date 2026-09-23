@@ -27,6 +27,8 @@ ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
+COPY patch-wwebjs.js ./
+RUN node patch-wwebjs.js
 COPY index.js docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh && mkdir -p session && chown -R node:node /app
 USER node

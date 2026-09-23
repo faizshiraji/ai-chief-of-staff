@@ -8,6 +8,8 @@ import com.stardust.assistant.note.Note;
 import com.stardust.assistant.note.NoteRepository;
 import com.stardust.assistant.task.Task;
 import com.stardust.assistant.task.TaskRepository;
+import com.stardust.assistant.task.TaskUpdate;
+import com.stardust.assistant.task.TaskUpdateRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -28,8 +30,14 @@ public class AnalysisContextService {
     private final NoteRepository noteRepository;
     private final CalendarEventRepository calendarEventRepository;
     private final TaskRepository taskRepository;
+    private final TaskUpdateRepository taskUpdateRepository;
 
     public String buildContext(Contact sender, Long messageRecordId, String messageSource) {
+        return buildContext(sender, null, messageRecordId, messageSource);
+    }
+
+    public String buildContext(Contact sender, String senderDisplayName,
+                               Long messageRecordId, String messageSource) {
         List<String> sections = new ArrayList<>();
 
         String notes = buildNotesSection(sender, messageRecordId, messageSource);
@@ -47,6 +55,11 @@ public class AnalysisContextService {
             sections.add("Open pending tasks:\n" + tasks);
         }
 
+        String handled = buildHandledTasksSection(sender, senderDisplayName);
+        if (!handled.isBlank()) {
+            sections.add("User already closed these (dismissed/completed — do NOT re-open unless genuinely new):\n" + handled);
+        }
+
         return sections.isEmpty() ? "" : "\n\n" + String.join("\n\n", sections) + "\n";
     }
 
@@ -62,6 +75,11 @@ public class AnalysisContextService {
         }
 
         if (sender != null) {
+            if (sender.getAnalysisNotes() != null && !sender.getAnalysisNotes().isBlank()) {
+                String profile = sender.getAnalysisNotes().trim();
+                if (profile.length() > 500) profile = profile.substring(0, 500) + "...";
+                lines.add("- [Contact profile] " + profile);
+            }
             for (Note n : noteRepository.findByContactIdOrderByCreatedAtDesc(sender.getId(), PageRequest.of(0, 3))) {
                 String line = formatNote(n);
                 if (!lines.contains(line)) lines.add(line);
@@ -84,9 +102,7 @@ public class AnalysisContextService {
         List<String> lines = new ArrayList<>();
 
         for (CalendarEvent e : events) {
-            boolean include = sender == null
-                || e.getContactId() == null
-                || e.getContactId().equals(sender.getId());
+            boolean include = sender == null || e.includesContact(sender.getId());
             if (!include) continue;
 
             String time = e.isAllDay()
@@ -98,6 +114,57 @@ public class AnalysisContextService {
         }
 
         return String.join("\n", lines);
+    }
+
+    private String buildHandledTasksSection(Contact sender, String senderDisplayName) {
+        List<String> lines = new ArrayList<>();
+        List<String> statuses = List.of("DISMISSED", "COMPLETED");
+
+        if (sender != null && sender.getId() != null) {
+            for (Task t : taskRepository.findBySourceContactIdAndStatusInOrderByCreatedAtDesc(
+                sender.getId(), statuses, PageRequest.of(0, 5))) {
+                lines.add(formatHandledTask(t));
+            }
+        }
+
+        String name = sender != null && sender.getName() != null && !sender.getName().isBlank()
+            ? sender.getName()
+            : senderDisplayName;
+        if (name != null && !name.isBlank()) {
+            for (Task t : taskRepository.findBySourceSenderNameIgnoreCaseAndStatusInOrderByCreatedAtDesc(
+                name, statuses, PageRequest.of(0, 5))) {
+                String line = formatHandledTask(t);
+                if (!lines.contains(line)) lines.add(line);
+            }
+        }
+
+        return String.join("\n", lines);
+    }
+
+    private String formatHandledTask(Task t) {
+        String who = t.getSourceSenderName() != null ? t.getSourceSenderName() : "Unknown";
+        String label = t.getSummaryBn() != null && !t.getSummaryBn().isBlank()
+            ? t.getSummaryBn()
+            : (t.getTitle() != null ? t.getTitle() : t.getSummary());
+        StringBuilder line = new StringBuilder("- [")
+            .append(t.getStatus())
+            .append("] ")
+            .append(who)
+            .append(": ")
+            .append(truncate(label, 100));
+        if (t.getOutcomeSummary() != null && !t.getOutcomeSummary().isBlank()) {
+            line.append(" | Outcome: ").append(truncate(t.getOutcomeSummary(), 120));
+        } else {
+            List<TaskUpdate> updates = taskUpdateRepository.findByTaskIdOrderByCreatedAtDesc(t.getId());
+            for (TaskUpdate update : updates) {
+                if (update.getContent() != null && !update.getContent().isBlank()) {
+                    line.append(" | ").append(update.getUpdateType()).append(": ")
+                        .append(truncate(update.getContent(), 120));
+                    break;
+                }
+            }
+        }
+        return line.toString();
     }
 
     private String buildPendingTasksSection() {

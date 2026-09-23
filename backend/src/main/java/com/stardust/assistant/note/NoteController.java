@@ -43,21 +43,41 @@ public class NoteController {
         Note note = new Note();
         map(note, request);
         Note saved = noteRepository.save(note);
-        if (saved.getContactId() != null) {
-            cache.evict("memory:brief:" + saved.getContactId());
-            cache.evictPrefix("context:dynamic:" + saved.getContactId());
-            contactMemoryService.refreshBrief(saved.getContactId());
-        }
+        refreshContactContext(saved.getContactId());
+        return saved;
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Update note")
+    public Note update(@PathVariable Long id, @RequestBody NoteRequest request) {
+        validate(request);
+        Note note = noteRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Note not found"));
+        Long previousContactId = note.getContactId();
+        map(note, request);
+        Note saved = noteRepository.save(note);
+        refreshContactContext(previousContactId);
+        refreshContactContext(saved.getContactId());
         return saved;
     }
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete note")
     public void delete(@PathVariable Long id) {
-        if (!noteRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Note not found");
+        Note note = noteRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Note not found"));
+        Long contactId = note.getContactId();
+        noteRepository.delete(note);
+        refreshContactContext(contactId);
+    }
+
+    private void refreshContactContext(Long contactId) {
+        if (contactId == null) {
+            return;
         }
-        noteRepository.deleteById(id);
+        cache.evict("memory:brief:" + contactId);
+        cache.evictPrefix("context:dynamic:" + contactId);
+        contactMemoryService.refreshBrief(contactId);
     }
 
     private void validate(NoteRequest request) {

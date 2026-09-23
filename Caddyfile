@@ -1,0 +1,36 @@
+aichief.seltechteam.online {
+	encode gzip zstd
+
+	@backend path /api/* /ws /ws/* /swagger-ui.html /swagger-ui/* /v3/api-docs /v3/api-docs/*
+	@whatsapp path /whatsapp /whatsapp/*
+
+	handle @whatsapp {
+		uri strip_prefix /whatsapp
+		reverse_proxy whatsapp-bridge:3000 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	handle @backend {
+		reverse_proxy backend:8080 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Forwarded-Proto {scheme}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:80 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Forwarded-Proto {scheme}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+}

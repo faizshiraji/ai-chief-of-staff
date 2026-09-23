@@ -14,6 +14,12 @@ import OutboxView from '@/views/OutboxView.vue'
 import ActionCenterView from '@/views/ActionCenterView.vue'
 import AuditView from '@/views/AuditView.vue'
 import BatchView from '@/views/BatchView.vue'
+import RegisterView from '@/views/RegisterView.vue'
+import JiraLayout from '@/views/JiraLayout.vue'
+import JiraView from '@/views/JiraView.vue'
+import JiraDoneView from '@/views/JiraDoneView.vue'
+import JiraWeeklyReportView from '@/views/JiraWeeklyReportView.vue'
+import JiraPersonProjectsView from '@/views/JiraPersonProjectsView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -33,12 +39,25 @@ const router = createRouter({
         { path: 'action-center', name: 'action-center', component: ActionCenterView, meta: { title: 'Action Center' } },
         { path: 'inbox', name: 'inbox', component: InboxView, meta: { title: 'Inbox' } },
         { path: 'tasks', name: 'tasks', component: TasksView, meta: { title: 'Tasks' } },
+        {
+          path: 'jira',
+          component: JiraLayout,
+          meta: { title: 'Jira' },
+          children: [
+            { path: '', redirect: '/jira/issues' },
+            { path: 'issues', name: 'jira-issues', component: JiraView, meta: { title: 'Jira · Issues' } },
+            { path: 'done', name: 'jira-done', component: JiraDoneView, meta: { title: 'Jira · Done chart' } },
+            { path: 'weekly', name: 'jira-weekly', component: JiraWeeklyReportView, meta: { title: 'Jira · Weekly report' } },
+            { path: 'person', name: 'jira-person', component: JiraPersonProjectsView, meta: { title: 'Jira · Person projects' } }
+          ]
+        },
         { path: 'contacts', name: 'contacts', component: ContactsView, meta: { title: 'Contacts' } },
         { path: 'notes', name: 'notes', component: NotesView, meta: { title: 'Notes' } },
         { path: 'calendar', name: 'calendar', component: CalendarView, meta: { title: 'Calendar' } },
         { path: 'analytics', name: 'analytics', component: AnalyticsView, meta: { title: 'Analytics' } },
         { path: 'audit', name: 'audit', component: AuditView, meta: { title: 'Audit Log' } },
         { path: 'batch', name: 'batch', component: BatchView, meta: { title: 'Batch Process' } },
+        { path: 'register', name: 'register', component: RegisterView, meta: { title: 'Project Register' } },
         { path: 'connections', name: 'connections', component: ConnectionsView, meta: { title: 'Connections' } },
         { path: 'profile', name: 'profile', component: ProfileView, meta: { title: 'Profile' } },
         { path: 'outbox', name: 'outbox', component: OutboxView, meta: { title: 'Outbox' } }

@@ -1,11 +1,24 @@
 <template>
   <div class="calendar-view">
     <div class="toolbar">
-      <p class="intro">Add meetings, reminders, and tasks manually. View all calendar details in month and list views.</p>
-      <button class="btn-primary" @click="openCreate()">
-        <i class="ti ti-plus"></i> Add event
-      </button>
+      <p class="intro">
+        Sync meetings from Exchange ({{ store.exchange.email || 'mailbox' }}) or add events manually.
+        <span v-if="store.exchange.calendarLastSyncAt" class="sync-meta">
+          Last Exchange sync: {{ formatSyncTime(store.exchange.calendarLastSyncAt) }}
+        </span>
+      </p>
+      <div class="toolbar-actions">
+        <button class="btn-outline" :disabled="syncingExchange" @click="syncExchangeCalendar">
+          <i class="ti ti-refresh" :class="{ spinning: syncingExchange }"></i>
+          {{ syncingExchange ? 'Syncing…' : 'Sync Exchange' }}
+        </button>
+        <button class="btn-primary" @click="openCreate()">
+          <i class="ti ti-plus"></i> Add event
+        </button>
+      </div>
     </div>
+
+    <p v-if="syncMessage" class="sync-banner">{{ syncMessage }}</p>
 
     <div class="filters-bar">
       <div class="filters-row">
@@ -38,7 +51,10 @@
         <div v-if="loading" class="loading">Loading calendar…</div>
 
         <div v-else class="month-grid">
-          <div v-for="day in weekDays" :key="day" class="weekday">{{ day }}</div>
+          <div v-for="(day, wi) in weekDaysFull" :key="day" class="weekday">
+            <span class="weekday-full">{{ day }}</span>
+            <span class="weekday-short">{{ weekDaysShort[wi] }}</span>
+          </div>
           <button
             v-for="cell in monthCells"
             :key="cell.key"
@@ -79,9 +95,10 @@
             <span class="type-badge" :class="`type-${(selectedEvent.eventType || 'OTHER').toLowerCase()}`">
               {{ selectedEvent.eventType || 'OTHER' }}
             </span>
+            <span v-if="selectedEvent.source === 'EXCHANGE'" class="source-badge">Exchange</span>
             <div class="detail-actions">
-              <button class="btn-icon" title="Edit" @click="openEdit(selectedEvent)"><i class="ti ti-edit"></i></button>
-              <button class="btn-icon danger" title="Delete" @click="removeEvent(selectedEvent.id)"><i class="ti ti-trash"></i></button>
+              <button v-if="selectedEvent.source !== 'EXCHANGE'" class="btn-icon" title="Edit" @click="openEdit(selectedEvent)"><i class="ti ti-edit"></i></button>
+              <button v-if="selectedEvent.source !== 'EXCHANGE'" class="btn-icon danger" title="Delete" @click="removeEvent(selectedEvent.id)"><i class="ti ti-trash"></i></button>
             </div>
           </div>
           <h4>{{ selectedEvent.title }}</h4>
@@ -89,12 +106,33 @@
             <div><dt>Start</dt><dd>{{ formatDateTime(selectedEvent.startAt, selectedEvent.allDay) }}</dd></div>
             <div v-if="selectedEvent.endAt"><dt>End</dt><dd>{{ formatDateTime(selectedEvent.endAt, selectedEvent.allDay) }}</dd></div>
             <div v-if="selectedEvent.location"><dt>Location</dt><dd>{{ selectedEvent.location }}</dd></div>
-            <div v-if="selectedEvent.contactId"><dt>Contact</dt><dd>{{ contactName(selectedEvent.contactId) }}</dd></div>
+            <div v-if="attendeeLabels(selectedEvent).length"><dt>Attendees</dt><dd>{{ attendeeLabels(selectedEvent).join(', ') }}</dd></div>
             <div v-if="selectedEvent.reminderMinutes"><dt>Reminder</dt><dd>{{ selectedEvent.reminderMinutes }} min before</dd></div>
             <div v-if="selectedEvent.description"><dt>Description</dt><dd class="pre">{{ selectedEvent.description }}</dd></div>
             <div><dt>Created</dt><dd>{{ formatDateTime(selectedEvent.createdAt) }}</dd></div>
             <div><dt>Updated</dt><dd>{{ formatDateTime(selectedEvent.updatedAt) }}</dd></div>
           </dl>
+
+          <div class="meeting-notes">
+            <div class="notes-head">
+              <h5>Agenda</h5>
+              <button type="button" class="btn-sm" :disabled="notesSaving" @click="saveMeetingNotes">
+                {{ notesSaving ? 'Saving…' : 'Save agenda & minutes' }}
+              </button>
+            </div>
+            <textarea
+              v-model="notesForm.agenda"
+              rows="4"
+              placeholder="Discussion topics, prep points for this meeting…"
+            ></textarea>
+            <h5>Minutes</h5>
+            <textarea
+              v-model="notesForm.minutes"
+              rows="5"
+              placeholder="Decisions, action items, owners…"
+            ></textarea>
+            <p v-if="notesMessage" class="notes-msg" :class="{ error: notesError }">{{ notesMessage }}</p>
+          </div>
         </div>
 
         <div class="events-list">
@@ -119,40 +157,44 @@
 
         <div class="all-events-section">
           <h3>All events this month ({{ filteredEvents.length }})</h3>
-          <table class="events-table">
-            <thead>
-              <tr>
-                <th>SL</th>
-                <th>Date</th>
-                <th>Time</th>
-                <th>Title</th>
-                <th>Type</th>
-                <th>Location</th>
-                <th>Contact</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="(ev, index) in paginatedMonthEvents"
-                :key="ev.id"
-                :class="{ active: selectedEvent?.id === ev.id }"
-                @click="selectEventFromTable(ev)"
-              >
-                <td>{{ monthEventSerial(index) }}</td>
-                <td>{{ formatDate(ev.startAt) }}</td>
-                <td>{{ formatTimeRange(ev) }}</td>
-                <td>{{ ev.title }}</td>
-                <td><span class="type-badge small" :class="`type-${(ev.eventType || 'OTHER').toLowerCase()}`">{{ ev.eventType }}</span></td>
-                <td>{{ ev.location || '—' }}</td>
-                <td>{{ ev.contactId ? contactName(ev.contactId) : '—' }}</td>
-                <td class="actions">
-                  <button class="btn-icon" @click.stop="openEdit(ev)"><i class="ti ti-edit"></i></button>
-                  <button class="btn-icon danger" @click.stop="removeEvent(ev.id)"><i class="ti ti-trash"></i></button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="events-table-wrap responsive-table-wrap">
+            <table class="events-table responsive-table">
+              <thead>
+                <tr>
+                  <th>SL</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Location</th>
+                  <th>Attendees</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(ev, index) in paginatedMonthEvents"
+                  :key="ev.id"
+                  :class="{ active: selectedEvent?.id === ev.id }"
+                  @click="selectEventFromTable(ev)"
+                >
+                  <td class="col-sl" data-label="SL">{{ monthEventSerial(index) }}</td>
+                  <td data-label="Date">{{ formatDate(ev.startAt) }}</td>
+                  <td data-label="Time">{{ formatTimeRange(ev) }}</td>
+                  <td class="col-title" data-label="Title">{{ ev.title }}</td>
+                  <td data-label="Type">
+                    <span class="type-badge small" :class="`type-${(ev.eventType || 'OTHER').toLowerCase()}`">{{ ev.eventType }}</span>
+                  </td>
+                  <td class="desktop-only-cell" data-label="Location">{{ ev.location || '—' }}</td>
+                  <td class="desktop-only-cell" data-label="Attendees">{{ attendeeLabels(ev).join(', ') || '—' }}</td>
+                  <td class="actions col-actions" data-label="Actions">
+                    <button class="btn-icon" @click.stop="openEdit(ev)"><i class="ti ti-edit"></i></button>
+                    <button class="btn-icon danger" @click.stop="removeEvent(ev.id)"><i class="ti ti-trash"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <div v-if="filteredEvents.length === 0" class="empty">No events this month.</div>
 
           <div v-if="filteredEvents.length > 0" class="pagination-bar">
@@ -199,15 +241,12 @@
           <label><span>Start *</span><input v-model="form.startAt" :type="form.allDay ? 'date' : 'datetime-local'" required /></label>
           <label><span>End</span><input v-model="form.endAt" :type="form.allDay ? 'date' : 'datetime-local'" /></label>
           <label><span>Location</span><input v-model="form.location" placeholder="Office / Zoom link" /></label>
-          <label>
-            <span>Contact (optional)</span>
-            <select v-model="form.contactId">
-              <option :value="null">None</option>
-              <option v-for="c in sortedContacts" :key="c.id" :value="c.id">{{ c.name }}</option>
-            </select>
-          </label>
+          <AttendeePicker v-model="form.attendees" :contacts="store.contacts" />
           <label><span>Reminder (minutes before)</span><input v-model.number="form.reminderMinutes" type="number" min="0" placeholder="30" /></label>
-          <label><span>Description</span><textarea v-model="form.description" rows="4" placeholder="Agenda, discussion points, action items…"></textarea></label>
+          <p v-if="saveError" class="save-error">{{ saveError }}</p>
+          <label><span>Description</span><textarea v-model="form.description" rows="3" placeholder="Exchange body / general notes…"></textarea></label>
+          <label><span>Agenda</span><textarea v-model="form.agenda" rows="3" placeholder="Discussion topics for this meeting…"></textarea></label>
+          <label><span>Minutes</span><textarea v-model="form.minutes" rows="3" placeholder="Decisions and action items…"></textarea></label>
           <div class="modal-actions">
             <button type="button" class="btn-outline" @click="showModal = false">Cancel</button>
             <button type="submit" class="btn-primary">Save</button>
@@ -222,18 +261,24 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import api from '@/api/client'
 import { useAssistantStore } from '@/stores/assistantStore'
+import { formatDate as formatAppDate, formatDateTime as formatAppDateTime, formatTime as formatAppTime } from '@/utils/datetime'
+import AttendeePicker from '@/components/AttendeePicker.vue'
 
 const store = useAssistantStore()
 const eventTypes = ['MEETING', 'REMINDER', 'TASK', 'PERSONAL', 'OTHER']
-const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const weekDaysShort = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+const weekDaysFull = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 const loading = ref(false)
+const syncingExchange = ref(false)
+const syncMessage = ref('')
 const events = ref([])
 const currentMonth = ref(new Date())
 const selectedDate = ref(toDateKey(new Date()))
 const selectedEvent = ref(null)
 const showModal = ref(false)
 const editingId = ref(null)
+const saveError = ref('')
 
 const search = ref('')
 const typeFilter = ref('all')
@@ -243,18 +288,24 @@ const pageSize = ref(10)
 const form = reactive({
   title: '',
   description: '',
+  agenda: '',
+  minutes: '',
   location: '',
   startAt: '',
   endAt: '',
   allDay: false,
   eventType: 'MEETING',
-  contactId: null,
+  attendees: [],
   reminderMinutes: null
 })
 
-const sortedContacts = computed(() =>
-  [...store.contacts].sort((a, b) => (a.name || '').localeCompare(b.name || ''))
-)
+const notesForm = reactive({
+  agenda: '',
+  minutes: ''
+})
+const notesSaving = ref(false)
+const notesMessage = ref('')
+const notesError = ref(false)
 
 const monthLabel = computed(() =>
   currentMonth.value.toLocaleString(undefined, { month: 'long', year: 'numeric' })
@@ -275,7 +326,7 @@ const filteredEvents = computed(() => {
   return events.value.filter(ev => {
     if (typeFilter.value !== 'all' && ev.eventType !== typeFilter.value) return false
     if (!q) return true
-    const hay = [ev.title, ev.description, ev.location, ev.eventType]
+    const hay = [ev.title, ev.description, ev.agenda, ev.minutes, ev.location, ev.eventType]
       .filter(Boolean)
       .join(' ')
       .toLowerCase()
@@ -311,7 +362,7 @@ const monthCells = computed(() => {
 
 const selectedDateLabel = computed(() => {
   const d = parseDateKey(selectedDate.value)
-  return d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+  return formatAppDate(d, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
 })
 
 const selectedDateEvents = computed(() =>
@@ -343,6 +394,16 @@ const visiblePages = computed(() => {
   return pages
 })
 
+watch(() => form.allDay, (allDay) => {
+  if (allDay) {
+    if (form.startAt?.includes('T')) form.startAt = form.startAt.split('T')[0]
+    if (form.endAt?.includes('T')) form.endAt = form.endAt.split('T')[0]
+  } else if (form.startAt && !form.startAt.includes('T')) {
+    form.startAt = `${form.startAt}T09:00`
+    form.endAt = form.endAt ? `${form.endAt}T10:00` : `${form.startAt.split('T')[0]}T10:00`
+  }
+})
+
 watch([search, typeFilter, pageSize], () => { page.value = 1 })
 watch(filteredEvents, () => { if (page.value > totalPages.value) page.value = totalPages.value })
 watch(selectedDateEvents, (list) => {
@@ -354,6 +415,35 @@ watch(selectedDateEvents, (list) => {
     selectedEvent.value = list[0]
   }
 })
+
+watch(selectedEvent, (ev) => {
+  notesMessage.value = ''
+  notesError.value = false
+  notesForm.agenda = ev?.agenda || ''
+  notesForm.minutes = ev?.minutes || ''
+}, { immediate: true })
+
+async function saveMeetingNotes() {
+  if (!selectedEvent.value?.id) return
+  notesSaving.value = true
+  notesMessage.value = ''
+  notesError.value = false
+  try {
+    const saved = await store.updateCalendarNotes(selectedEvent.value.id, {
+      agenda: notesForm.agenda,
+      minutes: notesForm.minutes
+    })
+    const idx = events.value.findIndex(e => e.id === saved.id)
+    if (idx >= 0) events.value[idx] = saved
+    selectedEvent.value = saved
+    notesMessage.value = 'Agenda & minutes saved'
+  } catch (err) {
+    notesError.value = true
+    notesMessage.value = err.response?.data?.message || err.message || 'Could not save notes'
+  } finally {
+    notesSaving.value = false
+  }
+}
 
 function toDateKey(date) {
   const y = date.getFullYear()
@@ -379,27 +469,49 @@ function monthEventSerial(index) {
   return (page.value - 1) * pageSize.value + index + 1
 }
 
-function contactName(id) {
-  return store.contacts.find(c => c.id === id)?.name || `#${id}`
+function attendeeLabels(event) {
+  if (!event) return []
+  if (Array.isArray(event.attendees) && event.attendees.length) {
+    return event.attendees.map(a => {
+      const name = a.contactName || store.contacts.find(c => c.id === a.contactId)?.name || `#${a.contactId}`
+      return a.priority ? `${name} (P${a.priority})` : name
+    })
+  }
+  if (event.contactId) {
+    return [store.contacts.find(c => c.id === event.contactId)?.name || `#${event.contactId}`]
+  }
+  return []
+}
+
+function attendeesFromEvent(event) {
+  if (Array.isArray(event.attendees) && event.attendees.length) {
+    return event.attendees.map(a => ({
+      contactId: a.contactId,
+      priority: a.priority || store.contacts.find(c => c.id === a.contactId)?.priority || 3
+    }))
+  }
+  if (event.contactId) {
+    const contact = store.contacts.find(c => c.id === event.contactId)
+    return [{ contactId: event.contactId, priority: contact?.priority || 3 }]
+  }
+  return []
 }
 
 function formatDate(iso) {
-  if (!iso) return '—'
-  return new Date(iso).toLocaleDateString()
+  return formatAppDate(iso)
 }
 
 function formatDateTime(iso, allDay = false) {
   if (!iso) return '—'
-  const d = new Date(iso)
-  if (allDay) return d.toLocaleDateString()
-  return d.toLocaleString()
+  if (allDay) return formatAppDate(iso)
+  return formatAppDateTime(iso)
 }
 
 function formatTimeRange(ev) {
   if (ev.allDay) return 'All day'
-  const start = new Date(ev.startAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  const start = formatAppTime(ev.startAt)
   if (!ev.endAt) return start
-  const end = new Date(ev.endAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  const end = formatAppTime(ev.endAt)
   return `${start} – ${end}`
 }
 
@@ -415,10 +527,13 @@ function toInputValue(iso, allDay) {
 
 function fromInputValue(value, allDay, endOfDay = false) {
   if (!value) return null
+  const datePart = value.includes('T') ? value.split('T')[0] : value
   if (allDay) {
-    return endOfDay ? `${value}T23:59:59` : `${value}T00:00:00`
+    return endOfDay ? `${datePart}T23:59:59` : `${datePart}T00:00:00`
   }
-  return value.length === 16 ? `${value}:00` : value
+  if (value.length === 16) return `${value}:00`
+  if (value.length === 10) return `${datePart}T00:00:00`
+  return value
 }
 
 function selectDate(dateKey) {
@@ -457,16 +572,19 @@ function clearFilters() {
 
 function openCreate(dateKey = selectedDate.value) {
   editingId.value = null
+  saveError.value = ''
   const baseDate = dateKey || toDateKey(new Date())
   Object.assign(form, {
     title: '',
     description: '',
+    agenda: '',
+    minutes: '',
     location: '',
     startAt: `${baseDate}T09:00`,
     endAt: `${baseDate}T10:00`,
     allDay: false,
     eventType: 'MEETING',
-    contactId: null,
+    attendees: [],
     reminderMinutes: 30
   })
   showModal.value = true
@@ -474,24 +592,48 @@ function openCreate(dateKey = selectedDate.value) {
 
 function openEdit(ev) {
   editingId.value = ev.id
+  saveError.value = ''
   Object.assign(form, {
     title: ev.title,
     description: ev.description || '',
+    agenda: ev.agenda || '',
+    minutes: ev.minutes || '',
     location: ev.location || '',
     startAt: toInputValue(ev.startAt, ev.allDay),
     endAt: toInputValue(ev.endAt, ev.allDay),
     allDay: !!ev.allDay,
     eventType: ev.eventType || 'MEETING',
-    contactId: ev.contactId || null,
+    attendees: attendeesFromEvent(ev),
     reminderMinutes: ev.reminderMinutes ?? null
   })
   showModal.value = true
+}
+
+function formatSyncTime(iso) {
+  if (!iso) return ''
+  return formatAppDateTime(iso)
+}
+
+async function syncExchangeCalendar() {
+  syncingExchange.value = true
+  syncMessage.value = ''
+  try {
+    const res = await api.post('/api/calendar/sync-exchange')
+    syncMessage.value = res.data.message || `Synced ${res.data.synced} event(s)`
+    await store.loadExchangeSettings()
+    await loadEvents()
+  } catch (err) {
+    syncMessage.value = err.response?.data?.message || err.message || 'Exchange calendar sync failed'
+  } finally {
+    syncingExchange.value = false
+  }
 }
 
 async function loadEvents() {
   loading.value = true
   try {
     if (!store.contacts.length) await store.loadContacts()
+    if (!store.exchange.email) await store.loadExchangeSettings()
     const res = await api.get('/api/calendar', {
       params: { from: monthRange.value.from, to: monthRange.value.to }
     })
@@ -502,32 +644,49 @@ async function loadEvents() {
 }
 
 async function saveEvent() {
-  const payload = {
-    title: form.title,
-    description: form.description || null,
-    location: form.location || null,
-    startAt: fromInputValue(form.startAt, form.allDay),
-    endAt: fromInputValue(form.endAt, form.allDay, true),
-    allDay: form.allDay,
-    eventType: form.eventType,
-    contactId: form.contactId,
-    reminderMinutes: form.reminderMinutes || null
+  saveError.value = ''
+  const startAt = fromInputValue(form.startAt, form.allDay)
+  const endAt = form.endAt ? fromInputValue(form.endAt, form.allDay, true) : null
+  if (endAt && startAt && new Date(endAt) < new Date(startAt)) {
+    saveError.value = 'End time must be on or after start time.'
+    return
   }
 
-  let res
-  if (editingId.value) {
-    res = await api.put(`/api/calendar/${editingId.value}`, payload)
-    const idx = events.value.findIndex(e => e.id === editingId.value)
-    if (idx >= 0) events.value[idx] = res.data
-    selectedEvent.value = res.data
-  } else {
-    res = await api.post('/api/calendar', payload)
-    events.value.push(res.data)
-    selectedDate.value = eventDateKey(res.data)
-    selectedEvent.value = res.data
+  const payload = {
+    title: form.title.trim(),
+    description: form.description || null,
+    agenda: form.agenda || null,
+    minutes: form.minutes || null,
+    location: form.location || null,
+    startAt,
+    endAt,
+    allDay: form.allDay,
+    eventType: form.eventType,
+    attendees: form.attendees.map(a => ({
+      contactId: Number(a.contactId),
+      priority: Number(a.priority)
+    })),
+    reminderMinutes: form.reminderMinutes ?? null
   }
-  events.value.sort((a, b) => new Date(a.startAt) - new Date(b.startAt))
-  showModal.value = false
+
+  try {
+    let res
+    if (editingId.value) {
+      res = await api.put(`/api/calendar/${editingId.value}`, payload)
+      const idx = events.value.findIndex(e => e.id === editingId.value)
+      if (idx >= 0) events.value[idx] = res.data
+      selectedEvent.value = res.data
+    } else {
+      res = await api.post('/api/calendar', payload)
+      events.value.push(res.data)
+      selectedDate.value = eventDateKey(res.data)
+      selectedEvent.value = res.data
+    }
+    events.value.sort((a, b) => new Date(a.startAt) - new Date(b.startAt))
+    showModal.value = false
+  } catch (err) {
+    saveError.value = err.response?.data?.message || err.message || 'Could not save calendar event.'
+  }
 }
 
 async function removeEvent(id) {
@@ -541,9 +700,20 @@ onMounted(loadEvents)
 </script>
 
 <style scoped>
-.calendar-view { max-width: 1300px; }
+.calendar-view {
+  max-width: 1300px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem; }
-.intro { margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 700px; }
+.toolbar-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.intro { margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 700px; min-width: 0; }
+.sync-meta { display: block; margin-top: 0.25rem; font-size: 0.8rem; }
+.sync-banner { margin: 0 0 0.75rem; padding: 0.55rem 0.75rem; border-radius: 8px; background: #eff6ff; color: #1e40af; font-size: 0.85rem; }
+.source-badge { display: inline-block; margin-left: 0.35rem; font-size: 0.68rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 999px; background: #dbeafe; color: #1e40af; text-transform: uppercase; }
+.spinning { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .filters-bar {
   background: var(--surface);
@@ -564,38 +734,75 @@ onMounted(loadEvents)
 .filter-field select { padding: 0.45rem 0.55rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; min-width: 140px; }
 .btn-clear { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.45rem 0.75rem; font-size: 0.8rem; }
 
-.calendar-layout { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 1rem; align-items: start; }
-@media (max-width: 980px) { .calendar-layout { grid-template-columns: 1fr; } }
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
 
 .month-panel, .details-panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1rem;
+  min-width: 0;
+  width: 100%;
 }
-.month-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-.month-header h2 { margin: 0; flex: 1; font-size: 1.05rem; }
-.today-btn { margin-left: auto; }
+.month-header { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.75rem; flex-wrap: wrap; min-width: 0; }
+.month-header h2 { margin: 0; flex: 1 1 120px; font-size: 1.05rem; min-width: 0; }
+.today-btn { margin-left: auto; flex-shrink: 0; }
 
-.month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
-.weekday { text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; padding: 0.25rem; }
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(0.15rem, 1.2vw, 0.35rem);
+  width: 100%;
+  min-width: 0;
+}
+.weekday {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding: 0.2rem 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.weekday-short { display: none; }
 .day-cell {
-  min-height: 64px;
+  aspect-ratio: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
-  padding: 0.35rem;
+  padding: clamp(0.15rem, 1.5vw, 0.35rem);
   text-align: left;
   cursor: pointer;
   font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 .day-cell.muted { opacity: 0.45; background: var(--bg); }
 .day-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .day-cell.selected { background: #eef2ff; }
-.day-num { font-size: 0.8rem; font-weight: 600; }
-.day-events { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-top: 0.25rem; }
-.day-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.more-count { font-size: 0.65rem; color: var(--muted); }
+.day-num { font-size: clamp(0.68rem, 2.5vw, 0.8rem); font-weight: 600; line-height: 1.1; }
+.day-events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  margin-top: auto;
+  padding-top: 0.15rem;
+  align-items: center;
+}
+.day-dot { width: clamp(5px, 1.5vw, 7px); height: clamp(5px, 1.5vw, 7px); border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.more-count { font-size: 0.58rem; color: var(--muted); line-height: 1; }
 
 .details-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
 .details-header h3 { margin: 0; font-size: 1rem; }
@@ -611,28 +818,70 @@ onMounted(loadEvents)
 .detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; }
 .event-detail-card h4 { margin: 0 0 0.5rem; }
 .detail-list { margin: 0; display: grid; gap: 0.45rem; }
-.detail-list div { display: grid; grid-template-columns: 110px 1fr; gap: 0.5rem; font-size: 0.85rem; }
+.detail-list div { display: grid; grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 0.5rem; font-size: 0.85rem; }
 .detail-list dt { color: var(--muted); font-weight: 600; }
 .detail-list dd { margin: 0; }
 .detail-list .pre { white-space: pre-wrap; }
+.meeting-notes {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+  display: grid;
+  gap: 0.45rem;
+}
+.notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.meeting-notes h5 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.meeting-notes textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+  resize: vertical;
+}
+.notes-msg { margin: 0; font-size: 0.8rem; color: #166534; }
+.notes-msg.error { color: #b91c1c; }
+.btn-sm {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
 
 .events-list { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem; max-height: 220px; overflow-y: auto; }
 .event-row {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: minmax(0, 110px) minmax(0, 1fr);
   gap: 0.5rem;
   padding: 0.55rem 0.65rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
+  min-width: 0;
 }
 .event-row.active, .events-table tr.active { background: #eef2ff; }
 .event-time { font-size: 0.8rem; color: var(--muted); }
 .event-title { font-weight: 600; font-size: 0.9rem; }
 .event-sub { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
 
+.all-events-section { min-width: 0; overflow: hidden; }
 .all-events-section h3 { margin: 0 0 0.6rem; font-size: 0.95rem; }
-.events-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.events-table-wrap { width: 100%; min-width: 0; }
+.events-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+.events-table .col-title { word-break: break-word; }
 .events-table th, .events-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
 .events-table th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
 .events-table tbody tr { cursor: pointer; }
@@ -676,4 +925,62 @@ onMounted(loadEvents)
 .checkbox-row { flex-direction: row !important; align-items: center; gap: 0.5rem !important; }
 .modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
 .empty, .loading { padding: 1.25rem; text-align: center; color: var(--muted); }
+.save-error { margin: 0; color: #dc2626; font-size: 0.85rem; }
+
+@media (max-width: 980px) {
+  .calendar-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .calendar-view { max-width: 100%; }
+  .month-panel, .details-panel { padding: 0.75rem; border-radius: 14px; }
+  .month-header h2 { font-size: 0.95rem; }
+  .today-btn { margin-left: 0; width: 100%; justify-content: center; order: 4; }
+  .month-header .btn-page { flex-shrink: 0; }
+
+  .weekday-full { display: none; }
+  .weekday-short { display: inline; font-size: 0.62rem; }
+
+  .day-cell { border-radius: 6px; }
+  .day-events { gap: 0.1rem; }
+
+  .details-header { flex-wrap: wrap; }
+  .details-header h3 { font-size: 0.92rem; line-height: 1.3; }
+
+  .event-detail-card h4 { font-size: 0.95rem; word-break: break-word; }
+  .detail-list div { grid-template-columns: 1fr; gap: 0.15rem; }
+  .detail-list dt { font-size: 0.72rem; }
+  .detail-list dd { margin-bottom: 0.35rem; word-break: break-word; }
+
+  .events-list { max-height: none; }
+  .event-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .event-time { font-size: 0.75rem; }
+
+  .toolbar-actions { width: 100%; }
+  .toolbar-actions button { flex: 1; justify-content: center; }
+
+  .events-table .desktop-only-cell { display: none !important; }
+
+  .responsive-table tbody tr td.col-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding-top: 0.65rem;
+  }
+
+  .responsive-table tbody tr td.col-title::before { display: none; }
+}
+
+@media (max-width: 380px) {
+  .month-grid { gap: 0.12rem; }
+  .day-cell { padding: 0.12rem; border-radius: 4px; }
+  .day-num { font-size: 0.62rem; }
+  .day-dot { width: 4px; height: 4px; }
+  .more-count { font-size: 0.5rem; }
+}
 </style>

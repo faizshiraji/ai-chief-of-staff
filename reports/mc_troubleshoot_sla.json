@@ -1,0 +1,66 @@
+{
+  "requester_only": [
+    {
+      "period": "May 2026",
+      "raised": 32,
+      "resolved": 15,
+      "unconfirmed": 17,
+      "avg_hours": 3.72,
+      "median_hours": 0.28,
+      "within_sla_2hr": 13,
+      "within_sla_pct": 86.7
+    },
+    {
+      "period": "June 2026",
+      "raised": 43,
+      "resolved": 7,
+      "unconfirmed": 36,
+      "avg_hours": 1.1,
+      "median_hours": 0.61,
+      "within_sla_2hr": 6,
+      "within_sla_pct": 85.7
+    },
+    {
+      "period": "July 2026",
+      "raised": 63,
+      "resolved": 17,
+      "unconfirmed": 46,
+      "avg_hours": 4.83,
+      "median_hours": 0.97,
+      "within_sla_2hr": 13,
+      "within_sla_pct": 76.5
+    }
+  ],
+  "with_support_close": [
+    {
+      "period": "May 2026",
+      "raised": 32,
+      "resolved": 19,
+      "unconfirmed": 13,
+      "avg_hours": 0.98,
+      "median_hours": 0.5,
+      "within_sla_2hr": 16,
+      "within_sla_pct": 84.2
+    },
+    {
+      "period": "June 2026",
+      "raised": 43,
+      "resolved": 11,
+      "unconfirmed": 32,
+      "avg_hours": 1.15,
+      "median_hours": 0.65,
+      "within_sla_2hr": 9,
+      "within_sla_pct": 81.8
+    },
+    {
+      "period": "July 2026",
+      "raised": 63,
+      "resolved": 20,
+      "unconfirmed": 43,
+      "avg_hours": 4.49,
+      "median_hours": 1.09,
+      "within_sla_2hr": 14,
+      "within_sla_pct": 70.0
+    }
+  ]
+}

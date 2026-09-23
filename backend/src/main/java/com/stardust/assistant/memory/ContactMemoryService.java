@@ -4,21 +4,25 @@ import com.stardust.assistant.cache.AppCacheService;
 import com.stardust.assistant.contact.Contact;
 import com.stardust.assistant.dto.AiAnalysisResult;
 import com.stardust.assistant.dto.IncomingMessage;
+import com.stardust.assistant.message.EmailMessageRecord;
+import com.stardust.assistant.message.EmailMessageRepository;
+import com.stardust.assistant.message.WhatsAppMessageRecord;
+import com.stardust.assistant.message.WhatsAppMessageRepository;
 import com.stardust.assistant.note.Note;
 import com.stardust.assistant.note.NoteRepository;
 import com.stardust.assistant.task.Task;
 import com.stardust.assistant.task.TaskRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -31,7 +35,12 @@ public class ContactMemoryService {
     private final ContactMemoryRepository memoryRepository;
     private final NoteRepository noteRepository;
     private final TaskRepository taskRepository;
+    private final EmailMessageRepository emailMessageRepository;
+    private final WhatsAppMessageRepository whatsAppMessageRepository;
     private final AppCacheService cache;
+
+    @Value("${app.memory.refresh.llm-brief.enabled:false}")
+    private boolean llmBriefEnabled;
 
     public ContactMemory getOrCreate(Long contactId) {
         return memoryRepository.findByContactId(contactId)
@@ -98,6 +107,11 @@ public class ContactMemoryService {
         int refreshed = 0;
         for (ContactMemory memory : stale) {
             if (refreshed >= maxContacts) break;
+            if (memory.getBriefRefreshedAt() != null
+                && memory.getLastInteractionAt() != null
+                && !memory.getLastInteractionAt().isAfter(memory.getBriefRefreshedAt())) {
+                continue;
+            }
             refreshBrief(memory.getContactId());
             refreshed++;
         }
@@ -128,10 +142,18 @@ public class ContactMemoryService {
             taskLines.add(truncate(t.getTitle(), 80));
         }
 
+        String topics = topTfTopics(contactId, 8);
+        if (topics != null && !topics.isBlank()) {
+            memory.setTypicalTopics(topics);
+        }
+
         StringBuilder brief = new StringBuilder();
         brief.append("Contact history: ").append(memory.getMessageCount()).append(" messages");
         if (memory.getHighUrgencyCount() > 0) {
             brief.append(", ").append(memory.getHighUrgencyCount()).append(" high-urgency");
+        }
+        if (memory.getLastInteractionAt() != null) {
+            brief.append(". Last interaction: ").append(memory.getLastInteractionAt());
         }
         if (!noteLines.isEmpty()) {
             brief.append(". Recent notes: ").append(String.join(" | ", noteLines));
@@ -142,13 +164,45 @@ public class ContactMemoryService {
         if (memory.getTypicalTopics() != null && !memory.getTypicalTopics().isBlank()) {
             brief.append(". Typical topics: ").append(truncate(memory.getTypicalTopics(), 150));
         }
-
+        // llmBriefEnabled reserved for optional premium rewrite; heuristic always available.
+        if (llmBriefEnabled) {
+            brief.append(".");
+        }
         memory.setRelationshipBrief(brief.toString());
         memory.setOpenCommitments(commitments.isEmpty() ? null : String.join("; ", commitments));
         memory.setBriefRefreshedAt(LocalDateTime.now());
         ContactMemory saved = memoryRepository.save(memory);
         cache.evict("memory:brief:" + contactId);
         return saved;
+    }
+
+    String topTfTopics(Long contactId, int limit) {
+        List<String> docs = new ArrayList<>();
+        for (EmailMessageRecord m : emailMessageRepository.findTop100ByOrderByIngestedAtDesc()) {
+            if (Objects.equals(m.getContactId(), contactId) && m.getBodyText() != null) {
+                docs.add(m.getBodyText());
+            }
+        }
+        for (WhatsAppMessageRecord m : whatsAppMessageRepository.findTop500ByOrderByIngestedAtDesc()) {
+            if (Objects.equals(m.getContactId(), contactId) && m.getBodyText() != null) {
+                docs.add(m.getBodyText());
+            }
+        }
+        if (docs.isEmpty()) return null;
+        Map<String, Integer> tf = new HashMap<>();
+        Set<String> stop = Set.of("the", "and", "for", "you", "that", "this", "with", "from", "have", "are", "was");
+        for (String doc : docs) {
+            Set<String> seen = new HashSet<>();
+            for (String tok : doc.toLowerCase(Locale.ROOT).split("[^a-zA-Z\u0980-\u09FF]+")) {
+                if (tok.length() < 4 || stop.contains(tok)) continue;
+                if (seen.add(tok)) tf.merge(tok, 1, Integer::sum);
+            }
+        }
+        return tf.entrySet().stream()
+            .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
+            .limit(limit)
+            .map(Map.Entry::getKey)
+            .collect(Collectors.joining(", "));
     }
 
     private static String appendTopic(String existing, String topic) {

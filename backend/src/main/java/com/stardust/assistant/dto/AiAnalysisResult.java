@@ -12,7 +12,9 @@ public class AiAnalysisResult {
     private String urgency;
     private String suggestedAction;
     private String summary;
+    private String summaryBn;
     private String actionDetail;
+    private String actionDetailBn;
     private String draftReply;
     private int reminderMinutes;
     private String reminderLabel;
@@ -36,6 +38,16 @@ public class AiAnalysisResult {
     private BigDecimal estimatedCostUsd;
     private long processingLatencyMs;
     private String analysisStatus;
+    private String lastError;
+    private String projectHint;
+
+    /** Phase 7 routing attribution (persisted on message rows) */
+    private String routedTo;
+    private String mlUrgency;
+    private String mlAction;
+    private BigDecimal mlConfidence;
+    private String mlModelVersion;
+    private String skipReason;
 
     private IncomingMessage originalMessage;
 
@@ -53,7 +65,7 @@ public class AiAnalysisResult {
         r.setReminderMinutes(240);
         r.setReminderLabel("Review message");
         r.setModelUsed("fallback");
-        r.setAnalysisStatus("FALLBACK");
+        r.setAnalysisStatus(com.stardust.assistant.ai.AnalysisStatus.FALLBACK);
         return r;
     }
 }

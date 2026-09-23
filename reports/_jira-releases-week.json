@@ -1,0 +1,899 @@
+{
+  "generatedAt": "2026-09-10T10:29:29",
+  "site": "https://digicontc.atlassian.net",
+  "syncedProjects": [
+    "DO",
+    "CCL",
+    "KTBL",
+    "CCDL"
+  ],
+  "weeklyThroughput": {
+    "doneThisWeek": 34,
+    "byProject": [
+      {
+        "projectKey": "CCL",
+        "label": "CCL",
+        "done": 17,
+        "open": 417,
+        "stale": 386,
+        "overdue": 3
+      },
+      {
+        "projectKey": "DO",
+        "label": "DO \u00b7 MiME Connect",
+        "done": 5,
+        "open": 342,
+        "stale": 330,
+        "overdue": 0
+      },
+      {
+        "projectKey": "CCDL",
+        "label": "CCDL",
+        "done": 7,
+        "open": 107,
+        "stale": 100,
+        "overdue": 0
+      },
+      {
+        "projectKey": "KTBL",
+        "label": "KTBL",
+        "done": 5,
+        "open": 12,
+        "stale": 8,
+        "overdue": 3
+      }
+    ],
+    "openNow": 878
+  },
+  "cadenceTarget": "Each space should maintain weekly fixVersions (like CCL v2.2 / v2.3 / v2.4).",
+  "projects": [
+    {
+      "projectKey": "CCL",
+      "label": "CCL",
+      "releases": [
+        {
+          "name": "CCL Release v2.0",
+          "released": true,
+          "releaseDate": "2026-08-25",
+          "startDate": "2026-08-16",
+          "issueTotal": 6,
+          "done": 6,
+          "open": 0,
+          "pctDone": 100.0,
+          "byStatus": {
+            "Done": 6
+          },
+          "byCategory": {
+            "done": 6
+          },
+          "samples": [
+            {
+              "key": "CCL-3438",
+              "summary": "Allocation wise Driver and Helper Change until Delivery Out",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3437",
+              "summary": "Fleet Maintenance Outdoor Approval Workflow (Initiator >\u00a0Review >\u00a0HOD >\u00a0Approved)",
+              "status": "Done",
+              "assignee": null
+            },
+            {
+              "key": "CCL-3428",
+              "summary": "Old DO numbers to show in loading slip",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3425",
+              "summary": "Vehicle Allocation: Allocation Date should remain editable ",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3415",
+              "summary": "Silo need to change even after loading slip is completed until packing. Loading Slip Date has to open until Ou",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3264",
+              "summary": "[Material Ledger Report] : Please add vendor return record in the Material Ledger Report.",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            }
+          ],
+          "cadence": null,
+          "overdueUnreleased": false
+        },
+        {
+          "name": "CCL Release v2.1",
+          "released": true,
+          "releaseDate": "2026-09-05",
+          "startDate": "2026-08-31",
+          "issueTotal": 12,
+          "done": 12,
+          "open": 0,
+          "pctDone": 100.0,
+          "byStatus": {
+            "Done": 12
+          },
+          "byCategory": {
+            "done": 12
+          },
+          "samples": [
+            {
+              "key": "CCL-3451",
+              "summary": "DO Advice Remarks/web view field - make it read only after approved.",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3426",
+              "summary": "Vehicle Allocation: Trip type-Purchase-non mandatory purchase order ",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3420",
+              "summary": "Inventory Balance report->  Finish goods item should show in report",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3419",
+              "summary": "Item Register report-> Finish goods item should show in the report.",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3418",
+              "summary": "Material ledger report -> Indirect raw material + Finish goods +gift item should show in report",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3417",
+              "summary": "Daily cement bag consumption summary report -> Depot transfer additional bag qty should show in report",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3416",
+              "summary": "Inventory Move -> Depot received Additional bag and Brust bag receive qty should show in report",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3414",
+              "summary": "Effective date is required for VAT declared price. Remove the word NBR from declared price section with a hist",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3412",
+              "summary": "Sales Discount option for Bulk sales",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3411",
+              "summary": "[Accounting] : Voucher Auto Post",
+              "status": "Done",
+              "assignee": "Sharif Rayhan Ahmed"
+            }
+          ],
+          "cadence": "Week of 1\u20137 Sep",
+          "overdueUnreleased": false
+        },
+        {
+          "name": "CCL Release v2.2",
+          "released": false,
+          "releaseDate": "2026-09-13",
+          "startDate": "2026-09-07",
+          "issueTotal": 10,
+          "done": 4,
+          "open": 6,
+          "pctDone": 40.0,
+          "byStatus": {
+            "Ready For Deployment": 3,
+            "QA Testing": 3,
+            "Issue Found": 3,
+            "Done": 1
+          },
+          "byCategory": {
+            "done": 4,
+            "indeterminate": 3,
+            "new": 3
+          },
+          "samples": [
+            {
+              "key": "CCL-3456",
+              "summary": "Vehicle Forwarding Is not working for 2nd Forwarding",
+              "status": "Ready For Deployment",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3453",
+              "summary": "BAG QTY AND DELIVERED QTY NEED TO FIXED",
+              "status": "Ready For Deployment",
+              "assignee": "Stein Joachim Rebeiro"
+            },
+            {
+              "key": "CCL-3452",
+              "summary": "[Discount] : Discount should be applied on PSO & SO based on the Ordered Date.",
+              "status": "Ready For Deployment",
+              "assignee": "Stein Joachim Rebeiro"
+            },
+            {
+              "key": "CCL-3446",
+              "summary": "Customer price will be overwritten when applying price adjustment, need discussion",
+              "status": "QA Testing",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3429",
+              "summary": "Export Customer related transaction to change in SO and Sales invoice",
+              "status": "QA Testing",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3413",
+              "summary": "MRR cancel Process/ Vendor Return Adjustment",
+              "status": "Issue Found",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3410",
+              "summary": "[Accounting] : MR Process",
+              "status": "QA Testing",
+              "assignee": "A K M Faisal"
+            },
+            {
+              "key": "CCL-3406",
+              "summary": "Inventory Move report, Material Ledger Report, Item Register report -> Stock balance mismatch",
+              "status": "Issue Found",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3403",
+              "summary": "[Vehicle Requisition Summary Report] : This report is not working as expected. ",
+              "status": "Issue Found",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3347",
+              "summary": "Report menu option will be a separate menu each and party and brand type filter will be added to all sales rep",
+              "status": "Done",
+              "assignee": "A K M Faisal"
+            }
+          ],
+          "cadence": "Week of 8\u201314 Sep (THIS Sunday target)",
+          "overdueUnreleased": false
+        },
+        {
+          "name": "CCL Release v2.3",
+          "released": false,
+          "releaseDate": "2026-09-20",
+          "startDate": "2026-09-13",
+          "issueTotal": 6,
+          "done": 0,
+          "open": 6,
+          "pctDone": 0.0,
+          "byStatus": {
+            "To Do": 5,
+            "QA Testing": 1
+          },
+          "byCategory": {
+            "new": 5,
+            "indeterminate": 1
+          },
+          "samples": [
+            {
+              "key": "CCL-3442",
+              "summary": "Customer and Retailer Bank Account info tab at Customer, Retailer  Creation UI:",
+              "status": "To Do",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3424",
+              "summary": "\"Other Weight\"",
+              "status": "To Do",
+              "assignee": "Abdullah"
+            },
+            {
+              "key": "CCL-3423",
+              "summary": "Tolerance quantity Receiving",
+              "status": "To Do",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3422",
+              "summary": "SPC and PCC CEM II-BM will show sum value together ",
+              "status": "To Do",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3421",
+              "summary": "VAT statement: Export Sales need to show separately with zero value in report summary",
+              "status": "To Do",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3247",
+              "summary": "Sales Notification ",
+              "status": "QA Testing",
+              "assignee": "A K M Faisal"
+            }
+          ],
+          "cadence": "Week of 15\u201321 Sep",
+          "overdueUnreleased": false
+        },
+        {
+          "name": "CCL Release v2.4",
+          "released": false,
+          "releaseDate": "2026-09-27",
+          "startDate": "2026-09-20",
+          "issueTotal": 5,
+          "done": 0,
+          "open": 5,
+          "pctDone": 0.0,
+          "byStatus": {
+            "To Do": 3,
+            "DECISION PENDING": 2
+          },
+          "byCategory": {
+            "new": 5
+          },
+          "samples": [
+            {
+              "key": "CCL-3444",
+              "summary": "Executive\u2019s supervisor changing UI needed so that it not need to edit from user creation UI",
+              "status": "DECISION PENDING",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3443",
+              "summary": "Combo pack gift items - Process to develop",
+              "status": "To Do",
+              "assignee": "Shibly Sohaib"
+            },
+            {
+              "key": "CCL-3441",
+              "summary": "Without amendment sales executives assign with dealer option",
+              "status": "DECISION PENDING",
+              "assignee": "Sharif Rayhan Ahmed"
+            },
+            {
+              "key": "CCL-3439",
+              "summary": "DELIVERY REGISTER report filter Packing Type > Bag & Bulk ",
+              "status": "To Do",
+              "assignee": "Md Sohanur Rahman"
+            },
+            {
+              "key": "CCL-3427",
+              "summary": "New Purchase order format: Local and Foreign Purchase for C process",
+              "status": "To Do",
+              "assignee": "Shibly Sohaib"
+            }
+          ],
+          "cadence": "Week of 22\u201328 Sep",
+          "overdueUnreleased": false
+        },
+        {
+          "name": "CCL Release v2.5",
+          "released": false,
+          "releaseDate": "2026-10-04",
+          "startDate": "2026-09-27",
+          "issueTotal": 2,
+          "done": 0,
+          "open": 2,
+          "pctDone": 0.0,
+          "byStatus": {
+            "To Do": 2
+          },
+          "byCategory": {
+            "new": 2
+          },
+          "samples": [
+            {
+              "key": "CCL-3445",
+              "summary": "Fleet report menu assign inventory role name WS Initiator and MI Initiator-",
+              "status": "To Do",
+              "assignee": "Shibly Sohaib"
+            },
+            {
+              "key": "CCL-3440",
+              "summary": "Add Wing-Zone-District ",
+              "status": "To Do",
+              "assignee": "Md Sohanur Rahman"
+            }
+          ],
+          "cadence": "Week of 29 Sep\u20135 Oct",
+          "overdueUnreleased": false
+        }
+      ]
+    },
+    {
+      "projectKey": "DO",
+      "label": "DO \u00b7 MiME Connect / MC / related",
+      "releases": [
+        {
+          "name": "MC Release v6.16",
+          "released": true,
+          "releaseDate": "2026-08-08",
+          "startDate": "2026-07-19",
+          "issueTotal": 14,
+          "done": 14,
+          "open": 0,
+          "pctDone": 100.0,
+          "byStatus": {
+            "Done": 14
+          },
+          "byCategory": {
+            "done": 14
+          },
+          "samples": [
+            {
+              "key": "DO-5492",
+              "summary": "Corporate opening closing reduce runtime by batch wise execution ",
+              "status": "Done",
+              "assignee": "Saif Ahmed Anik"
+            },
+            {
+              "key": "DO-5490",
+              "summary": "Database systems (django, odoo,mysql) need to be tcp connection alive time tuning",
+              "status": "Done",
+              "assignee": "Mahbub Alum Talukder"
+            },
+            {
+              "key": "DO-5488",
+              "summary": "[Corporate Collection] Child customer should not be fetch during corporate collection",
+              "status": "Done",
+              "assignee": "Mahbub Alum Talukder"
+            },
+            {
+              "key": "DO-5487",
+              "summary": "[MC]: Need to add Expiration related 3 cards in the dashboard.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5486",
+              "summary": "[Associate_Portal]: Improvement needed in associate portal.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5485",
+              "summary": "[Associate_Portal]: Sticky header needs to be implemented throughout the portal.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5483",
+              "summary": "Updated signed Invoice Format generation on MiME Connect for corporate postpaid customer",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5482",
+              "summary": "Enable to upload collections via Excel files, multiple times within a month for all segments customers on MiME",
+              "status": "Done",
+              "assignee": "Saif Ahmed Anik"
+            },
+            {
+              "key": "DO-5481",
+              "summary": "[Associate_Portal]: Need to add Expiration related 3 cards in the dashboard.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5480",
+              "summary": "[MC]: Payment Gateway logs (Bkash web pg, Bkash Paybill, Nagad web pw,SSL web pw)",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            }
+          ],
+          "cadence": null,
+          "overdueUnreleased": false,
+          "hygieneNote": null
+        },
+        {
+          "name": "MC Release v6.17",
+          "released": true,
+          "releaseDate": "2026-08-29",
+          "startDate": "2026-08-10",
+          "issueTotal": 12,
+          "done": 12,
+          "open": 0,
+          "pctDone": 100.0,
+          "byStatus": {
+            "Done": 12
+          },
+          "byCategory": {
+            "done": 12
+          },
+          "samples": [
+            {
+              "key": "DO-5543",
+              "summary": "ONU reboot feature option from Associate Portal and MC system",
+              "status": "Done",
+              "assignee": "Mahbub Alum Talukder"
+            },
+            {
+              "key": "DO-5529",
+              "summary": "MiME Talk recharge feature enhancements.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5520",
+              "summary": "[MC]: Need to add loader while searching by keyword in Customer Payment Transactions page.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5517",
+              "summary": "[MC & Associate]: \"Expired Yesterday\" expiration card needs to be added for both MC & Associate.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5498",
+              "summary": "[MC & Myportal] Corporate Invoice Prorate Calculation Revamp if customer onboarded middle of month",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5494",
+              "summary": "[MiME Connect] the customer needs to do bulk recharge for MiME Talk numbers as like as MC including each actio",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5493",
+              "summary": "[MC]: Dashboard MAC based ISP cards section needs to be more compact.",
+              "status": "Done",
+              "assignee": "ABM Shihab Uddin"
+            },
+            {
+              "key": "DO-5489",
+              "summary": "[Live Issue] Sales and revenue data got mismatch due to undo transaction.",
+              "status": "Done",
+              "assignee": "Md Zahid Hassan"
+            },
+            {
+              "key": "DO-5377",
+              "summary": "[MC & Associate_Portal]: ONU Details need to show in PPPoE user (customer) profile detail page",
+              "status": "Done",
+              "assignee": "Mahbub Alum Talukder"
+            },
+            {
+              "key": "DO-5358",
+              "summary": "[MC & Associate_Portal]: Client Router Point-to-Point Ping Status Check Option from Associate Portal and MC sy",
+              "status": "Done",
+              "assignee": "Mahbub Alum Talukder"
+            }
+          ],
+          "cadence": null,
+          "overdueUnreleased": false,
+          "hygieneNote": null
+        },
+        {
+          "name": "MC Release v6.18",
+          "released": false,
+          "releaseDate": null,
+          "startDate": "2026-08-31",
+          "issueTotal": 8,
+          "done": 1,
+          "open": 7,
+          "pctDone": 12.5,
+          "byStatus": {
+            "To Do": 5,
+            "Issue Found": 1,
+            "QA Testing": 1,
+            "Done": 1
+          },
+          "byCategory": {
+            "indeterminate": 2,
+            "new": 5,
+            "done": 1
+          },
+          "samples": [
+            {
+              "key": "DO-5566",
+              "summary": "Implement Bkash, nagad, SSL Commrz PGW - Retry Posted button",
+              "status": "Issue Found",
+              "assignee": "Saif Ahmed Anik"
+            },
+            {
+              "key": "DO-5561",
+              "summary": "[MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual Clients (Expired ) from Admin Po",
+              "status": "To Do",
+              "assignee": "Mahbub Alum Talukder"
+            },
+            {
+              "key": "DO-5550",
+              "summary": "Convert all count data (number) into metrics decemal values in MC dashboard",
+              "status": "To Do",
+              "assignee": "Saif Ahmed Anik"
+            },
+            {
+              "key": "DO-5548",
+              "summary": "Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+              "status": "QA Testing",
+              "assignee": "Saif Ahmed Anik"
+            },
+            {
+              "key": "DO-5542",
+              "summary": "Download  of customer data, including NAS, POP, PON, and ONU Interface information | FTTX",
+              "status": "To Do",
+              "assignee": "Saif Ahmed Anik"
+            },
+            {
+              "key": "DO-5477",
+              "summary": "If radius/pppoe username contain space,realtime graph is not loading from mikrotik",
+              "status": "Done",
+              "assignee": "Mahbub Alum Talukder"
+            },
+            {
+              "key": "DO-5359",
+              "summary": "[MC & Associate_Portal]: Client Router login Option from User Profile from Associate Portal and MC system",
+              "status": "To Do",
+              "assignee": "Hasin Arman"
+            },
+            {
+              "key": "DO-5264",
+              "summary": "Cron Job optimization/streamlining  issue.",
+              "status": "To Do",
+              "assignee": "Mahbub Alum Talukder"
+            }
+          ],
+          "cadence": "Current MC train (no weekly releaseDate set)",
+          "overdueUnreleased": false,
+          "hygieneNote": "Set weekly releaseDate on MC Release versions to match CCL cadence"
+        }
+      ],
+      "doneThisWeekSamples": [
+        {
+          "key": "DO-5559",
+          "summary": "FTTX Observations",
+          "status": "READY FOR DEPLOYMENT",
+          "fixVersions": [],
+          "assignee": "ABM Shihab Uddin"
+        },
+        {
+          "key": "DO-5556",
+          "summary": "Corporate customers service line needs to be updated at the end of the month",
+          "status": "READY FOR DEPLOYMENT",
+          "fixVersions": [],
+          "assignee": "ABM Shihab Uddin"
+        },
+        {
+          "key": "DO-5519",
+          "summary": "[Associate_Portal]: Need to add date range filter for Payment Undo Log.",
+          "status": "READY FOR DEPLOYMENT",
+          "fixVersions": [],
+          "assignee": "ABM Shihab Uddin"
+        },
+        {
+          "key": "DO-5549",
+          "summary": "Fix company name on all email",
+          "status": "Done",
+          "fixVersions": [],
+          "assignee": "ABM Shihab Uddin"
+        },
+        {
+          "key": "DO-5557",
+          "summary": "Balance check should be removed during bulk recharge preview.",
+          "status": "READY FOR DEPLOYMENT",
+          "fixVersions": [],
+          "assignee": "ABM Shihab Uddin"
+        }
+      ],
+      "openWithoutFixVersionSample": [
+        {
+          "key": "DO-5570",
+          "summary": "[Test Cases]: Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy model",
+          "status": "Testing",
+          "fixVersions": [],
+          "assignee": "ABM Shihab Uddin"
+        },
+        {
+          "key": "DO-5574",
+          "summary": "Download button not working correctly for OLT/PON sync feature.",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Saif Ahmed Anik"
+        },
+        {
+          "key": "DO-5573",
+          "summary": "Dropdown not working correctly in OLT/PON sync page.",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Saif Ahmed Anik"
+        },
+        {
+          "key": "DO-5572",
+          "summary": "NAS list needs to be colored based on their active/inactive just the way it has been done throughout",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Saif Ahmed Anik"
+        },
+        {
+          "key": "DO-5571",
+          "summary": "Duplicate sync button needs to be removed.",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Saif Ahmed Anik"
+        },
+        {
+          "key": "DO-5569",
+          "summary": "[Test Cases] OLT sync",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "ABM Shihab Uddin"
+        },
+        {
+          "key": "DO-5568",
+          "summary": "CR management Portal Test",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Md Zahid Hassan"
+        },
+        {
+          "key": "DO-5563",
+          "summary": "[Test Case][MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual Clients (Ex",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Md Zahid Hassan"
+        },
+        {
+          "key": "DO-5565",
+          "summary": "There must be a log in Services tab about bundle billable active/inactive.",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Saif Ahmed Anik"
+        },
+        {
+          "key": "DO-5564",
+          "summary": "[Test Case] Cron Job optimization/streamlining  issue.",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Md Zahid Hassan"
+        }
+      ],
+      "openWithoutFixVersionSampleCount": 42
+    },
+    {
+      "projectKey": "KTBL",
+      "label": "KTBL",
+      "releases": [
+        {
+          "name": "KTBL_Accounting_Module_Release_V1.1",
+          "released": false,
+          "releaseDate": "2026-09-09",
+          "startDate": "2026-09-09",
+          "issueTotal": 1,
+          "done": 1,
+          "open": 0,
+          "pctDone": 100.0,
+          "byStatus": {
+            "Done": 1
+          },
+          "byCategory": {
+            "done": 1
+          },
+          "samples": [
+            {
+              "key": "KTBL-12",
+              "summary": "Voucher List Export Report",
+              "status": "Done",
+              "assignee": "Mustakim Rahman"
+            }
+          ],
+          "cadence": "Week of 8\u201314 Sep",
+          "overdueUnreleased": true,
+          "note": "Issues Done \u2014 mark version Released in Jira"
+        }
+      ]
+    },
+    {
+      "projectKey": "CCDL",
+      "label": "CCDL",
+      "releases": [
+        {
+          "name": "CCDL Release v1.0",
+          "released": false,
+          "releaseDate": null,
+          "startDate": null,
+          "issueTotal": 0,
+          "done": 0,
+          "open": 0,
+          "pctDone": 0.0,
+          "byStatus": {},
+          "byCategory": {},
+          "samples": [],
+          "cadence": null,
+          "hygieneNote": "Release exists but almost no issues tagged to fixVersion \u2014 assign open work to weekly releases",
+          "openIssuesWithoutFixVersionApprox": 89
+        }
+      ],
+      "issuesWithAnyFixVersionSample": [],
+      "openWithoutFixVersionSample": [
+        {
+          "key": "CCDL-571",
+          "summary": "[Access Right] : Transport Initiator and Transport HoD should get fleet menu permission to create, e",
+          "status": "QA Testing",
+          "fixVersions": [],
+          "assignee": "Stein Joachim Rebeiro"
+        },
+        {
+          "key": "CCDL-579",
+          "summary": "[Sales Customer Wise Credit Limit Report]  Add filter column party name",
+          "status": "Review",
+          "fixVersions": [],
+          "assignee": "S.M. Mustafizur Rahman"
+        },
+        {
+          "key": "CCDL-580",
+          "summary": "[Inventory balance report ]   Location multipul selection required",
+          "status": "Review",
+          "fixVersions": [],
+          "assignee": "S.M. Mustafizur Rahman"
+        },
+        {
+          "key": "CCDL-581",
+          "summary": "[District average report]  ",
+          "status": "Review",
+          "fixVersions": [],
+          "assignee": "S.M. Mustafizur Rahman"
+        },
+        {
+          "key": "CCDL-582",
+          "summary": "[Delivery register (region wise summary )]    Sales executive list only visible sales and marketing ",
+          "status": "Review",
+          "fixVersions": [],
+          "assignee": "S.M. Mustafizur Rahman"
+        },
+        {
+          "key": "CCDL-510",
+          "summary": "List of CCDL observation & CR",
+          "status": "Review",
+          "fixVersions": [],
+          "assignee": "Mustakim Rahman"
+        },
+        {
+          "key": "CCDL-596",
+          "summary": "[Customer] : According to client, sales admin should get customer approve button permission.",
+          "status": "Miscellaneous",
+          "fixVersions": [],
+          "assignee": null
+        },
+        {
+          "key": "CCDL-607",
+          "summary": "[MRR] : CCDLMRR/0626/000450 is not reflected in Inventory Reports",
+          "status": "Issue Found",
+          "fixVersions": [],
+          "assignee": "Md Sohanur Rahman"
+        },
+        {
+          "key": "CCDL-609",
+          "summary": "Need to show DO status.",
+          "status": "QA Testing",
+          "fixVersions": [],
+          "assignee": "A K M Faisal"
+        },
+        {
+          "key": "CCDL-608",
+          "summary": "Remove unwanted Menu",
+          "status": "To Do",
+          "fixVersions": [],
+          "assignee": "Md Sohanur Rahman"
+        }
+      ]
+    }
+  ]
+}

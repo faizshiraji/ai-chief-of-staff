@@ -9,6 +9,8 @@ import com.stardust.assistant.message.WhatsAppMessageRecord;
 import com.stardust.assistant.message.WhatsAppMessageRepository;
 import com.stardust.assistant.note.Note;
 import com.stardust.assistant.note.NoteRepository;
+import com.stardust.assistant.connector.jira.JiraFollowUpService;
+import com.stardust.assistant.connector.jira.JiraIssue;
 import com.stardust.assistant.draft.OutboundDraftService;
 import com.stardust.assistant.task.Task;
 import com.stardust.assistant.task.TaskRepository;
@@ -45,6 +47,7 @@ public class MorningBriefingService {
     private final WhatsAppMessageRepository whatsAppMessageRepository;
     private final CalendarTaskService calendarTaskService;
     private final OutboundDraftService outboundDraftService;
+    private final JiraFollowUpService jiraFollowUpService;
 
     public String buildBriefing() {
         calendarTaskService.ensureTasksForUpcomingEvents();
@@ -55,6 +58,7 @@ public class MorningBriefingService {
 
         sections.add(buildCalendarSection());
         sections.add(buildTasksSection());
+        sections.add(buildJiraSection());
         sections.add(buildInboxSection());
         sections.add(buildNotesSection());
 
@@ -100,6 +104,43 @@ public class MorningBriefingService {
             sb.append("\n  • ").append(t.getTitle());
         }
         if (pending.size() > 5) sb.append("\n  … and ").append(pending.size() - 5).append(" more");
+        return sb.toString();
+    }
+
+    private String buildJiraSection() {
+        List<JiraIssue> mine = jiraFollowUpService.findMyOpenIssues();
+        List<JiraFollowUpService.TeamFollowUpGroup> team = jiraFollowUpService.findTeamFollowUpGroups();
+
+        if (mine.isEmpty() && team.isEmpty()) {
+            return "🎯 Jira: No open issues synced (configure in Connections).";
+        }
+
+        StringBuilder sb = new StringBuilder("🎯 Jira");
+        if (!mine.isEmpty()) {
+            sb.append("\n  My open issues (").append(mine.size()).append("):");
+            int shown = 0;
+            for (JiraIssue issue : mine) {
+                if (shown++ >= 5) break;
+                sb.append("\n  • ").append(issue.getIssueKey()).append(" — ")
+                    .append(truncate(issue.getSummary(), 60));
+            }
+            if (mine.size() > 5) sb.append("\n  … and ").append(mine.size() - 5).append(" more");
+        }
+
+        if (!team.isEmpty()) {
+            sb.append("\n  Team follow-ups:");
+            for (JiraFollowUpService.TeamFollowUpGroup group : team) {
+                String keys = group.issues().stream()
+                    .limit(4)
+                    .map(JiraIssue::getIssueKey)
+                    .reduce((a, b) -> a + ", " + b)
+                    .orElse("");
+                sb.append("\n  • ").append(group.assigneeName());
+                if (group.staleCount() > 0) sb.append(" — ").append(group.staleCount()).append(" stale");
+                if (group.dueCount() > 0) sb.append(", ").append(group.dueCount()).append(" due");
+                if (!keys.isEmpty()) sb.append(": ").append(keys);
+            }
+        }
         return sb.toString();
     }
 

@@ -105,13 +105,19 @@ public class MeetingPrepService {
         lines.add("📋 Meeting prep — " + event.getTitle());
         lines.add("When: " + event.getStartAt().format(FMT)
             + (event.getLocation() != null ? " @ " + event.getLocation() : ""));
-        if (event.getDescription() != null) lines.add("Agenda: " + event.getDescription());
+        if (event.getAgenda() != null && !event.getAgenda().isBlank()) {
+            lines.add("Agenda: " + event.getAgenda());
+        } else if (event.getDescription() != null) {
+            lines.add("Agenda: " + event.getDescription());
+        }
 
-        if (event.getContactId() != null) {
-            Contact c = contactRepository.findById(event.getContactId()).orElse(null);
-            if (c != null) lines.add("Attendee: " + c.getName() + " (" + c.getRole() + ")");
+        for (Long contactId : attendeeContactIds(event)) {
+            Contact c = contactRepository.findById(contactId).orElse(null);
+            if (c == null) continue;
+            lines.add("Attendee: " + c.getName() + (c.getRole() != null ? " (" + c.getRole() + ")" : "")
+                + " [P" + c.getPriority() + "]");
 
-            for (Note n : noteRepository.findByContactIdOrderByCreatedAtDesc(event.getContactId(), PageRequest.of(0, 3))) {
+            for (Note n : noteRepository.findByContactIdOrderByCreatedAtDesc(contactId, PageRequest.of(0, 2))) {
                 lines.add("Note: " + truncate(n.getContent(), 150));
             }
 
@@ -119,6 +125,21 @@ public class MeetingPrepService {
         }
         lines.add("\nReview this prep, then add meeting notes after the call.");
         return String.join("\n", lines);
+    }
+
+    private List<Long> attendeeContactIds(CalendarEvent event) {
+        List<Long> ids = new ArrayList<>();
+        if (event.getAttendees() != null) {
+            for (CalendarEventAttendee attendee : event.getAttendees()) {
+                if (attendee.getContactId() != null && !ids.contains(attendee.getContactId())) {
+                    ids.add(attendee.getContactId());
+                }
+            }
+        }
+        if (ids.isEmpty() && event.getContactId() != null) {
+            ids.add(event.getContactId());
+        }
+        return ids;
     }
 
     private void appendRecentMessages(List<String> lines, Contact c) {
@@ -130,7 +151,7 @@ public class MeetingPrepService {
             }
         }
         for (WhatsAppMessageRecord m : whatsAppRepository.findTop100ByOrderByIngestedAtDesc()) {
-            if (c.getPhone() != null && c.getPhone().equals(m.getSenderPhone())) {
+            if (c.matchesPhone(m.getSenderPhone())) {
                 lines.add("Recent WhatsApp: " + truncate(m.getSummary(), 100));
                 if (++added >= 2) return;
             }

@@ -4,8 +4,10 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 # Empty base URL — nginx proxies /api and /ws to backend
+ARG VITE_APP_TIMEZONE=Asia/Dhaka
 ENV VITE_API_BASE_URL=
 ENV VITE_WS_URL=
+ENV VITE_APP_TIMEZONE=$VITE_APP_TIMEZONE
 RUN npm run build
 
 FROM nginx:stable-alpine

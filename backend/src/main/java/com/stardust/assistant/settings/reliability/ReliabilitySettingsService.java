@@ -42,6 +42,22 @@ public class ReliabilitySettingsService {
         return getOrCreate().isPauseAi();
     }
 
+    /**
+     * Kill switch used when Anthropic billing/credits fail so live + deferred
+     * analysis stop issuing HTTP calls until the operator clears Pause AI.
+     */
+    @Transactional
+    public void setPauseAi(boolean pause) {
+        ReliabilitySettings s = getOrCreate();
+        if (s.isPauseAi() == pause) {
+            return;
+        }
+        s.setPauseAi(pause);
+        repository.save(s);
+        auditService.log("SETTINGS_CHANGE", "system", "RELIABILITY_SETTINGS", 1L,
+            pause ? "AI paused automatically" : "AI pause cleared", null);
+    }
+
     public boolean isQueueOnApiFailure() {
         return getOrCreate().isQueueOnApiFailure();
     }

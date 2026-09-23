@@ -46,6 +46,9 @@ public class ExchangeSettingsService {
         dto.setPasswordSet(s.getPassword() != null && !s.getPassword().isBlank());
         dto.setConnected(isConnected(s));
         dto.setLastError(s.getLastError());
+        dto.setCalendarLastSyncAt(s.getCalendarLastSyncAt() != null
+            ? s.getCalendarLastSyncAt().toString() : null);
+        dto.setCalendarLastError(s.getCalendarLastError());
         return dto;
     }
 

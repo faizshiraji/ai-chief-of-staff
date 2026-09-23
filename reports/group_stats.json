@@ -1,0 +1,29 @@
+{
+  "CCPLC ERP Software Support": {
+    "messages": 132,
+    "sessions": 38,
+    "tickets": 29,
+    "open": 20,
+    "resolved": 9,
+    "from": "2026-07-03 17:08",
+    "to": "2026-07-28 22:38"
+  },
+  "CCDL Apps Support": {
+    "messages": 1111,
+    "sessions": 238,
+    "tickets": 158,
+    "open": 102,
+    "resolved": 56,
+    "from": "2026-05-14 16:47",
+    "to": "2026-07-28 16:09"
+  },
+  "CCDL ERP Software Support": {
+    "messages": 309,
+    "sessions": 49,
+    "tickets": 41,
+    "open": 13,
+    "resolved": 28,
+    "from": "2026-07-03 00:08",
+    "to": "2026-07-27 18:36"
+  }
+}

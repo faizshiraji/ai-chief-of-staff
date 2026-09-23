@@ -60,6 +60,7 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import api from '@/api/client'
+import { formatDateTime } from '@/utils/datetime'
 
 const loading = ref(false)
 const drafts = ref([])
@@ -105,7 +106,7 @@ function copy(d) {
 }
 
 function formatTime(iso) {
-  return iso ? new Date(iso).toLocaleString() : ''
+  return iso ? formatDateTime(iso) : ''
 }
 
 onMounted(load)

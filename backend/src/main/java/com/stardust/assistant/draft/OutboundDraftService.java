@@ -22,7 +22,10 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -200,6 +203,54 @@ public class OutboundDraftService {
 
     public List<OutboundDraft> draftsForTask(Long taskId) {
         return draftRepository.findByTaskIdOrderByCreatedAtAsc(taskId);
+    }
+
+    public Map<Long, List<OutboundDraft>> draftsForTasks(List<Long> taskIds) {
+        if (taskIds == null || taskIds.isEmpty()) {
+            return Collections.emptyMap();
+        }
+        Map<Long, List<OutboundDraft>> grouped = new LinkedHashMap<>();
+        for (OutboundDraft draft : draftRepository.findByTaskIdInOrderByTaskIdAscCreatedAtAsc(taskIds)) {
+            grouped.computeIfAbsent(draft.getTaskId(), ignored -> new java.util.ArrayList<>()).add(draft);
+        }
+        return grouped;
+    }
+
+    @Transactional
+    public OutboundDraft createTaskReplyDraft(Task task, String body, String subject) {
+        OutboundDraft draft = new OutboundDraft();
+        draft.setDraftType(DraftType.REPLY);
+        draft.setTaskId(task.getId());
+
+        if (task.getMessageRecordId() != null && task.getMessageSource() != null) {
+            String source = normalizeSource(task.getMessageSource());
+            draft.setMessageRecordId(task.getMessageRecordId());
+            draft.setMessageSource(source);
+            populateReplyRecipient(draft, task.getMessageRecordId(), source);
+            draft.setContextBundle(contextService.buildContextBundle(
+                task.getMessageRecordId(), source, task.getSourceContactId()));
+        } else if (task.getSourceContactId() != null) {
+            Contact contact = contactRepository.findById(task.getSourceContactId()).orElse(null);
+            if (contact != null) {
+                draft.setRecipientContactId(contact.getId());
+                draft.setRecipientName(contact.getName());
+                draft.setRecipientPhone(contact.getPhone());
+                draft.setRecipientEmail(contact.getEmail());
+                draft.setChannel(resolveChannel(contact));
+            }
+        }
+
+        String draftBody = body != null && !body.isBlank()
+            ? body
+            : (task.getActionDetail() != null && !task.getActionDetail().isBlank()
+                ? task.getActionDetail()
+                : "Following up on: " + task.getTitle());
+        draft.setBody(contextService.buildReplyBody(draftBody, null));
+        if (subject != null && !subject.isBlank()) {
+            draft.setSubject(subject.trim());
+        }
+        draft.setStatus(DraftStatus.READY);
+        return draftRepository.save(draft);
     }
 
     @Transactional

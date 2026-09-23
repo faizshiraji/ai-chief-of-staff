@@ -18,7 +18,15 @@ public class Task {
     private String messageSource;
     private String title;
     @Column(columnDefinition = "TEXT")
+    private String summary;
+    @Column(columnDefinition = "TEXT")
+    private String summaryBn;
+    private String suggestedAction;
+    @Column(columnDefinition = "TEXT")
     private String actionDetail;
+    @Column(columnDefinition = "TEXT")
+    private String actionDetailBn;
+    private LocalDateTime sourceReceivedAt;
     private String urgency;
 
     @Column(nullable = false)
@@ -47,4 +55,14 @@ public class Task {
 
     private LocalDateTime approvedAt;
     private LocalDateTime completedAt;
+
+    private String actionType;
+    private LocalDateTime convertedAt;
+
+    private Long parentTaskId;
+
+    private String jiraIssueKey;
+
+    @Column(columnDefinition = "TEXT")
+    private String outcomeSummary;
 }

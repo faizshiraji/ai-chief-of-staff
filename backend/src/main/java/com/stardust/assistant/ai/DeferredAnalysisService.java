@@ -9,7 +9,11 @@ import com.stardust.assistant.dto.IncomingMessage;
 import com.stardust.assistant.message.MessageStoreService;
 import com.stardust.assistant.audit.AuditService;
 import com.stardust.assistant.notification.NotificationService;
+import com.stardust.assistant.routing.AnalysisRoutingService;
+import com.stardust.assistant.settings.claude.ClaudeRuntimeConfig;
+import com.stardust.assistant.settings.claude.ClaudeSettingsService;
 import com.stardust.assistant.settings.cost.CostSettingsService;
+import com.stardust.assistant.settings.reliability.ReliabilitySettingsService;
 import com.stardust.assistant.task.TaskService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +36,7 @@ public class DeferredAnalysisService {
     private final DeferredAnalysisRepository repository;
     private final ObjectMapper objectMapper;
     private final ClaudeService claudeService;
+    private final AnalysisRoutingService analysisRoutingService;
     private final MessageStoreService messageStore;
     private final NotificationService notificationService;
     private final TaskService taskService;
@@ -42,6 +47,8 @@ public class DeferredAnalysisService {
     private final CostSettingsService costSettingsService;
     private final AuditService auditService;
     private final AnalysisAttributionService analysisAttributionService;
+    private final ReliabilitySettingsService reliabilitySettingsService;
+    private final ClaudeSettingsService claudeSettingsService;
 
     @Value("${claude.batch.enabled:true}")
     private boolean batchEnabled;
@@ -67,21 +74,25 @@ public class DeferredAnalysisService {
     @Transactional
     public void enqueue(Long recordId, IncomingMessage message) {
         try {
-            DeferredAnalysis record = new DeferredAnalysis();
-            record.setMessageRecordId(recordId);
-            record.setMessageSource("EMAIL");
-            record.setPayloadJson(objectMapper.writeValueAsString(message));
-            record.setStatus("QUEUED");
-            record.setCreatedAt(LocalDateTime.now());
+            String source = "whatsapp".equalsIgnoreCase(message.getSource()) ? "WHATSAPP" : "EMAIL";
+            String payloadJson = objectMapper.writeValueAsString(message);
+            DeferredAnalysis record = DeferredAnalysisUpsert.prepare(
+                repository.findByMessageRecordIdAndMessageSource(recordId, source),
+                recordId,
+                source,
+                payloadJson,
+                LocalDateTime.now()
+            );
             repository.save(record);
 
             AiAnalysisResult pending = new AiAnalysisResult();
-            pending.setAnalysisStatus("PENDING_DEFERRED");
+            pending.setAnalysisStatus(AnalysisStatus.PENDING_DEFERRED);
             pending.setSummary("Queued for batch analysis");
             pending.setUrgency("LOW");
             pending.setSuggestedAction("TASK");
             messageStore.applyAnalysis(recordId, message, pending);
-            log.info("Deferred analysis queued for email record #{}", recordId);
+            log.info("Deferred analysis upserted for {} record #{} (id={})",
+                source, recordId, record.getId());
         } catch (Exception e) {
             log.error("Failed to enqueue deferred analysis: {}", e.getMessage());
         }
@@ -90,6 +101,16 @@ public class DeferredAnalysisService {
     @Scheduled(cron = "${claude.batch.cron:0 0 2 * * *}")
     public void processBatch() {
         if (!batchEnabled) return;
+
+        if (reliabilitySettingsService.isPauseAi()) {
+            log.info("Deferred batch skipped — AI paused (kill switch)");
+            return;
+        }
+        ClaudeRuntimeConfig cfg = claudeSettingsService.getRuntimeConfig();
+        if (!cfg.isConfigured() || !cfg.isEnabled()) {
+            log.info("Deferred batch skipped — Claude disabled or not configured");
+            return;
+        }
 
         List<DeferredAnalysis> queued = repository.findByStatusOrderByCreatedAtAsc("QUEUED");
         if (queued.isEmpty()) return;
@@ -118,8 +139,8 @@ public class DeferredAnalysisService {
                 return;
             }
 
-            AiAnalysisResult analysis = claudeService.analyzeMessage(
-                message, item.getMessageRecordId(), message.getSource());
+            AiAnalysisResult analysis = analysisRoutingService.analyze(
+                message, item.getMessageRecordId(), message.getSource(), sender, resolution.effectivePriority());
             analysis.setRecordId(item.getMessageRecordId());
             analysis.setOriginalMessage(message);
             String taskReason = taskEligibilityService.shouldAutoCreateTask(analysis, sender)

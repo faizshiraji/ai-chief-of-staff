@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/webhook")
@@ -26,15 +27,24 @@ public class WhatsAppWebhookController {
     @PostMapping("/whatsapp")
     @SecurityRequirements
     @Operation(summary = "Receive WhatsApp message", description = "WATI or whatsapp-web.js bridge POSTs new messages here — public endpoint")
-    public void receiveWhatsApp(@RequestBody String payload) {
+    public Map<String, Object> receiveWhatsApp(@RequestBody String payload) {
         try {
             JsonNode root = objectMapper.readTree(payload);
             IncomingMessage msg = parsePayload(root);
-            if (msg == null) return;
+            if (msg == null) {
+                return Map.of("stored", false, "skipped", true);
+            }
 
-            messageProcessor.processAndAnalyze(msg);
+            // Bridge backfill: store immediately, analyze in background
+            if (messageProcessor.ingestOnly(msg)) {
+                log.info("WhatsApp message stored: {}", msg.getRawId());
+                return Map.of("stored", true, "duplicate", false, "rawId", msg.getRawId());
+            }
+            log.debug("WhatsApp message already stored: {}", msg.getRawId());
+            return Map.of("stored", false, "duplicate", true, "rawId", msg.getRawId());
         } catch (Exception e) {
             log.error("WhatsApp webhook error: {}", e.getMessage());
+            return Map.of("stored", false, "error", e.getMessage() != null ? e.getMessage() : "webhook error");
         }
     }
 
@@ -53,6 +63,13 @@ public class WhatsAppWebhookController {
             msg.setSenderName(root.path("senderName").asText());
             msg.setContent(content.isBlank() ? "[media message]" : content);
             msg.setHasMedia(root.path("hasMedia").asBoolean(false));
+            String chatId = firstText(root, "chatId", "chat_id");
+            if (chatId != null && !chatId.isBlank()) {
+                msg.setChatId(chatId.trim());
+            }
+            if (root.has("isGroup") || root.has("is_group")) {
+                msg.setIsGroup(root.path("isGroup").asBoolean(root.path("is_group").asBoolean(false)));
+            }
             msg.setRawId(root.path("rawId").asText());
             msg.setReceivedAt(parseDateTime(root.path("receivedAt").asText(null)));
             return msg;
@@ -86,6 +103,15 @@ public class WhatsAppWebhookController {
                 return LocalDateTime.now();
             }
         }
+    }
+
+    private static String firstText(JsonNode root, String... fields) {
+        for (String field : fields) {
+            if (root.has(field) && !root.path(field).asText("").isBlank()) {
+                return root.path(field).asText();
+            }
+        }
+        return null;
     }
 
     @GetMapping("/whatsapp")

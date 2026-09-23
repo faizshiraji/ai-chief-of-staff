@@ -1,5 +1,6 @@
 package com.stardust.assistant.connector;
 
+import com.stardust.assistant.ai.AnalysisStatus;
 import com.stardust.assistant.ai.ClaudeService;
 import com.stardust.assistant.ai.ContentExtractService;
 import com.stardust.assistant.ai.DeferredAnalysisService;
@@ -11,8 +12,10 @@ import com.stardust.assistant.dto.AiAnalysisResult;
 import com.stardust.assistant.dto.IncomingMessage;
 import com.stardust.assistant.draft.OutboundDraftService;
 import com.stardust.assistant.intelligence.SenderIntelligenceService;
+import com.stardust.assistant.message.MailDirection;
 import com.stardust.assistant.message.MessageStoreService;
 import com.stardust.assistant.notification.NotificationService;
+import com.stardust.assistant.routing.AnalysisRoutingService;
 import com.stardust.assistant.settings.reliability.ReliabilitySettingsService;
 import com.stardust.assistant.task.Task;
 import com.stardust.assistant.task.TaskService;
@@ -27,6 +30,7 @@ import org.springframework.stereotype.Service;
 public class MessageProcessor {
 
     private final ClaudeService claudeService;
+    private final AnalysisRoutingService analysisRoutingService;
     private final SenderIntelligenceService senderIntelligenceService;
     private final MessageStoreService messageStore;
     private final TaskService taskService;
@@ -39,6 +43,30 @@ public class MessageProcessor {
     private final AuditService auditService;
     private final ReliabilitySettingsService reliabilitySettingsService;
     private final AnalysisAttributionService analysisAttributionService;
+
+    /** Store message without running AI analysis — used during inbox backfill. */
+    public boolean ingestOnly(IncomingMessage message) {
+        if (messageStore.alreadyStored(message)) {
+            messageStore.refreshSenderPhoneIfStored(message);
+            return false;
+        }
+
+        SenderIntelligenceService.SenderResolution resolution = senderIntelligenceService.resolve(message);
+        Long recordId = messageStore.saveRawMessage(message, resolution.contact());
+        if (recordId == null) return false;
+
+        deferredAnalysisService.enqueue(recordId, prepareMessage(message));
+        notifyIngested(recordId, message);
+        return true;
+    }
+
+    private void notifyIngested(Long recordId, IncomingMessage message) {
+        AiAnalysisResult stub = new AiAnalysisResult();
+        stub.setRecordId(recordId);
+        stub.setOriginalMessage(message);
+        stub.setAnalysisStatus(AnalysisStatus.PENDING);
+        websocket.convertAndSend("/topic/new-analysis", stub);
+    }
 
     public void processAndAnalyze(IncomingMessage message) {
         if (messageStore.alreadyStored(message)) {
@@ -76,7 +104,8 @@ public class MessageProcessor {
             return;
         }
 
-        AiAnalysisResult analysis = claudeService.analyzeMessage(forAnalysis, recordId, message.getSource());
+        AiAnalysisResult analysis = analysisRoutingService.analyze(
+            forAnalysis, recordId, message.getSource(), sender, resolution.effectivePriority());
         analysis.setOriginalMessage(message);
         enrichAnalysis(message, sender, resolution, analysis);
 
@@ -96,8 +125,8 @@ public class MessageProcessor {
         if (sender == null) {
             sender = resolution.contact();
         }
-        AiAnalysisResult analysis = claudeService.analyzeMessage(
-            prepared, recordId, normalizeSource(original.getSource()));
+        AiAnalysisResult analysis = analysisRoutingService.analyze(
+            prepared, recordId, normalizeSource(original.getSource()), sender, resolution.effectivePriority());
         if (shouldRequeueOnFailure(analysis)) {
             deferredAnalysisService.enqueue(recordId, prepared);
             auditService.log("MESSAGE_QUEUED", "MESSAGE", recordId, "Re-queued after API failure");
@@ -105,20 +134,29 @@ public class MessageProcessor {
         }
         analysis.setOriginalMessage(original);
         enrichAnalysis(original, sender, resolution, analysis);
-        finalizeAnalysis(recordId, original, analysis, sender, resolution);
+        finalizeAnalysis(recordId, original, analysis, sender, resolution, true);
         return analysis;
     }
 
     public void finalizeAnalysis(Long recordId, IncomingMessage message, AiAnalysisResult analysis,
                                  Contact sender, SenderIntelligenceService.SenderResolution resolution) {
+        finalizeAnalysis(recordId, message, analysis, sender, resolution, false);
+    }
+
+    public void finalizeAnalysis(Long recordId, IncomingMessage message, AiAnalysisResult analysis,
+                                 Contact sender, SenderIntelligenceService.SenderResolution resolution,
+                                 boolean fromReanalyze) {
         analysis.setRecordId(recordId);
         analysis.setOriginalMessage(message);
 
         messageStore.applyAnalysis(recordId, message, analysis);
-        outboundDraftService.upsertReplyDraft(analysis);
+        boolean outbound = MailDirection.isOutbound(message);
+        if (!outbound) {
+            outboundDraftService.upsertReplyDraft(analysis);
+        }
         websocket.convertAndSend("/topic/new-analysis", analysis);
 
-        if ("HIGH".equals(analysis.getUrgency())) {
+        if (!outbound && "HIGH".equals(analysis.getUrgency())) {
             notificationService.sendEmergencyAlert(
                 message.getSenderName(),
                 analysis.getSummary(),
@@ -126,8 +164,8 @@ public class MessageProcessor {
             );
         }
 
-        if (taskEligibilityService.shouldAutoCreateTask(analysis, sender)) {
-            String reason = taskEligibilityService.explainAutoCreate(analysis, sender);
+        if (!outbound && taskEligibilityService.shouldAutoCreateTask(analysis, sender, fromReanalyze)) {
+            String reason = taskEligibilityService.explainAutoCreate(analysis, sender, fromReanalyze);
             Task task = taskService.createPendingTask(analysis, message, sender, resolution, reason);
             if (task != null) {
                 auditService.log("TASK_CREATED", "TASK", task.getId(),
@@ -135,8 +173,8 @@ public class MessageProcessor {
             }
         }
 
-        log.info("Stored & analyzed → id:{} urgency:{} model:{} tokens:{}",
-            recordId, analysis.getUrgency(), analysis.getModelUsed(), analysis.getInputTokens());
+        log.info("Stored & analyzed → id:{} urgency:{} model:{} tokens:{} outbound:{}",
+            recordId, analysis.getUrgency(), analysis.getModelUsed(), analysis.getInputTokens(), outbound);
     }
 
     private void enrichAnalysis(IncomingMessage message, Contact sender,
@@ -163,14 +201,19 @@ public class MessageProcessor {
         copy.setReceivedAt(message.getReceivedAt());
         copy.setRawId(message.getRawId());
         copy.setHasMedia(message.isHasMedia());
+        copy.setChatId(message.getChatId());
+        copy.setIsGroup(message.getIsGroup());
+        copy.setFolder(message.getFolder());
+        copy.setDirection(message.getDirection());
+        copy.setToEmails(message.getToEmails());
         return copy;
     }
 
     private boolean shouldRequeueOnFailure(AiAnalysisResult analysis) {
+        if (analysis == null) return false;
+        if (AnalysisStatus.isRetryable(analysis.getAnalysisStatus())) return true;
         if (!reliabilitySettingsService.isQueueOnApiFailure()) return false;
-        String status = analysis.getAnalysisStatus();
-        return "API_ERROR".equals(status)
-            || (status != null && status.startsWith("API_ERROR_"));
+        return AnalysisStatus.isApiError(analysis.getAnalysisStatus());
     }
 
     private static String senderLabel(IncomingMessage message) {

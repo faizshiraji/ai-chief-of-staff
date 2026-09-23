@@ -35,7 +35,8 @@ public final class ClaudeResponseParser {
         } catch (Exception e) {
             log.error("Failed to parse Claude response: {}", e.getMessage());
             AiAnalysisResult fallback = AiAnalysisResult.fallback(new IncomingMessage());
-            fallback.setAnalysisStatus("PARSE_ERROR");
+            fallback.setAnalysisStatus(AnalysisStatus.PARSE_ERROR);
+            fallback.setLastError(truncate(e.getMessage(), 500));
             fallback.setModelUsed(modelUsed);
             return fallback;
         }
@@ -43,15 +44,18 @@ public final class ClaudeResponseParser {
 
     public static AiAnalysisResult apiErrorResult(int httpStatus, String body, String modelUsed) {
         AiAnalysisResult result = AiAnalysisResult.fallback(new IncomingMessage());
-        result.setAnalysisStatus("API_ERROR_" + httpStatus);
-        result.setSummary(truncate(body, 200));
+        result.setAnalysisStatus(AnalysisStatus.apiError(httpStatus));
+        String message = FailedAnalysisGuard.extractApiErrorMessage(body);
+        result.setSummary(message);
+        result.setLastError(truncate(message, 500));
         result.setModelUsed(modelUsed);
         return result;
     }
 
     private static AiAnalysisResult apiErrorResult(String message, String modelUsed) {
         AiAnalysisResult result = AiAnalysisResult.fallback(new IncomingMessage());
-        result.setAnalysisStatus("API_ERROR");
+        result.setAnalysisStatus(AnalysisStatus.API_ERROR);
+        result.setLastError(truncate(message, 500));
         result.setSummary(truncate(message, 200));
         result.setModelUsed(modelUsed);
         return result;
@@ -59,10 +63,21 @@ public final class ClaudeResponseParser {
 
     private static AiAnalysisResult parseError(String message, String modelUsed) {
         AiAnalysisResult result = AiAnalysisResult.fallback(new IncomingMessage());
-        result.setAnalysisStatus("PARSE_ERROR");
+        result.setAnalysisStatus(AnalysisStatus.PARSE_ERROR);
+        result.setLastError(truncate(message, 500));
         result.setSummary(message);
         result.setModelUsed(modelUsed);
         return result;
+    }
+
+    public static boolean isTruncated(String responseBody, ObjectMapper objectMapper) {
+        if (responseBody == null || responseBody.isBlank()) return false;
+        try {
+            JsonNode root = objectMapper.readTree(responseBody);
+            return "max_tokens".equals(root.path("stop_reason").asText());
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public static String extractAssistantText(JsonNode root) {
@@ -111,13 +126,19 @@ public final class ClaudeResponseParser {
         result.setUrgency(data.path("urgency").asText("MEDIUM"));
         result.setSuggestedAction(data.path("suggested_action").asText("TASK"));
         result.setSummary(data.path("summary").asText());
+        result.setSummaryBn(data.path("summary_bn").asText(null));
         result.setActionDetail(data.path("action_detail").asText());
+        result.setActionDetailBn(data.path("action_detail_bn").asText(null));
         result.setDraftReply(data.path("draft_reply").asText());
         result.setReminderMinutes(data.path("reminder_minutes").asInt(120));
         result.setReminderLabel(data.path("reminder_label").asText());
         result.setAiRationale(data.path("decision_rationale").asText(null));
         result.setModelUsed(modelUsed);
-        result.setAnalysisStatus("ANALYZED");
+        result.setAnalysisStatus(AnalysisStatus.ANALYZED);
+        String projectHint = data.path("project_hint").asText(null);
+        if (projectHint != null && !projectHint.isBlank() && !"null".equalsIgnoreCase(projectHint)) {
+            result.setProjectHint(projectHint.trim());
+        }
 
         JsonNode delegate = data.path("delegate_to");
         if (!delegate.isMissingNode() && delegate.path("contact_id").asInt(0) > 0) {

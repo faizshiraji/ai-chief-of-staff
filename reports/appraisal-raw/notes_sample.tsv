@@ -1,0 +1,8 @@
+Field	Type	Null	Key	Default	Extra
+id	bigint	NO	PRI	NULL	auto_increment
+contact_id	bigint	YES	MUL	NULL	
+message_source	enum('EMAIL','WHATSAPP')	YES	MUL	NULL	
+message_record_id	bigint	YES		NULL	
+title	varchar(255)	YES		NULL	
+content	text	NO		NULL	
+created_at	datetime(6)	NO		NULL	

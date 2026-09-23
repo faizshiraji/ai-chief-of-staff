@@ -16,4 +16,6 @@ public class ExchangeSettingsDto {
     private boolean passwordSet;
     private boolean connected;
     private String lastError;
+    private String calendarLastSyncAt;
+    private String calendarLastError;
 }

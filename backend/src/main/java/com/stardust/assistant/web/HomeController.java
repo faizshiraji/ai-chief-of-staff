@@ -3,6 +3,7 @@ package com.stardust.assistant.web;
 import com.stardust.assistant.ai.DeferredAnalysisService;
 import com.stardust.assistant.config.RedisHealthService;
 import com.stardust.assistant.connector.exchange.ExchangeSettingsService;
+import com.stardust.assistant.connector.jira.JiraSettingsService;
 import com.stardust.assistant.notification.FcmPushService;
 import com.stardust.assistant.notification.WhatsAppOutboundService;
 import com.stardust.assistant.cost.CostTrackingService;
@@ -25,6 +26,7 @@ import java.util.Map;
 public class HomeController {
 
     private final ExchangeSettingsService exchangeSettingsService;
+    private final JiraSettingsService jiraSettingsService;
     private final WhatsAppOutboundService whatsAppOutboundService;
     private final FcmPushService fcmPushService;
     private final DeferredAnalysisService deferredAnalysisService;
@@ -90,6 +92,7 @@ public class HomeController {
         body.put("status", "UP");
         body.put("exchangeConnected", exchangeSettingsService.isConnected());
         body.put("exchangeAccount", exchangeSettingsService.getAccountEmail());
+        body.put("jiraConnected", jiraSettingsService.isConnected());
 
         body.put("claudeConfigured", claudeSettingsService.isConfigured());
         body.put("whatsappBridgeReachable", whatsAppOutboundService.isBridgeReachable());

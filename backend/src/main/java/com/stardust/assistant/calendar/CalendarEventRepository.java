@@ -6,8 +6,12 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface CalendarEventRepository extends JpaRepository<CalendarEvent, Long> {
+
+    Optional<CalendarEvent> findBySourceAndMailboxEmailAndExternalId(
+        CalendarEventSource source, String mailboxEmail, String externalId);
 
     @Query("""
         select e from CalendarEvent e

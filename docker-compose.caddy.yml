@@ -1,0 +1,30 @@
+# HTTPS reverse proxy — run after main stack is up
+# Usage: docker compose -f docker-compose.caddy.yml up -d
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: ai-cos-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - ai-cos-proxy
+      - ai-cos
+
+networks:
+  ai-cos-proxy:
+    driver: bridge
+  ai-cos:
+    external: true
+    name: ai-chief-of-staff_ai-cos
+
+volumes:
+  caddy_data:
+  caddy_config:

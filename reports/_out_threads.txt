@@ -1,0 +1,90 @@
+===== EMAIL THREADS 10-17 SEP =====
+Jumbled BW lines; Aug 2026	3	2026-09-17	2026-09-17	Subrata Bhakta ~ Zahid Hassan
+Payment Deducted but Not Credited to MiME Account || MIME26010482	5	2026-09-16	2026-09-17	Mahbub Alum Talukder ~ Ranju Miah ~ Samy Ul Karim Khan ~ Sumon Sarker
+Issues with Corporate Closing Balance for Sep 2026 	1	2026-09-17	2026-09-17	Subrata Bhakta
+MoM for Accounting | Purchase | Inventory Modules - Review and Confirmation	4	2026-09-16	2026-09-17	Tipu Sultan ~ Shahanaz Summy ~ Tahrina Tanjeem ~ Mustakim Rahman
+Operation and Maintenance Module	5	2026-09-14	2026-09-17	Fazly Rabby ~ Shahinur Rahman ~ Mustakim Rahman
+Updated RCA for Help Desk Ticket (r2)	1	2026-09-17	2026-09-17	Samy Ul Karim Khan
+Request to Update Package Change History (r1)	1	2026-09-17	2026-09-17	Samy Ul Karim Khan
+Request to Update Bandwidth Update History (r1)	1	2026-09-17	2026-09-17	Samy Ul Karim Khan
+CCL & CCDL ERP Data Update	1	2026-09-17	2026-09-17	Burhan Uddin
+Conditional Offer for the Position of Assistant Engineer - DevOps	1	2026-09-17	2026-09-17	Shuvra Das
+Issues Identified || RE: MiME Connect Mobile App — Version 5 Update for Your Review	1	2026-09-17	2026-09-17	Atiqul Hoque Bappy
+Deactive customer's invoice issue	2	2026-09-16	2026-09-17	Zahid Hassan
+Accelerate growth with SAP Cloud ERP	1	2026-09-17	2026-09-17	SAP
+Md. Faiz Shiraji Doller, here is your weekly update for 16 Sept	1	2026-09-17	2026-09-17	Jira
+Team DevOps, here is your weekly update for 16 Sept	1	2026-09-17	2026-09-17	Jira
+Validity/Package Change Support [VPCS-20260916123000-ec0c5f65] completed	1	2026-09-16	2026-09-16	"MiME Connect"
+Request for Review and Confirmation of Access Control Sheet	3	2026-09-10	2026-09-16	Hashim Ali ~ A.K.M. Akhtaruzzaman ~ Sharif Rayhan Ahmed
+Require New Laptop PC for Intern	5	2026-09-16	2026-09-16	Mahbub Alum Talukder ~ Md Sohel ~ Abu Tareq Khan ~ Iqbal Alam Sabbir
+Team DevOps, your team is working on these pages -- join the conversation	1	2026-09-16	2026-09-16	Confluence
+? Limited-time college offer ends soon.	1	2026-09-15	2026-09-15	Apple
+MiME Health — Wave 2 Figma Design Required | Development Timeline at Risk	2	2026-09-15	2026-09-15	Faruque Hossain
+MRC Billing Adjustment & Account Clubbing Request	2	2026-09-15	2026-09-15	Sakila Chowdhury Nisha ~ Zahid Hassan
+Tally & FAMIS Service Assurance Report	1	2026-09-15	2026-09-15	Mustakim Rahman
+Rovo credits allowance is running low	1	2026-09-15	2026-09-15	Atlassian
+CPHL Service Assurance Report	1	2026-09-15	2026-09-15	Mustakim Rahman
+STL Service Assurance Report	1	2026-09-15	2026-09-15	Mustakim Rahman
+[JIRA] (CCL-3461) [Mobile app]  Customer and Retailer Bank Account info tab at Customer, Retailer  Creation UI:	1	2026-09-15	2026-09-15	Shibly Sohaib (Jira)
+Requesting to clubbed, Rename & Discontinue from MC  	1	2026-09-15	2026-09-15	Samy Ul Karim Khan
+ERP Budget Cost Update	1	2026-09-15	2026-09-15	S.M. Mustafizur Rahman Prince
+Request to Enable Merchant Number Payments in MiME Connect	3	2026-09-14	2026-09-15	Muhammad Eahtesham Sharker Rubel ~ Subrata Bhakta
+Removal Request of Reward Package from MAC Management Approval	2	2026-09-15	2026-09-15	Samy Ul Karim Khan
+Updated RCA for Help Desk Ticket (r1)	1	2026-09-15	2026-09-15	Samy Ul Karim Khan
+CCPLC Sales  Mobile App is Live 	4	2026-09-13	2026-09-15	Burhan Uddin ~ Mustakim Rahman
+Emergency Balance – CR Update and Due Report Requirement	2	2026-09-14	2026-09-15	Muhammad Eahtesham Sharker Rubel ~ A.B.M. Shihab Uddin
+Incident Alert for (wholesale_disconnection-SNL24040005)	1	2026-09-15	2026-09-15	"MiME Connect"
+Request to Transfer Payment to Correct Client ID	2	2026-09-14	2026-09-15	SD MiMe ~ A.B.M. Shihab Uddin
+Validity/Package Change Support [VPCS-20260914145302-84f61d8e] completed	1	2026-09-14	2026-09-14	"MiME Connect"
+CGHRIS AMC Renewal: Submission of Annual Maintenance Charge (AMC) Agreement CGHR	3	2026-09-12	2026-09-14	Mustakim Rahman ~ Tanzirul Karim
+Firebase Credential	2	2026-09-14	2026-09-14	Hasibul Islam ~ Monir Hossen
+Validity/Package Change Support [VPCS-20260914104806-3066bcb8] completed	1	2026-09-14	2026-09-14	"MiME Connect"
+BRS for Reward Implementation in Dugdugi App	3	2026-09-14	2026-09-14	Hasibul Islam ~ Md Sohel ~ Monika Patel
+Minutes of Meeting - Weekly Lead Sync	1	2026-09-14	2026-09-14	Faiz Shiraji Doller
+MC Access Requisition	4	2026-09-10	2026-09-13	A.B.M. Shihab Uddin
+Request to Add New Employee Abdur Rahim to MC Software	1	2026-09-13	2026-09-13	Bulbul Ahammed
+Attendance Software Discrepancies Affecting OT Calculation	1	2026-09-13	2026-09-13	Tanzirul Karim
+Access Permission Request for MC	3	2026-09-13	2026-09-13	Elias Khan ~ A.B.M. Shihab Uddin
+Request to Update Customer Type – Saiful Islam (MIME25110589)	3	2026-09-13	2026-09-13	Samy Ul Karim Khan
+Effective Date Change || Rapid Net	2	2026-09-13	2026-09-13	Humaira Ferdousy ~ Zahid Hassan
+Conditional Offer for the Position of Intern - DevOps (92268)	1	2026-09-13	2026-09-13	Shuvra Das
+Request for Reconciliation of Accounts Note Sheet Adjustment Issues – Corporate Segment	1	2026-09-13	2026-09-13	Rakibul   Islam
+Billing Date and Unit Price Correction – Uttara Group MD Residence	1	2026-09-13	2026-09-13	Zahid Hassan
+Canceled: Weekly Strategy Sprint – Mandatory Attendance	1	2026-09-13	2026-09-13	Mahmood Ulhaq
+Pre-order the new iPhone 18 Pro now.	1	2026-09-12	2026-09-12	Apple
+Mim Jannat Talukder requested access to join Jira Product Discovery	1	2026-09-11	2026-09-11	Atlassian
+Mim Jannat Talukder requested access to join Jira	1	2026-09-11	2026-09-11	Atlassian
+MiME Connect – Auto Recurring Advance Payment Issue from User Balance	1	2026-09-11	2026-09-11	Binoy Saha
+CIPLC Voting System - PCN Sign off Update 	1	2026-09-11	2026-09-11	Mustakim Rahman
+MiME Health x IntelliProve — Queries on Cardiac Insights Extension & Mobile Scanning Parity	1	2026-09-11	2026-09-11	Lara De Clerck
+New Client-Payment Adjustment Issue	1	2026-09-11	2026-09-11	Tayab Hossain
+Effective Date Change || Technocore Bangladesh Ltd.	1	2026-09-11	2026-09-11	A.B.M. Shihab Uddin
+[RESOLVED] Infrastructure health (1 alert(s))	2	2026-09-10	2026-09-10	mime.connect@mimebd.com
+[FIRING] Infrastructure health (1 alert(s))	8	2026-09-10	2026-09-10	mime.connect@mimebd.com
+Corporate : MC data integrity check || Submission of Approved Note Sheet and Clubbed IDs for Balance Adjustment	2	2026-09-10	2026-09-10	Saif Ahmed Anik ~ Subrata Bhakta
+Project wise CR and Other update	1	2026-09-10	2026-09-10	Sharif Rayhan Ahmed
+Software Access Permission 	2	2026-09-10	2026-09-10	Tanvir Hasan Anik ~ A.B.M. Shihab Uddin
+[JIRA] (DUG-5) Admin Title upload with full bilingual metadata (title EN+BN, synopsis, cast, genre, episode count, content tier)	1	2026-09-10	2026-09-10	Monir Hossen (Jira)
+Facing issues with the assigned laptop	2	2026-09-10	2026-09-10	Hasin Arman ~ Md Sohel
+Get ready for iPhone 18 Pro pre-order now.	1	2026-09-10	2026-09-10	Apple
+Create Sub leger in famis. 	1	2026-09-10	2026-09-10	S.M. Mustafizur Rahman Prince
+Validity/Package Change Support [VPCS-20260910032031-e6c0ec3c] completed	1	2026-09-10	2026-09-10	"MiME Connect"
+The most powerful iPhone lineup ever. Plus new Apple Watch Series 12, Apple Watch Ultra 4, and AirPods 5.	1	2026-09-10	2026-09-10	Apple
+Team DevOps, here is your weekly update for 9 Sept	1	2026-09-10	2026-09-10	Jira
+===== WHATSAPP ACTIVITY 13-17 SEP (counts only) =====
+Hasib	31	2026-09-16
+Rahman Mustakim	17	2026-09-15
+Sohel Babu	11	2026-09-17
+Samy Khan	11	2026-09-16
+Mahbub Talukder	9	2026-09-17
+MD Mostafijur Rahman	4	2026-09-13
+Tausif Ahmed	4	2026-09-13
+Faruque Hossain	4	2026-09-16
+Monir Hossen	4	2026-09-17
+Shuvra	4	2026-09-16
+Yousuf Bhuiyan	2	2026-09-13
+MD ATAUR RAHMAN	2	2026-09-15
+MiME Live & Dugdugi_NOC	1	2026-09-14
+Sharif Rayhan Ahmed	1	2026-09-16
+Iqbal-Sabbir	1	2026-09-16
+Faisal	1	2026-09-17

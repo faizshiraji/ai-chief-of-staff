@@ -2,7 +2,9 @@ package com.stardust.assistant.contact;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import com.stardust.assistant.cache.AppCacheService;
 import com.stardust.assistant.cache.ContactListCacheService;
+import com.stardust.assistant.intelligence.UnknownSenderSyncService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +20,9 @@ public class ContactController {
 
     private final ContactRepository contactRepository;
     private final ContactListCacheService contactListCacheService;
+    private final AppCacheService appCacheService;
+    private final UnknownSenderSyncService unknownSenderSyncService;
+    private final DuplicateContactReportService duplicateContactReportService;
 
     @GetMapping
     @Operation(summary = "List contacts")
@@ -26,6 +31,12 @@ public class ContactController {
             return contactRepository.findAll();
         }
         return contactRepository.findByActiveTrue();
+    }
+
+    @GetMapping("/duplicates")
+    @Operation(summary = "Read-only suggested merges (same name; email-only vs phone-only). No auto-merge.")
+    public List<DuplicateContactPairDto> duplicates() {
+        return duplicateContactReportService.findSuggestedMerges();
     }
 
     @GetMapping("/{id}")
@@ -42,7 +53,8 @@ public class ContactController {
         Contact contact = mapToEntity(new Contact(), request);
         contact.setActive(true);
         Contact saved = contactRepository.save(contact);
-        contactListCacheService.invalidate();
+        invalidateContactCaches(saved.getId());
+        unknownSenderSyncService.syncPending();
         return saved;
     }
 
@@ -57,7 +69,8 @@ public class ContactController {
             contact.setActive(request.getActive());
         }
         Contact saved = contactRepository.save(contact);
-        contactListCacheService.invalidate();
+        invalidateContactCaches(id);
+        unknownSenderSyncService.syncPending();
         return saved;
     }
 
@@ -68,19 +81,27 @@ public class ContactController {
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact not found"));
         contact.setActive(false);
         Contact saved = contactRepository.save(contact);
-        contactListCacheService.invalidate();
+        invalidateContactCaches(id);
         return saved;
+    }
+
+    private void invalidateContactCaches(Long contactId) {
+        contactListCacheService.invalidate();
+        if (contactId != null) {
+            appCacheService.evict("memory:brief:" + contactId);
+            appCacheService.evictPrefix("context:dynamic:" + contactId);
+        }
     }
 
     private void validate(ContactRequest request) {
         if (request.getName() == null || request.getName().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Name is required");
         }
-        if (request.getPriority() < 1 || request.getPriority() > 4) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Priority must be 1–4");
+        if (request.getPriority() < 1 || request.getPriority() > 6) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Priority must be 1–6");
         }
         boolean hasEmail = request.getEmail() != null && !request.getEmail().isBlank();
-        boolean hasPhone = request.getPhone() != null && !request.getPhone().isBlank();
+        boolean hasPhone = !request.resolvedPhoneNumbers().isEmpty();
         if (!hasEmail && !hasPhone) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "At least one of email or phone is required");
         }
@@ -89,11 +110,14 @@ public class ContactController {
     private Contact mapToEntity(Contact contact, ContactRequest request) {
         contact.setName(request.getName());
         contact.setEmail(request.getEmail());
-        contact.setPhone(request.getPhone());
+        contact.setPhoneNumbers(request.resolvedPhoneNumbers());
         contact.setPriority(request.getPriority());
         contact.setRole(request.getRole());
         contact.setRelationship(request.getRelationship());
         contact.setTags(request.getTags());
+        if (request.getAnalysisNotes() != null) {
+            contact.setAnalysisNotes(request.getAnalysisNotes().isBlank() ? null : request.getAnalysisNotes().trim());
+        }
         if (request.getStarred() != null) {
             contact.setStarred(request.getStarred());
         }

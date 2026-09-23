@@ -104,9 +104,23 @@
           {{ testResult.message }}
         </p>
 
+        <p v-if="store.exchange.calendarLastSyncAt" class="calendar-sync-meta">
+          <i class="ti ti-calendar"></i>
+          Calendar last synced: {{ formatTime(store.exchange.calendarLastSyncAt) }}
+        </p>
+        <p v-if="store.exchange.calendarLastError" class="error-msg">
+          <i class="ti ti-alert-circle"></i> Calendar sync: {{ store.exchange.calendarLastError }}
+        </p>
+        <p v-if="calendarSyncResult" class="test-result" :class="calendarSyncResult.success ? 'ok' : 'err'">
+          {{ calendarSyncResult.message }}
+        </p>
+
         <div class="form-actions">
           <button type="button" class="btn-outline" :disabled="saving || testing" @click="testConnection">
             <i class="ti ti-plug-connected"></i> Test connection
+          </button>
+          <button type="button" class="btn-outline" :disabled="calendarSyncing" @click="syncExchangeCalendar">
+            <i class="ti ti-calendar"></i> {{ calendarSyncing ? 'Syncing calendar…' : 'Sync calendar' }}
           </button>
           <button type="submit" class="btn-primary" :disabled="saving || testing">
             <i class="ti ti-device-floppy"></i> {{ saving ? 'Saving…' : 'Save settings' }}
@@ -165,6 +179,12 @@
           <input v-model="claudeForm.enabled" type="checkbox" />
           <span>Enable Claude analysis</span>
         </label>
+        <p v-if="!claudeForm.enabled || store.reliability.pauseAi" class="field-hint warn-hint">
+          Analysis is off
+          <template v-if="store.reliability.pauseAi"> (Pause AI is on — no Claude API calls)</template>
+          <template v-else> (Enable Claude is unchecked)</template>.
+          Messages use fallback until you turn AI back on.
+        </p>
         <p v-if="claudeTestResult" class="test-result" :class="claudeTestResult.success ? 'ok' : 'err'">
           {{ claudeTestResult.message }}
         </p>
@@ -251,6 +271,86 @@
 
     <div class="card exchange-card">
       <div class="card-header">
+        <i class="ti ti-brand-jira"></i>
+        <h2>Jira Cloud</h2>
+        <span class="pill" :class="store.jira.connected ? 'ok' : 'warn'">
+          {{ store.jira.connected ? 'Configured' : 'Not configured' }}
+        </span>
+      </div>
+      <p class="card-desc">
+        Sync open Jira issues into Tasks and include team follow-ups in your daily briefing and Action Center.
+      </p>
+      <form class="exchange-form" @submit.prevent="saveJira">
+        <div class="form-row">
+          <label class="full-width">
+            <span>Site URL</span>
+            <input v-model="jiraForm.siteUrl" type="url" placeholder="https://yourteam.atlassian.net" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Account email</span>
+            <input v-model="jiraForm.accountEmail" type="email" placeholder="you@company.com" required />
+          </label>
+          <label>
+            <span>API token</span>
+            <input
+              v-model="jiraForm.apiToken"
+              type="password"
+              :placeholder="store.jira.apiTokenSet ? '•••••••• (leave blank to keep)' : 'Atlassian API token'"
+              :required="!store.jira.apiTokenSet"
+            />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="full-width">
+            <span>Project keys <small>(comma-separated, e.g. MC, ERP, KTBL)</small></span>
+            <input v-model="jiraForm.projectKeys" type="text" placeholder="MC, ERP" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>My Jira email</span>
+            <input v-model="jiraForm.myAccountEmail" type="email" placeholder="Same as account email if blank" />
+          </label>
+          <label>
+            <span>Stale days</span>
+            <input v-model.number="jiraForm.staleDays" type="number" min="1" max="30" />
+          </label>
+        </div>
+        <label class="checkbox-label enable-row">
+          <input v-model="jiraForm.enabled" type="checkbox" />
+          <span>Enable daily Jira sync (7:30 AM Dhaka)</span>
+        </label>
+        <p v-if="store.jira.lastSyncAt" class="calendar-sync-meta">
+          <i class="ti ti-refresh"></i>
+          Last synced: {{ formatTime(store.jira.lastSyncAt) }}
+        </p>
+        <p v-if="store.jira.lastError" class="error-msg">
+          <i class="ti ti-alert-circle"></i> Last sync error: {{ store.jira.lastError }}
+        </p>
+        <p v-if="jiraSyncResult" class="test-result" :class="jiraSyncResult.success ? 'ok' : 'err'">
+          {{ jiraSyncResult.message }}
+        </p>
+        <p v-if="jiraTestResult" class="test-result" :class="jiraTestResult.success ? 'ok' : 'err'">
+          {{ jiraTestResult.message }}
+        </p>
+        <div class="form-actions">
+          <button type="button" class="btn-outline" :disabled="jiraSaving || jiraTesting || jiraSyncing" @click="testJira">
+            <i class="ti ti-plug-connected"></i> Test connection
+          </button>
+          <button type="button" class="btn-outline" :disabled="jiraSaving || jiraTesting || jiraSyncing" @click="syncJiraNow">
+            <i class="ti ti-refresh"></i> {{ jiraSyncing ? 'Syncing…' : 'Sync now' }}
+          </button>
+          <button type="submit" class="btn-primary" :disabled="jiraSaving || jiraTesting || jiraSyncing">
+            <i class="ti ti-device-floppy"></i> {{ jiraSaving ? 'Saving…' : 'Save' }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card exchange-card">
+      <div class="card-header">
         <i class="ti ti-coin"></i>
         <h2>AI cost limits</h2>
         <span class="pill" :class="costLimitClass">
@@ -317,8 +417,11 @@
       <form class="exchange-form" @submit.prevent="saveReliability">
         <label class="checkbox-row">
           <input v-model="reliabilityForm.pauseAi" type="checkbox" />
-          <span>Pause AI analysis (fallback only)</span>
+          <span>Pause AI / stop Claude API calls</span>
         </label>
+        <p class="field-hint">
+          Use when Anthropic credits are empty to stop API errors. Turn off after topping up billing.
+        </p>
         <label class="checkbox-row">
           <input v-model="reliabilityForm.queueOnApiFailure" type="checkbox" />
           <span>Queue messages when Claude API fails</span>
@@ -358,10 +461,40 @@
           <dd><span class="pill" :class="store.health.whatsappBridgeConnected ? 'ok' : 'warn'">{{ store.health.whatsappBridgeConnected ? 'Connected' : 'Offline' }}</span></dd>
           <dt>FCM push</dt>
           <dd><span class="pill" :class="store.health.fcmAvailable ? 'ok' : 'warn'">{{ store.health.fcmAvailable ? 'Ready' : 'Not configured' }}</span></dd>
+          <dt>Jira</dt>
+          <dd><span class="pill" :class="store.health.jiraConnected ? 'ok' : 'warn'">{{ store.health.jiraConnected ? 'Connected' : 'Not configured' }}</span></dd>
           <dt>Dedup backend</dt>
           <dd><span class="pill" :class="store.health.dedupBackend === 'redis' ? 'ok' : 'warn'">{{ store.health.dedupBackend || 'in-memory' }}</span></dd>
         </dl>
         <button class="btn-outline" @click="refresh"><i class="ti ti-refresh"></i> Refresh</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <i class="ti ti-activity-heartbeat"></i>
+          <h2>Pipeline health</h2>
+          <span
+            v-if="store.pipelineHealth"
+            class="pill"
+            :class="store.pipelineHealth.overallOk ? 'ok' : 'warn'"
+          >
+            {{ store.pipelineHealth.overallOk ? 'OK' : 'Alert' }}
+          </span>
+        </div>
+        <p class="hint subtle" v-if="store.pipelineHealth">
+          Checked {{ formatDateTime(store.pipelineHealth.checkedAt) }}
+          · monitor {{ store.pipelineHealth.enabled ? 'ON' : 'OFF' }}
+        </p>
+        <dl class="detail-list" v-if="store.pipelineHealth?.checks?.length">
+          <template v-for="check in store.pipelineHealth.checks" :key="check.key">
+            <dt>{{ check.label }}</dt>
+            <dd>
+              <span class="pill" :class="check.ok ? 'ok' : 'warn'">{{ check.ok ? 'OK' : 'Alert' }}</span>
+              <span class="check-values">{{ formatCheckValues(check) }}</span>
+            </dd>
+          </template>
+        </dl>
+        <p class="hint" v-else>Loading pipeline checks…</p>
+        <button class="btn-outline" @click="refreshPipeline"><i class="ti ti-refresh"></i> Refresh</button>
       </div>
       <div class="card">
         <div class="card-header">
@@ -372,8 +505,12 @@
           </span>
         </div>
         <p class="hint">
-          <strong>Docker:</strong> <code>docker compose up -d whatsapp-bridge</code>
-          → <a :href="whatsappUrl" target="_blank">{{ whatsappHost }}</a> (scan QR on first run)
+          Open <a :href="whatsappUrl" target="_blank" rel="noopener">{{ whatsappUrl }}</a>
+          and scan the QR code (WhatsApp → Linked devices → Link a device).
+        </p>
+        <p class="hint subtle">
+          <strong>Server SSH:</strong> <code>http://127.0.0.1:3001</code> on the host, or
+          <code>docker compose -f docker-compose.prod.yml up -d whatsapp-bridge</code>
         </p>
         <p class="hint subtle">
           <strong>Local dev:</strong> <code>node index.js</code> in <code>whatsapp-bridge/</code>
@@ -397,14 +534,20 @@
 
 <script setup>
 import { reactive, ref, onMounted, watch, computed } from 'vue'
+import api from '@/api/client'
 import { useAssistantStore } from '@/stores/assistantStore'
+import { formatDateTime } from '@/utils/datetime'
 
 const store = useAssistantStore()
 
-const whatsappHost = computed(() =>
-  window.location.port === '5173' ? 'localhost:3000' : 'localhost:3001'
-)
-const whatsappUrl = computed(() => `http://${whatsappHost.value}`)
+const whatsappUrl = computed(() => {
+  const { hostname, port, protocol } = window.location
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    return port === '5173' ? 'http://localhost:3000' : 'http://localhost:3001'
+  }
+  return `${protocol}//${hostname}/whatsapp`
+})
+const whatsappHost = computed(() => whatsappUrl.value.replace(/^https?:\/\//, ''))
 
 const form = reactive({
   email: 'faiz.shiraji@cg-bd.com',
@@ -421,6 +564,8 @@ const form = reactive({
 
 const saving = ref(false)
 const testing = ref(false)
+const calendarSyncing = ref(false)
+const calendarSyncResult = ref(null)
 const testResult = ref(null)
 const saveError = ref(null)
 const saveSuccess = ref(false)
@@ -450,6 +595,21 @@ const fcmForm = reactive({
 const fcmSaving = ref(false)
 const fcmTesting = ref(false)
 const fcmTestResult = ref(null)
+
+const jiraForm = reactive({
+  siteUrl: '',
+  accountEmail: '',
+  apiToken: '',
+  projectKeys: '',
+  myAccountEmail: '',
+  staleDays: 3,
+  enabled: false
+})
+const jiraSaving = ref(false)
+const jiraTesting = ref(false)
+const jiraSyncing = ref(false)
+const jiraTestResult = ref(null)
+const jiraSyncResult = ref(null)
 
 const costForm = reactive({
   dailyLimitUsd: null,
@@ -486,6 +646,30 @@ function formatCost(v) {
   return parseFloat(v ?? 0).toFixed(4)
 }
 
+function formatTime(iso) {
+  return formatDateTime(iso)
+}
+
+async function syncExchangeCalendar() {
+  calendarSyncing.value = true
+  calendarSyncResult.value = null
+  try {
+    const res = await api.post('/api/settings/exchange/sync-calendar')
+    calendarSyncResult.value = {
+      success: res.data.success,
+      message: res.data.message || `Synced ${res.data.synced} event(s)`
+    }
+    await store.loadExchangeSettings()
+  } catch (err) {
+    calendarSyncResult.value = {
+      success: false,
+      message: err.response?.data?.message || err.message || 'Calendar sync failed'
+    }
+  } finally {
+    calendarSyncing.value = false
+  }
+}
+
 watch(() => form.email, (val) => {
   if (!form.username || form.username === form.email) {
     form.username = val
@@ -516,6 +700,18 @@ function applyFcmForm() {
   })
 }
 
+function applyJiraForm() {
+  Object.assign(jiraForm, {
+    siteUrl: store.jira.siteUrl || '',
+    accountEmail: store.jira.accountEmail || '',
+    apiToken: '',
+    projectKeys: store.jira.projectKeys || '',
+    myAccountEmail: store.jira.myAccountEmail || '',
+    staleDays: store.jira.staleDays || 3,
+    enabled: store.jira.enabled === true
+  })
+}
+
 function applyCostForm() {
   Object.assign(costForm, store.costSettings)
 }
@@ -529,13 +725,16 @@ onMounted(async () => {
     store.loadExchangeSettings(),
     store.loadClaudeSettings(),
     store.loadFcmSettings(),
+    store.loadJiraSettings(),
     store.loadCostSettings(),
-    store.loadReliabilitySettings()
+    store.loadReliabilitySettings(),
+    store.loadPipelineHealth()
   ])
   applyCostForm()
   applyReliabilityForm()
   applyClaudeForm()
   applyFcmForm()
+  applyJiraForm()
   Object.assign(form, {
     email: store.exchange.email || 'faiz.shiraji@cg-bd.com',
     username: store.exchange.username || store.exchange.email || 'faiz.shiraji@cg-bd.com',
@@ -650,15 +849,85 @@ async function testFcm() {
   }
 }
 
+async function saveJira() {
+  jiraSaving.value = true
+  jiraTestResult.value = null
+  jiraSyncResult.value = null
+  try {
+    await store.saveJiraSettings({ ...jiraForm })
+    jiraForm.apiToken = ''
+    applyJiraForm()
+  } finally {
+    jiraSaving.value = false
+  }
+}
+
+async function testJira() {
+  jiraTesting.value = true
+  jiraTestResult.value = null
+  try {
+    jiraTestResult.value = await store.testJiraConnection({ ...jiraForm })
+    jiraForm.apiToken = ''
+    applyJiraForm()
+  } finally {
+    jiraTesting.value = false
+  }
+}
+
+async function syncJiraNow() {
+  jiraSyncing.value = true
+  jiraSyncResult.value = null
+  try {
+    const result = await store.syncJira()
+    jiraSyncResult.value = {
+      success: true,
+      message: `Synced ${result.synced} issue(s) — ${result.created} new, ${result.updated} updated, ${result.tasksLinked} tasks linked`
+    }
+  } catch (err) {
+    jiraSyncResult.value = {
+      success: false,
+      message: err.response?.data?.message || err.message || 'Jira sync failed'
+    }
+  } finally {
+    jiraSyncing.value = false
+  }
+}
+
 async function refresh() {
   await Promise.all([
     store.loadHealth(),
+    store.loadPipelineHealth(),
     store.loadExchangeSettings(),
     store.loadClaudeSettings(),
-    store.loadFcmSettings()
+    store.loadFcmSettings(),
+    store.loadJiraSettings()
   ])
   applyClaudeForm()
   applyFcmForm()
+  applyJiraForm()
+}
+
+async function refreshPipeline() {
+  await store.loadPipelineHealth()
+}
+
+function formatCheckValues(check) {
+  const v = check?.values || {}
+  if (check.key === 'wa_ingest_no_analyze') {
+    return `ingested ${v.waIngested24h ?? 0} · analyzed ${v.waAnalyzedOk24h ?? 0}`
+  }
+  if (check.key === 'wa_ingest_stale' || check.key === 'email_ingest_stale') {
+    const age = v.ageHours == null ? 'never' : `${v.ageHours}h ago`
+    return age
+  }
+  if (check.key === 'circuit_breaker_open') {
+    return String(v.state || 'UNKNOWN')
+  }
+  if (check.key === 'daily_spend_over_cap') {
+    if (!v.capActive) return `spend $${Number(v.todaySpendUsd || 0).toFixed(2)} · no cap`
+    return `spend $${Number(v.todaySpendUsd || 0).toFixed(2)} / $${Number(v.dailyBudgetUsd).toFixed(2)}`
+  }
+  return Object.entries(v).map(([k, val]) => `${k}=${val}`).join(' · ')
 }
 </script>
 
@@ -724,6 +993,7 @@ async function refresh() {
   gap: 0.5rem !important;
 }
 .enable-row { margin-top: 0.75rem; }
+.calendar-sync-meta { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 0.35rem; }
 .form-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
 .error-msg, .test-result {
   margin: 0.75rem 0 0;
@@ -744,7 +1014,8 @@ async function refresh() {
 .card-header h2 { font-size: 1rem; margin: 0; }
 .detail-list { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; margin: 0 0 1rem; font-size: 0.9rem; }
 .detail-list dt { color: var(--muted); }
-.detail-list dd { margin: 0; }
+.detail-list dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.check-values { color: var(--muted); font-size: 0.8rem; }
 .pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
 .pill.ok { background: #dcfce7; color: #166534; }
 .pill.warn { background: #fef3c7; color: #92400e; }
@@ -755,6 +1026,8 @@ async function refresh() {
 .error-banner { background: #fef2f2; color: #991b1b; }
 code { background: var(--bg); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
 .card-desc { color: var(--muted); font-size: 0.85rem; margin: 0 0 1rem; }
+.field-hint { color: var(--muted); font-size: 0.8rem; margin: -0.35rem 0 0.85rem; }
+.field-hint.warn-hint { color: #b45309; background: #fffbeb; border-radius: 6px; padding: 0.45rem 0.65rem; }
 .troubleshooting { margin-top: 1.5rem; max-width: 640px; }
 .tips-list { margin: 0; padding-left: 1.25rem; font-size: 0.85rem; color: #374151; line-height: 1.6; }
 .tips-list li { margin-bottom: 0.5rem; }

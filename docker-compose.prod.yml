@@ -1,0 +1,143 @@
+# Production stack — self-contained MySQL + Redis (no mime-go dependency)
+# Usage: docker compose -f docker-compose.prod.yml up -d --build
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ai-cos-mysql
+    restart: unless-stopped
+    command: --default-time-zone=+06:00
+    environment:
+      TZ: Asia/Dhaka
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ai_assistant
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - ai-cos
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-cos-redis
+    restart: unless-stopped
+    networks:
+      - ai-cos
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-cos-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Dhaka
+      JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Dhaka
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+      APP_WHATSAPP_BRIDGE_SEND_SECRET: ${BRIDGE_SEND_SECRET:-}
+      APP_SECURITY_USERNAME: ${APP_USERNAME:-admin}
+      APP_SECURITY_PASSWORD: ${APP_PASSWORD:-changeme}
+      APP_CORS_ALLOWED_ORIGINS: https://${DOMAIN},http://localhost:8082,http://127.0.0.1:8082
+      ROUTING_ML_URL: http://ml-sidecar:8091
+      ROUTING_RULES_MODE: ${ROUTING_RULES_MODE:-OFF}
+      ROUTING_ML_MODE: ${ROUTING_ML_MODE:-OFF}
+    networks:
+      - ai-cos
+
+  ml-sidecar:
+    build:
+      context: ./ml-sidecar
+      dockerfile: Dockerfile
+    container_name: ai-cos-ml-sidecar
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Dhaka
+      ML_MODEL_DIR: /app/models
+      ML_DB_HOST: mysql
+      ML_DB_USER: ${ML_DB_USER:-ml_readonly}
+      ML_DB_PASSWORD: ${ML_DB_PASSWORD:-}
+      ML_DB_WRITE_USER: root
+      ML_DB_WRITE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      ML_DB_NAME: ai_assistant
+      ML_TRAIN_TOKEN: ${ML_TRAIN_TOKEN:-}
+      ML_EMBED_MODEL: intfloat/multilingual-e5-base
+    volumes:
+      - ml_models:/app/models
+    depends_on:
+      mysql:
+        condition: service_healthy
+    # Internal only — no host ports
+    networks:
+      - ai-cos
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8091/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  whatsapp-bridge:
+    build:
+      context: ./whatsapp-bridge
+      dockerfile: Dockerfile
+    container_name: ai-cos-whatsapp
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      TZ: Asia/Dhaka
+      SPRING_BOOT_URL: http://backend:8080
+      BRIDGE_SEND_SECRET: ${BRIDGE_SEND_SECRET:-}
+      SYNC_CHAT_LIMIT: 80
+      SYNC_MSG_LIMIT: 80
+    volumes:
+      - whatsapp_session:/app/session
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks:
+      - ai-cos
+    shm_size: "2gb"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_APP_TIMEZONE: Asia/Dhaka
+    container_name: ai-cos-frontend
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Dhaka
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8082:80"
+    networks:
+      - ai-cos
+
+networks:
+  ai-cos:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  whatsapp_session:
+  ml_models:

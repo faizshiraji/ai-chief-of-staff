@@ -45,6 +45,11 @@ public class NotificationService {
         fcmPushService.sendToAllDevices(title, body);
     }
 
+    public void sendPipelineAlert(String title, String body) {
+        log.warn("Pipeline alert — {}", title);
+        fcmPushService.sendToAllDevices(title, body);
+    }
+
     public void sendDeliveryFailureAlert(String taskTitle, String detail) {
         String title = "Delivery failed: " + (taskTitle != null ? taskTitle : "Task");
         fcmPushService.sendToAllDevices(title, detail != null ? detail : "WhatsApp delivery failed — retry scheduled");

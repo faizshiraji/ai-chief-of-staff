@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/profile/unknown-senders")
@@ -16,12 +17,19 @@ public class UnknownSenderController {
 
     private final UnknownSenderRepository repository;
     private final SenderIntelligenceService senderIntelligenceService;
+    private final UnknownSenderSyncService unknownSenderSyncService;
     private final ContactListCacheService contactListCacheService;
 
     @GetMapping
     @Operation(summary = "List pending unknown senders")
     public List<UnknownSender> listPending() {
         return repository.findByStatusOrderByCreatedAtDesc("PENDING");
+    }
+
+    @PostMapping("/sync")
+    @Operation(summary = "Re-match pending unknown senders against contacts and auto-link confident matches")
+    public Map<String, Object> sync() {
+        return unknownSenderSyncService.syncPending();
     }
 
     @PostMapping("/{id}/classify")

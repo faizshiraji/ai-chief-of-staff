@@ -98,7 +98,7 @@ public class UrgencyScoringService {
         LocalDateTime from = LocalDate.now().atStartOfDay();
         LocalDateTime to = LocalDate.now().atTime(LocalTime.MAX);
         return calendarEventRepository.findInRange(from, to, null, null).stream()
-            .anyMatch(e -> contactId.equals(e.getContactId()));
+            .anyMatch(e -> e.includesContact(contactId));
     }
 
     private int countRecentUnreplied(Contact sender, IncomingMessage current) {
@@ -113,7 +113,7 @@ public class UrgencyScoringService {
         }
         for (WhatsAppMessageRecord m : whatsAppRepository.findTop100ByOrderByIngestedAtDesc()) {
             if (m.getIngestedAt() != null && m.getIngestedAt().isBefore(since)) break;
-            if (sender.getPhone() != null && sender.getPhone().equals(m.getSenderPhone())) count++;
+            if (sender.matchesPhone(m.getSenderPhone())) count++;
             if (count >= 3) return count;
         }
         return count;

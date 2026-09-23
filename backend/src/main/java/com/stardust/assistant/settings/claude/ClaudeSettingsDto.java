@@ -12,4 +12,5 @@ public class ClaudeSettingsDto {
     private int sonnetPriorityThreshold;
     private boolean enabled;
     private boolean configured;
+    private String registerModel;
 }

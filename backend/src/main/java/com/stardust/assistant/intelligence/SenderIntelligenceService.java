@@ -3,7 +3,9 @@ package com.stardust.assistant.intelligence;
 import com.stardust.assistant.contact.Contact;
 import com.stardust.assistant.contact.ContactRepository;
 import com.stardust.assistant.dto.IncomingMessage;
+import com.stardust.assistant.message.MailDirection;
 import com.stardust.assistant.profile.UserPreferencesService;
+import com.stardust.assistant.util.PhoneNumberUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,10 +27,11 @@ public class SenderIntelligenceService {
 
     private static final Set<String> GENERIC_NAME_TOKENS = Set.of(
         "md", "mr", "mrs", "ms", "dr", "prof", "ceo", "coo", "cfo", "cto", "gm", "agm", "dgm",
-        "manager", "director", "stardust", "mime", "the"
+        "manager", "director", "stardust", "mime", "the", "dept", "human", "resource"
     );
 
     private static final BigDecimal FUZZY_THRESHOLD = BigDecimal.valueOf(0.75);
+    private static final BigDecimal SUGGESTION_MIN_CONFIDENCE = BigDecimal.valueOf(0.50);
 
     private final ContactRepository contactRepository;
     private final UnknownSenderRepository unknownSenderRepository;
@@ -37,48 +40,154 @@ public class SenderIntelligenceService {
     public record SenderResolution(Contact contact, int effectivePriority, String matchReason) {}
 
     public SenderResolution resolve(IncomingMessage message) {
+        IncomingMessage lookup = counterpartLookup(message);
         List<Contact> contacts = contactRepository.findByActiveTrue();
+        SenderMatchResult match = matchSender(lookup, contacts);
 
+        if (match.getContact() != null && match.isAutoLink()) {
+            Contact contact = match.getContact();
+            if (match.getMatchReason() != null && match.getMatchReason().startsWith("fuzzy_")) {
+                log.info("Fuzzy matched sender {} → {} ({})",
+                    identifier(lookup), contact.getName(), match.getMatchReason());
+            }
+            String reason = MailDirection.isOutbound(message)
+                ? "outbound_to_" + match.getMatchReason()
+                : match.getMatchReason();
+            return new SenderResolution(contact, contact.getPriority(), reason);
+        }
+
+        FuzzyMatch fuzzy = null;
+        if (match.getContact() != null && match.getConfidence() != null) {
+            fuzzy = new FuzzyMatch(match.getContact(), match.getConfidence(), match.getMatchReason());
+        }
+        String fallbackReason = match.getMatchReason() != null ? match.getMatchReason() : "unknown_sender";
+        if (MailDirection.isOutbound(message)) {
+            fallbackReason = "outbound_to_" + fallbackReason;
+        }
+        registerUnknown(lookup, suggestionFrom(fuzzy), fallbackReason);
+        return new SenderResolution(null, 3, fallbackReason);
+    }
+
+    /**
+     * For outbound mail, match contacts against the primary To address
+     * so conversation digests key off the counterpart, not the mailbox owner.
+     */
+    static IncomingMessage counterpartLookup(IncomingMessage message) {
+        if (!MailDirection.isOutbound(message)) {
+            return message;
+        }
+        String primaryTo = MailDirection.primaryTo(message.getToEmails());
+        if (primaryTo == null || primaryTo.isBlank()) {
+            return message;
+        }
+        IncomingMessage lookup = new IncomingMessage();
+        lookup.setSource(message.getSource());
+        lookup.setSenderEmail(primaryTo);
+        lookup.setSenderName(primaryTo);
+        lookup.setSenderPhone(null);
+        lookup.setSubject(message.getSubject());
+        lookup.setContent(message.getContent());
+        lookup.setRawId(message.getRawId());
+        lookup.setReceivedAt(message.getReceivedAt());
+        lookup.setFolder(message.getFolder());
+        lookup.setDirection(message.getDirection());
+        lookup.setToEmails(message.getToEmails());
+        return lookup;
+    }
+
+    public SenderMatchResult matchSender(IncomingMessage message) {
+        return matchSender(message, contactRepository.findByActiveTrue());
+    }
+
+    public SenderMatchResult matchSender(IncomingMessage message, List<Contact> contacts) {
         Contact exact = findExactMatch(message, contacts);
         if (exact != null) {
-            return new SenderResolution(exact, exact.getPriority(), "exact_match");
+            return SenderMatchResult.matched(exact, "exact_match", BigDecimal.ONE, true);
+        }
+
+        Contact byIdentifier = findByIdentifierMatch(message, contacts);
+        if (byIdentifier != null) {
+            return SenderMatchResult.matched(byIdentifier, "identifier_match", BigDecimal.ONE, true);
         }
 
         Contact byName = findByDisplayNameMatch(message, contacts);
         if (byName != null) {
-            return new SenderResolution(byName, byName.getPriority(), "display_name_match");
+            return SenderMatchResult.matched(byName, "display_name_match", BigDecimal.valueOf(0.90), true);
+        }
+
+        Contact byNormalizedName = findByNormalizedNameMatch(message, contacts);
+        if (byNormalizedName != null) {
+            return SenderMatchResult.matched(byNormalizedName, "normalized_name_match", BigDecimal.valueOf(0.88), true);
         }
 
         FuzzyMatch fuzzy = findFuzzyMatch(message, contacts);
         if (fuzzy != null && fuzzy.confidence().compareTo(FUZZY_THRESHOLD) >= 0) {
-            log.info("Fuzzy matched sender {} → {} ({})", identifier(message), fuzzy.contact().getName(), fuzzy.reason());
-            return new SenderResolution(fuzzy.contact(), fuzzy.contact().getPriority(), fuzzy.reason());
+            return SenderMatchResult.matched(
+                fuzzy.contact(), "fuzzy_" + fuzzy.reason(), fuzzy.confidence(), true);
+        }
+
+        if (fuzzy != null && fuzzy.confidence().compareTo(SUGGESTION_MIN_CONFIDENCE) >= 0) {
+            SenderMatchResult result = SenderMatchResult.none("fuzzy_" + fuzzy.reason());
+            result.setContact(fuzzy.contact());
+            result.setConfidence(fuzzy.confidence());
+            return result;
         }
 
         if (message.getSenderEmail() != null && userPreferencesService.isInternalEmail(message.getSenderEmail())) {
-            registerUnknown(message, fuzzy, "internal_domain_p3");
-            return new SenderResolution(null, 3, "internal_unknown_p3");
+            return SenderMatchResult.none("internal_domain_p3");
         }
-
-        registerUnknown(message, fuzzy, "no_match");
-        return new SenderResolution(null, 3, "unknown_sender");
+        return SenderMatchResult.none("no_match");
     }
 
     private Contact findExactMatch(IncomingMessage msg, List<Contact> contacts) {
-        String msgPhone = normalizePhone(msg.getSenderPhone());
         return contacts.stream()
             .filter(c -> {
-                if (msg.getSenderEmail() != null && msg.getSenderEmail().equalsIgnoreCase(c.getEmail())) {
+                if (msg.getSenderEmail() != null && c.getEmail() != null
+                    && msg.getSenderEmail().equalsIgnoreCase(c.getEmail().trim())) {
                     return true;
                 }
-                if (msgPhone != null && msgPhone.length() >= 10 && c.getPhone() != null) {
-                    String contactPhone = normalizePhone(c.getPhone());
-                    return contactPhone != null && contactPhone.length() >= 10 && contactPhone.equals(msgPhone);
-                }
-                return false;
+                return PhoneNumberUtils.looksLikeRealPhone(msg.getSenderPhone())
+                    && c.matchesPhone(msg.getSenderPhone());
             })
             .findFirst()
             .orElse(null);
+    }
+
+    private Contact findByIdentifierMatch(IncomingMessage msg, List<Contact> contacts) {
+        String emailId = msg.getSenderEmail();
+        if (emailId != null && !emailId.isBlank()) {
+            String normalized = emailId.trim().toLowerCase(Locale.ROOT);
+            for (Contact contact : contacts) {
+                if (contact.getEmail() != null
+                    && normalized.equals(contact.getEmail().trim().toLowerCase(Locale.ROOT))) {
+                    return contact;
+                }
+            }
+        }
+
+        if (PhoneNumberUtils.looksLikeRealPhone(msg.getSenderPhone())) {
+            String phone = PhoneNumberUtils.digitsOnly(msg.getSenderPhone());
+            for (Contact contact : contacts) {
+                if (contact.matchesPhone(phone)) {
+                    return contact;
+                }
+            }
+        }
+        return null;
+    }
+
+    private Contact findByNormalizedNameMatch(IncomingMessage msg, List<Contact> contacts) {
+        String senderNorm = normalizePersonName(msg.getSenderName());
+        if (senderNorm.isBlank()) {
+            return null;
+        }
+        for (Contact contact : contacts) {
+            String contactNorm = normalizePersonName(contact.getName());
+            if (!contactNorm.isBlank() && senderNorm.equals(contactNorm)) {
+                return contact;
+            }
+        }
+        return null;
     }
 
     private Contact findByDisplayNameMatch(IncomingMessage msg, List<Contact> contacts) {
@@ -104,6 +213,49 @@ public class SenderIntelligenceService {
                 bestOverlap = 1;
             }
         }
+
+        if (best == null && msg.getSenderEmail() != null) {
+            best = matchContactByEmailLocalPart(msg.getSenderEmail(), msg.getSenderName(), contacts);
+        }
+        return best;
+    }
+
+    private Contact matchContactByEmailLocalPart(String email, String displayName, List<Contact> contacts) {
+        String localPart = emailLocalPart(email);
+        if (localPart == null) {
+            return null;
+        }
+        for (Contact contact : contacts) {
+            if (contact.getEmail() == null) continue;
+            String contactLocal = emailLocalPart(contact.getEmail());
+            if (localPart.equals(contactLocal)) {
+                return contact;
+            }
+        }
+
+        Set<String> senderTokens = significantNameTokens(displayName);
+        if (senderTokens.isEmpty()) {
+            return null;
+        }
+        String[] localTokens = localPart.replace('.', ' ').replace('_', ' ').split("\\s+");
+        Set<String> localSet = Arrays.stream(localTokens)
+            .filter(t -> t.length() >= 3)
+            .collect(Collectors.toSet());
+        if (localSet.isEmpty()) {
+            return null;
+        }
+
+        Contact best = null;
+        int bestOverlap = 0;
+        for (Contact contact : contacts) {
+            Set<String> contactTokens = significantNameTokens(contact.getName());
+            if (contactTokens.isEmpty()) continue;
+            long overlap = contactTokens.stream().filter(localSet::contains).count();
+            if (overlap >= 2 && overlap > bestOverlap) {
+                bestOverlap = (int) overlap;
+                best = contact;
+            }
+        }
         return best;
     }
 
@@ -115,12 +267,25 @@ public class SenderIntelligenceService {
             boolean anchored = false;
 
             if (msg.getSenderEmail() != null && c.getEmail() != null) {
-                String emailDomain = domain(msg.getSenderEmail());
-                String contactDomain = domain(c.getEmail());
-                if (emailDomain != null && emailDomain.equalsIgnoreCase(contactDomain)) {
-                    score = score.add(BigDecimal.valueOf(0.35));
-                    reason.append("domain;");
+                if (msg.getSenderEmail().equalsIgnoreCase(c.getEmail().trim())) {
+                    score = score.add(BigDecimal.ONE);
+                    reason.append("email_exact;");
                     anchored = true;
+                } else {
+                    String emailDomain = domain(msg.getSenderEmail());
+                    String contactDomain = domain(c.getEmail());
+                    if (emailDomain != null && emailDomain.equalsIgnoreCase(contactDomain)) {
+                        Set<String> senderTokens = significantNameTokens(msg.getSenderName());
+                        Set<String> contactTokens = significantNameTokens(c.getName());
+                        long nameOverlap = senderTokens.isEmpty() || contactTokens.isEmpty()
+                            ? 0
+                            : senderTokens.stream().filter(contactTokens::contains).count();
+                        if (nameOverlap >= 1) {
+                            score = score.add(BigDecimal.valueOf(0.35));
+                            reason.append("domain_name;");
+                            anchored = true;
+                        }
+                    }
                 }
             }
 
@@ -141,15 +306,11 @@ public class SenderIntelligenceService {
                 }
             }
 
-            String msgPhone = normalizePhone(msg.getSenderPhone());
-            if (msgPhone != null && msgPhone.length() >= 10 && c.getPhone() != null) {
-                String contactPhone = normalizePhone(c.getPhone());
-                if (contactPhone != null && contactPhone.length() >= 10
-                        && contactPhone.endsWith(msgPhone.substring(Math.max(0, msgPhone.length() - 10)))) {
-                    score = score.add(BigDecimal.valueOf(0.50));
-                    reason.append("phone_suffix;");
-                    anchored = true;
-                }
+            if (PhoneNumberUtils.looksLikeRealPhone(msg.getSenderPhone())
+                && c.matchesPhoneSuffix(msg.getSenderPhone())) {
+                score = score.add(BigDecimal.valueOf(0.50));
+                reason.append("phone_suffix;");
+                anchored = true;
             }
 
             if (!anchored) {
@@ -187,11 +348,13 @@ public class SenderIntelligenceService {
         record.setDisplayName(message.getSenderName());
         record.setSampleSubject(message.getSubject());
         record.setSampleBody(truncate(message.getContent(), 500));
-        if (fuzzy != null) {
+        if (fuzzy != null && fuzzy.confidence().compareTo(SUGGESTION_MIN_CONFIDENCE) >= 0) {
             record.setSuggestedContactId(fuzzy.contact().getId());
             record.setMatchConfidence(fuzzy.confidence());
             record.setMatchReason(fuzzy.reason());
         } else {
+            record.setSuggestedContactId(null);
+            record.setMatchConfidence(null);
             record.setMatchReason(fallbackReason);
         }
         unknownSenderRepository.save(record);
@@ -207,8 +370,8 @@ public class SenderIntelligenceService {
             contact.setName(unknown.getDisplayName() != null ? unknown.getDisplayName() : unknown.getIdentifier());
             if ("EMAIL".equals(unknown.getSource())) {
                 contact.setEmail(unknown.getIdentifier());
-            } else {
-                contact.setPhone(unknown.getIdentifier());
+            } else if (PhoneNumberUtils.looksLikeRealPhone(unknown.getIdentifier())) {
+                contact.setPhone(PhoneNumberUtils.digitsOnly(unknown.getIdentifier()));
             }
             contact.setPriority(3);
             contact.setRelationship("colleague");
@@ -222,8 +385,14 @@ public class SenderIntelligenceService {
             if ("EMAIL".equals(unknown.getSource()) && (contact.getEmail() == null || contact.getEmail().isBlank())) {
                 contact.setEmail(unknown.getIdentifier());
                 contactRepository.save(contact);
-            } else if ("WHATSAPP".equals(unknown.getSource()) && (contact.getPhone() == null || contact.getPhone().isBlank())) {
-                contact.setPhone(unknown.getIdentifier());
+            } else if ("WHATSAPP".equals(unknown.getSource())
+                && PhoneNumberUtils.looksLikeRealPhone(unknown.getIdentifier())) {
+                contact.addPhoneIfMissing(unknown.getIdentifier());
+                contactRepository.save(contact);
+            } else if ("WHATSAPP".equals(unknown.getSource())
+                && unknown.getDisplayName() != null && !unknown.getDisplayName().isBlank()
+                && (contact.getName() == null || contact.getName().isBlank())) {
+                contact.setName(unknown.getDisplayName().trim());
                 contactRepository.save(contact);
             }
         }
@@ -234,9 +403,18 @@ public class SenderIntelligenceService {
         return unknownSenderRepository.save(unknown);
     }
 
+    private static FuzzyMatch suggestionFrom(FuzzyMatch fuzzy) {
+        if (fuzzy != null && fuzzy.confidence().compareTo(SUGGESTION_MIN_CONFIDENCE) >= 0) {
+            return fuzzy;
+        }
+        return null;
+    }
+
     private static String identifier(IncomingMessage msg) {
         if (msg.getSenderEmail() != null && !msg.getSenderEmail().isBlank()) return msg.getSenderEmail().trim();
-        if (msg.getSenderPhone() != null && !msg.getSenderPhone().isBlank()) return msg.getSenderPhone().trim();
+        if (PhoneNumberUtils.looksLikeRealPhone(msg.getSenderPhone())) {
+            return PhoneNumberUtils.digitsOnly(msg.getSenderPhone());
+        }
         return null;
     }
 
@@ -245,13 +423,17 @@ public class SenderIntelligenceService {
         return email.substring(email.indexOf('@') + 1).toLowerCase(Locale.ROOT);
     }
 
-    private static String normalizePhone(String phone) {
-        if (phone == null) return null;
-        String digits = phone.replaceAll("\\D", "");
-        if (digits.startsWith("880") && digits.length() > 10) {
-            return digits;
-        }
-        return digits.replaceFirst("^\\+", "");
+    private static String emailLocalPart(String email) {
+        if (email == null || !email.contains("@")) return null;
+        return email.substring(0, email.indexOf('@')).trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static String normalizePersonName(String name) {
+        if (name == null) return "";
+        return name.trim().toLowerCase(Locale.ROOT)
+            .replaceAll("[^a-z0-9\\s]", " ")
+            .replaceAll("\\s+", " ")
+            .trim();
     }
 
     private static Set<String> significantNameTokens(String name) {

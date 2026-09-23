@@ -3,6 +3,7 @@ package com.stardust.assistant.ai;
 import com.stardust.assistant.dto.IncomingMessage;
 import com.stardust.assistant.settings.cost.CostSettingsService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.regex.Pattern;
@@ -17,19 +18,23 @@ public class ContentExtractService {
 
     private final CostSettingsService costSettingsService;
 
+    @Value("${claude.api.max-body-chars:4000}")
+    private int maxBodyChars;
+
     public String prepareForAnalysis(IncomingMessage message) {
         if (message == null) return "";
         String content = message.getContent() != null ? message.getContent() : "";
 
+        String extracted;
         if (!costSettingsService.isSmartExtractEnabled()) {
-            return ClaudeService.trimForAnalysis(content);
+            extracted = content;
+        } else if (!"exchange".equalsIgnoreCase(message.getSource()) && !"email".equalsIgnoreCase(message.getSource())) {
+            extracted = content;
+        } else {
+            extracted = smartExtract(message.getSubject(), content);
         }
-
-        if (!"exchange".equalsIgnoreCase(message.getSource()) && !"email".equalsIgnoreCase(message.getSource())) {
-            return ClaudeService.trimForAnalysis(content);
-        }
-
-        return smartExtract(message.getSubject(), content);
+        String cleaned = InputHygiene.prepare(extracted, message.isHasMedia(), maxBodyChars);
+        return cleaned != null ? cleaned : "";
     }
 
     static String smartExtract(String subject, String body) {

@@ -14,4 +14,8 @@ public class ActionItemDto {
     private String status;
     private String route;
     private LocalDateTime timestamp;
+    private Long contactId;
+    private String personName;
+    private String actionType;
+    private String groupType;
 }

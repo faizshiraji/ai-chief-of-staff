@@ -14,6 +14,8 @@ import java.util.Map;
 public class ExchangeSettingsController {
 
     private final ExchangeSettingsService settingsService;
+    private final ExchangeConnector exchangeConnector;
+    private final ExchangeCalendarSyncService calendarSyncService;
 
     @GetMapping
     @Operation(summary = "Get Exchange settings", description = "Returns server config (password is never returned)")
@@ -31,5 +33,18 @@ public class ExchangeSettingsController {
     @Operation(summary = "Test Exchange connection", description = "Verify EWS and/or IMAP login with provided or saved credentials")
     public Map<String, Object> testConnection(@RequestBody ExchangeSettingsRequest request) {
         return settingsService.testConnectionDetailed(request);
+    }
+
+    @PostMapping("/sync")
+    @Operation(summary = "Restart inbox sync", description = "Re-scan the full inbox from the beginning (read and unread)")
+    public Map<String, String> syncInbox() {
+        exchangeConnector.resetBackfill();
+        return Map.of("status", "backfill_scheduled");
+    }
+
+    @PostMapping("/sync-calendar")
+    @Operation(summary = "Sync Exchange calendar", description = "Import calendar appointments for the configured mailbox")
+    public ExchangeCalendarSyncService.SyncResult syncCalendar() {
+        return calendarSyncService.syncNow();
     }
 }

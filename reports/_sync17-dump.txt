@@ -1,0 +1,307 @@
+TODAY 2026-09-17 | week from 2026-09-13
+issues pulled 273 | open 112
+
+=== OPEN / CURRENT RELEASES PER SPACE ===
+
+## CCL — CCL Release v2.2  (start 2026-09-07, due 2026-09-13) total 19 | done 14 | open 5
+  - A K M Faisal:
+      CCL-3347 [Ready For Deployment] due=None upd=2026-09-10 :: Report menu option will be a separate menu each and party and brand type filter will be added t
+      CCL-3406 [Ready For Deployment] due=None upd=2026-09-16 :: Inventory Move report, Material Ledger Report, Item Register report -> Stock balance mismatch
+      CCL-3410 [Ready For Deployment] due=None upd=2026-09-15 :: [Accounting] : MR Process
+      CCL-3429 [Ready For Deployment] due=None upd=2026-09-15 :: Export Customer related transaction to change in SO and Sales invoice
+      CCL-3470 [Ready For Deployment] due=None upd=2026-09-16 :: Delivery Type(Regular,custing,express) wise unit price and grand total showing wrong for Bulk p
+  - Md Sohanur Rahman:
+      CCL-3469 [Issue Found] due=None upd=2026-09-16 :: [Vendor Return] : Already billed quantity MRR should not load in the Vendor Return 'MRR No.' dr
+      CCL-3473 [Issue Found] due=None upd=2026-09-16 :: [Direct Purchase Order] : Confused calculations found for the columns named "Received" and "Bil
+      CCL-3484 [Won't Do] due=None upd=2026-09-17 :: [MRR] : After billing, the vendor return available quantity should be 0 against that MRR.
+      CCL-3486 [To Do] due=None upd=2026-09-17 :: [MRR] : For foreign purchase, unable to re-issue MRR after the Vendor Return adjustment.
+      CCL-3487 [To Do] due=None upd=2026-09-17 :: [Purchase Bill] : PO is not charging against Extra Receive Quantity due to tolerance where purc
+  - Sharif Rayhan Ahmed:
+      CCL-3456 [Ready For Deployment] due=None upd=2026-09-10 :: Vehicle Forwarding Is not working for 2nd Forwarding
+  - Stein Joachim Rebeiro:
+      CCL-3403 [Ready For Deployment] due=None upd=2026-09-13 :: [Vehicle Requisition Summary Report] : This report is not working as expected. 
+      CCL-3413 [QA Testing] due=None upd=2026-09-17 :: MRR cancel Process/ Vendor Return Adjustment
+      CCL-3446 [Ready For Deployment] due=None upd=2026-09-13 :: Customer price will be overwritten when applying price adjustment, need discussion
+      CCL-3452 [Ready For Deployment] due=None upd=2026-09-10 :: [Discount] : Discount should be applied on PSO & SO based on the Ordered Date.
+      CCL-3453 [Ready For Deployment] due=None upd=2026-09-10 :: BAG QTY AND DELIVERED QTY NEED TO FIXED
+      CCL-3457 [Done] due=None upd=2026-09-15 :: [Moves History] : When performing vendor return against an MRR, the 'From' location during MRR 
+      CCL-3463 [Ready For Deployment] due=None upd=2026-09-15 :: [Maintenance Work] : 'Submit' button is not visible to the Maint. Initiator role users.
+      CCL-3464 [Ready For Deployment] due=None upd=2026-09-15 :: [Maintenance Work] : The maintenance work tree view does not show the records.
+
+## CCL — CCL Release v2.3  (start 2026-09-13, due 2026-09-20) total 14 | done 3 | open 11
+  - A K M Faisal:
+      CCL-3422 [QA Testing] due=None upd=2026-09-16 :: SPC quantity to show under PCC CEM II-BM in report summary
+      CCL-3462 [Ready For Deployment] due=None upd=2026-09-16 :: Sales Invoice->Depo sales discount amount is not showing
+      CCL-3466 [QA Testing] due=None upd=2026-09-17 :: Money Receipt cancel purpose some report are effected need to fix this report issue.
+      CCL-3467 [QA Testing] due=None upd=2026-09-16 :: [VAT Summary] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)
+      CCL-3468 [QA Testing] due=None upd=2026-09-16 :: [Delivery Register] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)
+  - Abdullah:
+      CCL-3476 [Issue Found] due=None upd=2026-09-17 :: [Weight Scale Slip] Other Weight (Half A4)
+  - Stein Joachim Rebeiro:
+      CCL-3424 [In Progress] due=None upd=2026-09-16 :: [Weight Scale] Other Weight
+      CCL-3474 [QA Testing] due=None upd=2026-09-17 :: [Weight Scale] Other Weight type without Allocation
+      CCL-3475 [QA Testing] due=None upd=2026-09-17 :: [Weight Scale] Other Weight form — Driver / Vehicle / Transport
+      CCL-3477 [QA Testing] due=None upd=2026-09-17 :: [Report] Weight Detail (Raw Material) — new filters 
+      CCL-3478 [QA Testing] due=None upd=2026-09-17 :: [Report] Group By in Raw Material WS Report
+  - Tasmima Haque:
+      CCL-1867 [QA Testing] due=None upd=2026-09-17 :: Road Plan
+      CCL-2412 [Ready For Deployment] due=None upd=2026-09-17 :: Task distribution—Add Notification feature in mobile apk 
+      CCL-3247 [Ready For Deployment] due=None upd=2026-09-17 :: Sales Notification 
+
+## CCL — CCL Release v2.4  (start 2026-09-20, due 2026-09-27) total 6 | done 0 | open 6
+  - Md Sohanur Rahman:
+      CCL-3439 [To Do] due=None upd=2026-09-10 :: DELIVERY REGISTER report filter Packing Type > Bag & Bulk 
+  - Sharif Rayhan Ahmed:
+      CCL-3423 [DECISION PENDING] due=None upd=2026-09-17 :: Tolerance quantity Receiving
+      CCL-3441 [DECISION PENDING] due=None upd=2026-09-10 :: Without amendment sales executives assign with dealer option
+      CCL-3444 [DECISION PENDING] due=None upd=2026-09-10 :: Executive’s supervisor changing UI needed so that it not need to edit from user creation UI
+  - Shibly Sohaib:
+      CCL-3443 [To Do] due=None upd=2026-09-10 :: Combo pack gift items - Process to develop
+  - Stein Joachim Rebeiro:
+      CCL-3427 [QA Testing] due=None upd=2026-09-13 :: New Purchase order format: Local and Foreign Purchase for C process
+
+## CCL — CCL Release v2.5  (start 2026-09-27, due 2026-10-04) total 2 | done 0 | open 2
+  - Md Sohanur Rahman:
+      CCL-3440 [To Do] due=None upd=2026-09-10 :: Add Wing-Zone-District 
+  - Shibly Sohaib:
+      CCL-3445 [To Do] due=None upd=2026-09-10 :: Fleet report menu assign inventory role name WS Initiator and MI Initiator-
+
+## DO · MiME Connect — MC Release v6.18  (start 2026-08-31, due None) total 21 | done 9 | open 12
+  - ABM Shihab Uddin:
+      DO-5359 [QA Testing] due=None upd=2026-09-17 :: [MC & Associate_Portal]: Client Router login Option from User Profile from Associate Portal and
+      DO-5519 [READY FOR DEPLOYMENT] due=None upd=2026-09-14 :: [Associate_Portal]: Need to add date range filter for Payment Undo Log.
+      DO-5542 [Testing] due=None upd=2026-09-15 :: Download  of customer data, including NAS, POP, PON, and ONU Interface information | FTTX
+      DO-5548 [Testing] due=None upd=2026-09-16 :: Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models
+      DO-5557 [READY FOR DEPLOYMENT] due=None upd=2026-09-14 :: Balance check should be removed during bulk recharge preview.
+      DO-5576 [Testing] due=None upd=2026-09-15 :: Simple NAS Management System | Exclude the OLT, POP, PON information during NAS creation and up
+      DO-5580 [READY FOR DEPLOYMENT] due=None upd=2026-09-15 :: NAS, OLT & PON info mismatch between customer list & customer details.
+      DO-5583 [READY FOR DEPLOYMENT] due=None upd=2026-09-15 :: Empty value needs to be removed in ISP Service delivery real IP dropdown.
+      DO-5584 [READY FOR DEPLOYMENT] due=None upd=2026-09-16 :: Real IP list needs to be sorted out based on the NAS in ISP Service Delivery.
+      DO-5586 [READY FOR DEPLOYMENT] due=None upd=2026-09-16 :: Individual "Shifting NAS/OLT/PON" not working correctly.
+      DO-5587 [QA Testing] due=None upd=2026-09-16 :: Pending OLT/PON sync history has been marked as Failed.
+      DO-5590 [READY FOR DEPLOYMENT] due=None upd=2026-09-17 :: Issues regarding router ping & login.
+  - Mahbub Alum Talukder:
+      DO-5264 [To Do] due=None upd=2026-09-07 :: Cron Job optimization/streamlining  issue.
+      DO-5477 [Done] due=None upd=2026-08-31 :: If radius/pppoe username contain space,realtime graph is not loading from mikrotik
+      DO-5581 [To Do] due=None upd=2026-09-15 :: RM only tag himself at comments while BW update request raise. 
+  - Md Zahid Hassan:
+      DO-5546 [Testing] due=None upd=2026-09-17 :: Summary simple & consolidated report for associate portal.
+      DO-5550 [Testing] due=None upd=2026-09-17 :: Convert all count data (number) into metrics  comma seperated value in MC dashboard
+      DO-5575 [To Do] due=None upd=2026-09-15 :: If a customer is availing KOTHON service, it should be clearly reflected in the customer’s serv
+      DO-5578 [QA Testing] due=None upd=2026-09-15 :: Corporate Invoice Payment Auto settlement FIFO basis like wholesale
+      DO-5585 [QA Testing] due=None upd=2026-09-17 :: A email with a report to be sent on a specific date with the list of Corporate customer who hav
+  - Saif Ahmed Anik:
+      DO-5566 [Done] due=None upd=2026-09-13 :: Implement Bkash, nagad, SSL Commrz PGW - Retry Posted button
+
+## KTBL — KTBL_Accounting_Module_Release_V1.1  (start 2026-09-09, due 2026-09-09) total 1 | done 1 | open 0
+  - Mustakim Rahman:
+      KTBL-12 [Done] due=None upd=2026-09-09 :: Voucher List Export Report
+
+
+=== RELEASED VERSIONS WITH OPEN ITEMS (slipped) ===
+
+
+=== PERSON VIEW ===
+
+### Yousuf — open 1 | overdue 1 | stale7d 1 | closed-this-week 0
+   [no fixVersion — 1 open, 0 touched since 7 Sep]
+
+### S.M. Mustafizur Rahman — open 4 | overdue 0 | stale7d 4 | closed-this-week 0
+   [no fixVersion — 4 open, 4 touched since 7 Sep]
+      CCDL-579 [Review] CCDL due=None upd=2026-09-07 :: [Sales Customer Wise Credit Limit Report]  Add filter column party name
+      CCDL-580 [Review] CCDL due=None upd=2026-09-07 :: [Inventory balance report ]   Location multipul selection required
+      CCDL-581 [Review] CCDL due=None upd=2026-09-07 :: [District average report]  
+      CCDL-582 [Review] CCDL due=None upd=2026-09-07 :: [Delivery register (region wise summary )]    Sales executive list only visible sales an
+
+### Stein Joachim Rebeiro — open 16 | overdue 1 | stale7d 0 | closed-this-week 11
+   [CCL Release v2.2]
+      CCL-3413 [QA Testing] due=None upd=2026-09-17 :: MRR cancel Process/ Vendor Return Adjustment
+   [CCL Release v2.3]
+      CCL-3424 [In Progress] due=None upd=2026-09-16 :: [Weight Scale] Other Weight
+      CCL-3474 [QA Testing] due=None upd=2026-09-17 :: [Weight Scale] Other Weight type without Allocation
+      CCL-3475 [QA Testing] due=None upd=2026-09-17 :: [Weight Scale] Other Weight form — Driver / Vehicle / Transport
+      CCL-3477 [QA Testing] due=None upd=2026-09-17 :: [Report] Weight Detail (Raw Material) — new filters 
+      CCL-3478 [QA Testing] due=None upd=2026-09-17 :: [Report] Group By in Raw Material WS Report
+   [CCL Release v2.4]
+      CCL-3427 [QA Testing] due=None upd=2026-09-13 :: New Purchase order format: Local and Foreign Purchase for C process
+   [no fixVersion — 9 open, 9 touched since 7 Sep]
+      CCL-3483 [DECISION PENDING] CCL due=None upd=2026-09-17 :: [Weight Scale] : The Driver Mobile Number field accepts unwanted strings.
+      CCL-3482 [To Do] CCL due=None upd=2026-09-16 :: QA: Scope Isolation & Regression Testing (With Allocation & Blue Pencil)
+      CCL-3405 [DUPLICATE] CCL due=None upd=2026-09-16 :: [Access Error] : On clicking a record from the tree view of Helpdesk > My Tickets that c
+      KTBL-3 [QA Testing] KTBL due=2026-07-23 upd=2026-09-16 !OVERDUE :: [Purchase Bill] : Bill amount is showing 0 regardless of the PO price.
+      CCL-3465 [MISCELLANEOUS] CCL due=None upd=2026-09-15 :: [C Process] : Loading Slip - gift product data is not synced.
+      CCL-3342 [QA Testing] CCL due=None upd=2026-09-15 :: DO Cancel sms
+      CCL-2311 [DECISION PENDING] CCL due=None upd=2026-09-07 :: [MIS Report] : MR Initiator is unable to view MIS Reports
+      CCL-3067 [To Do] CCL due=None upd=2026-09-07 :: [LC Reports] : Wizards need few corrections in the Live Server of CCL & CCDL.
+      CCL-3303 [To Do] CCL due=None upd=2026-09-07 :: [Quality Control] : After QC is cancelled, there is an amendment button that is not work
+   [closed since 13 Sep]
+      CCDL-571 (CCDL) 2026-09-13 :: [Access Right] : Transport Initiator and Transport HoD should get fleet menu permission 
+      CCL-1582 (CCL) 2026-09-16 :: [Security Information] : GM Sales and Sales Admin will get expiry notification 
+      CCL-3138 (CCL) 2026-09-16 :: [Raw Material Weight Scale Report] : Few issues need to be fixed in the summary report.
+      CCL-3223 (CCL) 2026-09-16 :: [Access Error] : Access Error for executive role on clicking any record having attachmen
+      CCL-3403 (CCL) 2026-09-13 :: [Vehicle Requisition Summary Report] : This report is not working as expected. 
+      CCL-3446 (CCL) 2026-09-13 :: Customer price will be overwritten when applying price adjustment, need discussion
+      CCL-3457 (CCL) 2026-09-15 :: [Moves History] : When performing vendor return against an MRR, the 'From' location duri
+      CCL-3458 (CCL) 2026-09-16 :: [Sales Order] : If the bulk / bag price is changed in between SO of same customer, then 
+      CCL-3463 (CCL) 2026-09-15 :: [Maintenance Work] : 'Submit' button is not visible to the Maint. Initiator role users.
+      CCL-3464 (CCL) 2026-09-15 :: [Maintenance Work] : The maintenance work tree view does not show the records.
+      CCL-3481 (CCL) 2026-09-16 :: QA: Form Validation & Edge Case Testing — Other Weight Mode
+
+### A K M Faisal — open 10 | overdue 0 | stale7d 2 | closed-this-week 10
+   [CCL Release v2.3]
+      CCL-3422 [QA Testing] due=None upd=2026-09-16 :: SPC quantity to show under PCC CEM II-BM in report summary
+      CCL-3466 [QA Testing] due=None upd=2026-09-17 :: Money Receipt cancel purpose some report are effected need to fix this report issue.
+      CCL-3467 [QA Testing] due=None upd=2026-09-16 :: [VAT Summary] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)
+      CCL-3468 [QA Testing] due=None upd=2026-09-16 :: [Delivery Register] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)
+   [no fixVersion — 6 open, 6 touched since 7 Sep]
+      CCL-3485 [Review] CCL due=None upd=2026-09-17 :: My collection target -> Deposit date wise achivement showing in collection acivement lis
+      CCL-2444 [DECISION PENDING] CCL due=None upd=2026-09-09 :: [Contact] : Dealer field will be a many to many field instead of many to one field
+      CCL-1504 [DECISION PENDING] CCL due=None upd=2026-09-07 :: MR Advice 
+      CCL-1858 [Issue Found] CCL due=None upd=2026-09-07 :: Discount
+      CCL-2793 [DEFERRED] CCL due=None upd=2026-09-07 :: Retailer target-> Retailer target should not be grater then the delar target
+      CCL-3194 [In Progress] CCL due=None upd=2026-09-07 :: Module wise Dashboard Requirements
+   [closed since 13 Sep]
+      CCDL-610 (CCDL) 2026-09-17 :: [Purchase Requisition Summary]
+      CCL-2206 (CCL) 2026-09-17 :: Sales price increase and decrease -> Depot location column missing in the screen
+      CCL-3070 (CCL) 2026-09-15 :: collection summary report -> Corporate,export,indivisual,retailer and adjustment value s
+      CCL-3214 (CCL) 2026-09-16 :: Depot Dashboard
+      CCL-3345 (CCL) 2026-09-16 :: In Advice form labor office and retailer field behavior 
+      CCL-3406 (CCL) 2026-09-16 :: Inventory Move report, Material Ledger Report, Item Register report -> Stock balance mis
+      CCL-3410 (CCL) 2026-09-15 :: [Accounting] : MR Process
+      CCL-3429 (CCL) 2026-09-15 :: Export Customer related transaction to change in SO and Sales invoice
+      CCL-3462 (CCL) 2026-09-16 :: Sales Invoice->Depo sales discount amount is not showing
+      CCL-3470 (CCL) 2026-09-16 :: Delivery Type(Regular,custing,express) wise unit price and grand total showing wrong for
+
+### Mustakim Rahman — open 4 | overdue 0 | stale7d 2 | closed-this-week 1
+   [no fixVersion — 4 open, 4 touched since 7 Sep]
+      KTBL-4 [QA Testing] KTBL due=None upd=2026-09-09 :: Accounting Module Preparation for Pilot
+      CCL-2600 [DEFERRED] CCL due=None upd=2026-09-07 :: If i discard a draft bill creation, i can not find the bill creation in PO
+      CCL-2602 [DEFERRED] CCL due=None upd=2026-09-07 :: Bill creation button will be available if i change the PO number
+      CCDL-510 [Review] CCDL due=None upd=2026-09-07 :: List of CCDL observation & CR
+   [closed since 13 Sep]
+      KTBL-7 (KTBL) 2026-09-15 :: Ledger report As Per KTBL format
+
+### Md Sohanur Rahman — open 8 | overdue 0 | stale7d 0 | closed-this-week 1
+   [CCL Release v2.2]
+      CCL-3469 [Issue Found] due=None upd=2026-09-16 :: [Vendor Return] : Already billed quantity MRR should not load in the Vendor Return 'MRR No
+      CCL-3473 [Issue Found] due=None upd=2026-09-16 :: [Direct Purchase Order] : Confused calculations found for the columns named "Received" and
+      CCL-3486 [To Do] due=None upd=2026-09-17 :: [MRR] : For foreign purchase, unable to re-issue MRR after the Vendor Return adjustment.
+      CCL-3487 [To Do] due=None upd=2026-09-17 :: [Purchase Bill] : PO is not charging against Extra Receive Quantity due to tolerance where
+   [CCL Release v2.4]
+      CCL-3439 [To Do] due=None upd=2026-09-10 :: DELIVERY REGISTER report filter Packing Type > Bag & Bulk 
+   [CCL Release v2.5]
+      CCL-3440 [To Do] due=None upd=2026-09-10 :: Add Wing-Zone-District 
+   [no fixVersion — 2 open, 2 touched since 7 Sep]
+      CCL-3472 [To Do] CCL due=None upd=2026-09-15 :: [Direct Purchase Order] : Already used RFQ should not load in the dropdown of the RFQ fi
+      CCL-3421 [To Do] CCL due=None upd=2026-09-13 :: VAT statement: Export Sales need to show separately with zero value in report summary
+   [closed since 13 Sep]
+      CCL-3484 (CCL) 2026-09-17 :: [MRR] : After billing, the vendor return available quantity should be 0 against that MRR
+
+### Tasmima Haque — open 1 | overdue 0 | stale7d 0 | closed-this-week 2
+   [CCL Release v2.3]
+      CCL-1867 [QA Testing] due=None upd=2026-09-17 :: Road Plan
+   [closed since 13 Sep]
+      CCL-2412 (CCL) 2026-09-17 :: Task distribution—Add Notification feature in mobile apk 
+      CCL-3247 (CCL) 2026-09-17 :: Sales Notification 
+
+### Abdullah — open 3 | overdue 0 | stale7d 0 | closed-this-week 0
+   [CCL Release v2.3]
+      CCL-3476 [Issue Found] due=None upd=2026-09-17 :: [Weight Scale Slip] Other Weight (Half A4)
+   [no fixVersion — 2 open, 2 touched since 7 Sep]
+      CCL-3480 [To Do] CCL due=None upd=2026-09-17 :: QA: Functional Verification & Field Persistence — Other Weight Mode
+      CCL-3433 [Issue Found] CCL due=None upd=2026-09-15 :: Customer-> Create User form Add  location column
+
+### Sharif Rayhan Ahmed — open 5 | overdue 0 | stale7d 0 | closed-this-week 4
+   [CCL Release v2.4]
+      CCL-3423 [DECISION PENDING] due=None upd=2026-09-17 :: Tolerance quantity Receiving
+      CCL-3441 [DECISION PENDING] due=None upd=2026-09-10 :: Without amendment sales executives assign with dealer option
+      CCL-3444 [DECISION PENDING] due=None upd=2026-09-10 :: Executive’s supervisor changing UI needed so that it not need to edit from user creation U
+   [no fixVersion — 2 open, 2 touched since 7 Sep]
+      CCL-3479 [DECISION PENDING] CCL due=None upd=2026-09-16 :: [Inventory Reports] : Due to the new vendor return and MRR Adjustment process, some repo
+      CCL-1860 [DECISION PENDING] CCL due=None upd=2026-09-07 :: Factory Daily Report
+   [closed since 13 Sep]
+      CCL-1895 (CCL) 2026-09-16 :: [Inventory] : New report required named "PR Wise MRR Tracking"
+      CCL-1975 (CCL) 2026-09-16 :: [Electric Consumption (PDB)] : Need minor changes in the tree view of Electricity Consum
+      CCL-3183 (CCL) 2026-09-16 :: [PR, MR] : When adding items to the PR, if a duplicate validation error occurs, the syst
+      CCL-3184 (CCL) 2026-09-16 :: [PR, MR] : When adding items to the PR & MR, the price and cost related information are 
+
+### Shibly Sohaib — open 5 | overdue 0 | stale7d 0 | closed-this-week 0
+   [CCL Release v2.4]
+      CCL-3443 [To Do] due=None upd=2026-09-10 :: Combo pack gift items - Process to develop
+   [CCL Release v2.5]
+      CCL-3445 [To Do] due=None upd=2026-09-10 :: Fleet report menu assign inventory role name WS Initiator and MI Initiator-
+   [no fixVersion — 3 open, 3 touched since 7 Sep]
+      CCL-3442 [In Progress] CCL due=None upd=2026-09-16 :: Customer and Retailer Bank Account info tab at Customer, Retailer  Creation UI:
+      CCL-3471 [In Progress] CCL due=None upd=2026-09-16 :: Retailers and Others Bank Information-Report
+      CCL-3455 [To Do] CCL due=None upd=2026-09-10 :: C-Process Bug fixing and Script Tuning
+
+### Md Mostafijur Rahman — open 1 | overdue 0 | stale7d 0 | closed-this-week 1
+   [no fixVersion — 1 open, 1 touched since 7 Sep]
+      CCL-3090 [Issue Found] CCL due=None upd=2026-09-16 :: [Order Exhange]-> Order Exchange details should include allocation number and loading sl
+   [closed since 13 Sep]
+      CCL-3461 (CCL) 2026-09-15 :: [Mobile app]  Customer and Retailer Bank Account info tab at Customer, Retailer  Creatio
+
+### Mahbub Alum Talukder — open 8 | overdue 0 | stale7d 0 | closed-this-week 1
+   [MC Release v6.18]
+      DO-5264 [To Do] due=None upd=2026-09-07 :: Cron Job optimization/streamlining  issue.
+      DO-5581 [To Do] due=None upd=2026-09-15 :: RM only tag himself at comments while BW update request raise. 
+   [no fixVersion — 6 open, 6 touched since 7 Sep]
+      DO-5588 [To Do] DO due=None upd=2026-09-17 :: [TestCases]: [MC & Associate_Portal]: Client Router login Option from User Profile from 
+      DO-5589 [To Do] DO due=None upd=2026-09-17 :: DDoS attack on MiME Connect
+      DO-5582 [To Do] DO due=None upd=2026-09-15 :: Filtering by Company name is not working from Reseller deactivation
+      CCL-3460 [To Do] CCL due=None upd=2026-09-13 :: [Mobile app]  Customer and Retailer Bank Account info tab at Customer, Retailer  Creatio
+      CCL-3459 [To Do] CCL due=None upd=2026-09-13 :: [Mobile app]  Customer and Retailer Bank Account info tab at Customer, Retailer  Creatio
+      CCL-3454 [To Do] CCL due=None upd=2026-09-10 :: CCL/CCDL System Improvement
+   [closed since 13 Sep]
+      DO-5561 (DO) 2026-09-13 :: [MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual MAC Client
+
+### ABM Shihab Uddin — open 7 | overdue 0 | stale7d 0 | closed-this-week 1
+   [MC Release v6.18]
+      DO-5359 [QA Testing] due=None upd=2026-09-17 :: [MC & Associate_Portal]: Client Router login Option from User Profile from Associate Porta
+      DO-5542 [Testing] due=None upd=2026-09-15 :: Download  of customer data, including NAS, POP, PON, and ONU Interface information | FTTX
+      DO-5548 [Testing] due=None upd=2026-09-16 :: Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models
+      DO-5576 [Testing] due=None upd=2026-09-15 :: Simple NAS Management System | Exclude the OLT, POP, PON information during NAS creation a
+      DO-5587 [QA Testing] due=None upd=2026-09-16 :: Pending OLT/PON sync history has been marked as Failed.
+   [no fixVersion — 2 open, 2 touched since 7 Sep]
+      DO-5570 [Testing] DO due=None upd=2026-09-14 :: [Test Cases]: OLT/PON Sync in FTTX.
+      DO-5569 [To Do] DO due=None upd=2026-09-10 :: [Test Cases] OLT sync
+   [closed since 13 Sep]
+      DO-5571 (DO) 2026-09-14 :: Duplicate sync button needs to be removed.
+
+### Md Zahid Hassan — open 8 | overdue 0 | stale7d 0 | closed-this-week 0
+   [MC Release v6.18]
+      DO-5546 [Testing] due=None upd=2026-09-17 :: Summary simple & consolidated report for associate portal.
+      DO-5550 [Testing] due=None upd=2026-09-17 :: Convert all count data (number) into metrics  comma seperated value in MC dashboard
+      DO-5575 [To Do] due=None upd=2026-09-15 :: If a customer is availing KOTHON service, it should be clearly reflected in the customer’s
+      DO-5578 [QA Testing] due=None upd=2026-09-15 :: Corporate Invoice Payment Auto settlement FIFO basis like wholesale
+      DO-5585 [QA Testing] due=None upd=2026-09-17 :: A email with a report to be sent on a specific date with the list of Corporate customer wh
+   [no fixVersion — 3 open, 3 touched since 7 Sep]
+      DO-5568 [To Do] DO due=None upd=2026-09-10 :: CR management Portal Test
+      DO-5563 [To Do] DO due=None upd=2026-09-08 :: [Test Case][MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual
+      DO-5564 [To Do] DO due=None upd=2026-09-07 :: [Test Case] Cron Job optimization/streamlining  issue.
+
+### Saif Ahmed Anik — open 1 | overdue 0 | stale7d 0 | closed-this-week 1
+   [no fixVersion — 1 open, 1 touched since 7 Sep]
+      DO-5565 [To Do] DO due=None upd=2026-09-07 :: There must be a log in Services tab about bundle billable active/inactive.
+   [closed since 13 Sep]
+      DO-5566 (DO) 2026-09-13 :: Implement Bkash, nagad, SSL Commrz PGW - Retry Posted button
+
+### (Unassigned) — open 30 | overdue 0 | stale7d 0 | closed-this-week 2
+   [no fixVersion — 30 open, 30 touched since 7 Sep]
+      KTBL-18 [To Do] KTBL due=None upd=2026-09-09 :: Collection column should show proper value
+      CCL-1354 [DUPLICATE] CCL due=None upd=2026-09-07 :: [Weight of Filled Bags Entry] : Malfunction in Packaging Unit and Delivery Point columns
+      CCL-552 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: UAT Feedback [Phase-1]
+      CCL-716 [DUPLICATE] CCL due=None upd=2026-09-07 :: Factory Daily report (Raw materials, Bags and Production vs. Delivery)
+      CCL-732 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: Discount on Order
+      CCL-848 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [Sales Task] : Task of  'Closed' task distribution record is showing in the 'My Task Dis
+      CCL-974 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [ Sales Task > Visit Record ] : Wrong / invalid validation error occurs that blocks the 
+      CCL-1085 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [Credit Limit] : Current Outstanding is not getting automatically updated. Moreover, whe
+      CCL-1483 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [Access Right] : Please remove print button permission for all Manufacturing users in Pr
+      CCL-1493 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [Products] : On-hand quantity smart button of Product menu should show total on hand qua
+      CCL-1498 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [Access Right] : Neither system admin, nor the 'Reviewer' gets 'Confirm' button permissi
+      CCL-1572 [DUPLICATE] CCL due=None upd=2026-09-07 :: [Comparative Statement] CS report change
+      CCL-1766 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [Purchase Order] : For CS based Local and Foreign Purchase Order, all the CS references/
+      CCL-1973 [MISCELLANEOUS] CCL due=None upd=2026-09-07 :: [PI, LC] : Configuration required for few fields
+   [closed since 13 Sep]
+      CCL-3200 (CCL) 2026-09-15 :: [Task distribution (all) ] ->  Need to see all  distributed task in one menu
+      CCL-3272 (CCL) 2026-09-15 :: Fleet -> Reporting -> vehicle requisition summary report permission for Ho Transport ini

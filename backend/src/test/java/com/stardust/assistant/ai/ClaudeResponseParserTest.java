@@ -54,5 +54,15 @@ class ClaudeResponseParserTest {
     void handlesHttpErrorStatus() {
         AiAnalysisResult result = ClaudeResponseParser.apiErrorResult(401, "Unauthorized", "claude-haiku-4-5");
         assertEquals("API_ERROR_401", result.getAnalysisStatus());
+        assertNotNull(result.getLastError());
+    }
+
+    @Test
+    void detectsMaxTokensTruncation() {
+        String body = """
+            {"stop_reason":"max_tokens","content":[{"type":"text","text":"{"}]}
+            """;
+        assertTrue(ClaudeResponseParser.isTruncated(body, objectMapper));
+        assertFalse(ClaudeResponseParser.isTruncated("{\"stop_reason\":\"end_turn\"}", objectMapper));
     }
 }

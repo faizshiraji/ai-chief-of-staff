@@ -10,7 +10,8 @@ import java.time.LocalDateTime;
 @Table(name = "email_messages", indexes = {
     @Index(name = "idx_email_received", columnList = "receivedAt"),
     @Index(name = "idx_email_urgency", columnList = "urgency"),
-    @Index(name = "idx_email_sender", columnList = "senderEmail")
+    @Index(name = "idx_email_sender", columnList = "senderEmail"),
+    @Index(name = "idx_email_folder_received", columnList = "folder, receivedAt")
 })
 @Data
 public class EmailMessageRecord {
@@ -25,6 +26,18 @@ public class EmailMessageRecord {
     private String senderEmail;
     private String senderName;
     private String subject;
+
+    /** INBOX | SENT */
+    @Column(nullable = false, length = 16)
+    private String folder = MailFolder.INBOX;
+
+    /** INBOUND | OUTBOUND */
+    @Column(nullable = false, length = 16)
+    private String direction = MailDirection.INBOUND;
+
+    /** Comma-separated lowercase To addresses */
+    @Column(length = 512)
+    private String toEmails;
 
     @Column(columnDefinition = "TEXT")
     private String bodyText;
@@ -76,6 +89,12 @@ public class EmailMessageRecord {
 
     private String analysisStatus;
 
+    @Column(length = 500)
+    private String lastError;
+
+    @Column(length = 80)
+    private String projectHint;
+
     private String senderMatchReason;
 
     @Column(columnDefinition = "TEXT")
@@ -83,4 +102,23 @@ public class EmailMessageRecord {
 
     @Column(columnDefinition = "TEXT")
     private String fullAnalysisJson;
+
+    /** Phase 7 routing attribution */
+    @Column(length = 12)
+    private String routedTo;
+
+    @Column(length = 20)
+    private String mlUrgency;
+
+    @Column(length = 30)
+    private String mlAction;
+
+    @Column(precision = 4, scale = 3)
+    private BigDecimal mlConfidence;
+
+    @Column(length = 40)
+    private String mlModelVersion;
+
+    @Column(length = 40)
+    private String skipReason;
 }

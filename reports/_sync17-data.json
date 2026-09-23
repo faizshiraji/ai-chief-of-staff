@@ -1,0 +1,5657 @@
+{
+ "generatedAt": "2026-09-17T09:13:45",
+ "today": "2026-09-17",
+ "weekStart": "2026-09-13",
+ "boards": [
+  {
+   "project": "CCL",
+   "name": "CCL Release v2.1",
+   "released": true,
+   "releaseDate": "2026-09-05",
+   "startDate": "2026-08-31",
+   "total": 12,
+   "open": 0,
+   "done": 12,
+   "issues": [
+    {
+     "key": "CCL-3082",
+     "project": "CCL",
+     "summary": "Two new optional fields will to be added in the Customer Creation Form",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-03-30",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3416",
+     "project": "CCL",
+     "summary": "Inventory Move -> Depot received Additional bag and Brust bag receive qty should show in report",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-08",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3417",
+     "project": "CCL",
+     "summary": "Daily cement bag consumption summary report -> Depot transfer additional bag qty should show in report",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3418",
+     "project": "CCL",
+     "summary": "Material ledger report -> Indirect raw material + Finish goods +gift item should show in report",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3419",
+     "project": "CCL",
+     "summary": "Item Register report-> Finish goods item should show in the report.",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3420",
+     "project": "CCL",
+     "summary": "Inventory Balance report->  Finish goods item should show in report",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3451",
+     "project": "CCL",
+     "summary": "DO Advice Remarks/web view field - make it read only after approved.",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-09-03",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3411",
+     "project": "CCL",
+     "summary": "[Accounting] : Voucher Auto Post",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3412",
+     "project": "CCL",
+     "summary": "Sales Discount option for Bulk sales",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3414",
+     "project": "CCL",
+     "summary": "Effective date is required for VAT declared price. Remove the word NBR from declared price section with a history report.",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-3426",
+     "project": "CCL",
+     "summary": "Vehicle Allocation: Trip type-Purchase-non mandatory purchase order ",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-14",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    },
+    {
+     "key": "CCL-1735",
+     "project": "CCL",
+     "summary": "Vehicle wise Product Consumption Information report",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "High",
+     "type": "Task",
+     "due": null,
+     "created": "2025-01-26",
+     "updated": "2026-09-07",
+     "versions": [
+      "CCL Release v2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "project": "CCL",
+   "name": "CCL Release v2.2",
+   "released": false,
+   "releaseDate": "2026-09-13",
+   "startDate": "2026-09-07",
+   "total": 19,
+   "open": 5,
+   "done": 14,
+   "issues": [
+    {
+     "key": "CCL-3347",
+     "project": "CCL",
+     "summary": "Report menu option will be a separate menu each and party and brand type filter will be added to all sales report",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-06-25",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3406",
+     "project": "CCL",
+     "summary": "Inventory Move report, Material Ledger Report, Item Register report -> Stock balance mismatch",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-08-09",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3410",
+     "project": "CCL",
+     "summary": "[Accounting] : MR Process",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-15",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3429",
+     "project": "CCL",
+     "summary": "Export Customer related transaction to change in SO and Sales invoice",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-14",
+     "updated": "2026-09-15",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3470",
+     "project": "CCL",
+     "summary": "Delivery Type(Regular,custing,express) wise unit price and grand total showing wrong for Bulk packing type",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "Subtask",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3469",
+     "project": "CCL",
+     "summary": "[Vendor Return] : Already billed quantity MRR should not load in the Vendor Return 'MRR No.' dropdown field.",
+     "status": "Issue Found",
+     "cat": "To Do",
+     "assignee": "Md Sohanur Rahman",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3473",
+     "project": "CCL",
+     "summary": "[Direct Purchase Order] : Confused calculations found for the columns named \"Received\" and \"Bills\" located at the Product tab's table.",
+     "status": "Issue Found",
+     "cat": "To Do",
+     "assignee": "Md Sohanur Rahman",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3484",
+     "project": "CCL",
+     "summary": "[MRR] : After billing, the vendor return available quantity should be 0 against that MRR.",
+     "status": "Won't Do",
+     "cat": "Done",
+     "assignee": "Md Sohanur Rahman",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-16",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3486",
+     "project": "CCL",
+     "summary": "[MRR] : For foreign purchase, unable to re-issue MRR after the Vendor Return adjustment.",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Md Sohanur Rahman",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-17",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3487",
+     "project": "CCL",
+     "summary": "[Purchase Bill] : PO is not charging against Extra Receive Quantity due to tolerance where purchase bill is calculating tolerance quantity receive creating inconsistency.",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Md Sohanur Rahman",
+     "priority": "High",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-17",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3456",
+     "project": "CCL",
+     "summary": "Vehicle Forwarding Is not working for 2nd Forwarding",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-10",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3403",
+     "project": "CCL",
+     "summary": "[Vehicle Requisition Summary Report] : This report is not working as expected. ",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-08-06",
+     "updated": "2026-09-13",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3413",
+     "project": "CCL",
+     "summary": "MRR cancel Process/ Vendor Return Adjustment",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-13",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3446",
+     "project": "CCL",
+     "summary": "Customer price will be overwritten when applying price adjustment, need discussion",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-27",
+     "updated": "2026-09-13",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3452",
+     "project": "CCL",
+     "summary": "[Discount] : Discount should be applied on PSO & SO based on the Ordered Date.",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-03",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3453",
+     "project": "CCL",
+     "summary": "BAG QTY AND DELIVERED QTY NEED TO FIXED",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-06",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3457",
+     "project": "CCL",
+     "summary": "[Moves History] : When performing vendor return against an MRR, the 'From' location during MRR and the 'To' location during VR do not match.",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "High",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-10",
+     "updated": "2026-09-15",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3463",
+     "project": "CCL",
+     "summary": "[Maintenance Work] : 'Submit' button is not visible to the Maint. Initiator role users.",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-14",
+     "updated": "2026-09-15",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    },
+    {
+     "key": "CCL-3464",
+     "project": "CCL",
+     "summary": "[Maintenance Work] : The maintenance work tree view does not show the records.",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-14",
+     "updated": "2026-09-15",
+     "versions": [
+      "CCL Release v2.2"
+     ]
+    }
+   ]
+  },
+  {
+   "project": "CCL",
+   "name": "CCL Release v2.3",
+   "released": false,
+   "releaseDate": "2026-09-20",
+   "startDate": "2026-09-13",
+   "total": 14,
+   "open": 11,
+   "done": 3,
+   "issues": [
+    {
+     "key": "CCL-3422",
+     "project": "CCL",
+     "summary": "SPC quantity to show under PCC CEM II-BM in report summary",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-14",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3462",
+     "project": "CCL",
+     "summary": "Sales Invoice->Depo sales discount amount is not showing",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "Subtask",
+     "due": null,
+     "created": "2026-09-13",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3466",
+     "project": "CCL",
+     "summary": "Money Receipt cancel purpose some report are effected need to fix this report issue.",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "Subtask",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3467",
+     "project": "CCL",
+     "summary": "[VAT Summary] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3468",
+     "project": "CCL",
+     "summary": "[Delivery Register] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "A K M Faisal",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3476",
+     "project": "CCL",
+     "summary": "[Weight Scale Slip] Other Weight (Half A4)",
+     "status": "Issue Found",
+     "cat": "To Do",
+     "assignee": "Abdullah",
+     "priority": "High",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3424",
+     "project": "CCL",
+     "summary": "[Weight Scale] Other Weight",
+     "status": "In Progress",
+     "cat": "In Progress",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-14",
+     "updated": "2026-09-16",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3474",
+     "project": "CCL",
+     "summary": "[Weight Scale] Other Weight type without Allocation",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3475",
+     "project": "CCL",
+     "summary": "[Weight Scale] Other Weight form \u2014 Driver / Vehicle / Transport",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3477",
+     "project": "CCL",
+     "summary": "[Report] Weight Detail (Raw Material) \u2014 new filters ",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3478",
+     "project": "CCL",
+     "summary": "[Report] Group By in Raw Material WS Report",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-1867",
+     "project": "CCL",
+     "summary": "Road Plan",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Tasmima Haque",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2025-03-27",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-2412",
+     "project": "CCL",
+     "summary": "Task distribution\u2014Add Notification feature in mobile apk ",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Tasmima Haque",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2025-10-14",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    },
+    {
+     "key": "CCL-3247",
+     "project": "CCL",
+     "summary": "Sales Notification ",
+     "status": "Ready For Deployment",
+     "cat": "Done",
+     "assignee": "Tasmima Haque",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-06-11",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "project": "CCL",
+   "name": "CCL Release v2.4",
+   "released": false,
+   "releaseDate": "2026-09-27",
+   "startDate": "2026-09-20",
+   "total": 6,
+   "open": 6,
+   "done": 0,
+   "issues": [
+    {
+     "key": "CCL-3439",
+     "project": "CCL",
+     "summary": "DELIVERY REGISTER report filter Packing Type > Bag & Bulk ",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Md Sohanur Rahman",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-27",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.4"
+     ]
+    },
+    {
+     "key": "CCL-3423",
+     "project": "CCL",
+     "summary": "Tolerance quantity Receiving",
+     "status": "DECISION PENDING",
+     "cat": "To Do",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-14",
+     "updated": "2026-09-17",
+     "versions": [
+      "CCL Release v2.4"
+     ]
+    },
+    {
+     "key": "CCL-3441",
+     "project": "CCL",
+     "summary": "Without amendment sales executives assign with dealer option",
+     "status": "DECISION PENDING",
+     "cat": "To Do",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-27",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.4"
+     ]
+    },
+    {
+     "key": "CCL-3444",
+     "project": "CCL",
+     "summary": "Executive\u2019s supervisor changing UI needed so that it not need to edit from user creation UI",
+     "status": "DECISION PENDING",
+     "cat": "To Do",
+     "assignee": "Sharif Rayhan Ahmed",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-27",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.4"
+     ]
+    },
+    {
+     "key": "CCL-3443",
+     "project": "CCL",
+     "summary": "Combo pack gift items - Process to develop",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Shibly Sohaib",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-27",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.4"
+     ]
+    },
+    {
+     "key": "CCL-3427",
+     "project": "CCL",
+     "summary": "New Purchase order format: Local and Foreign Purchase for C process",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Stein Joachim Rebeiro",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-14",
+     "updated": "2026-09-13",
+     "versions": [
+      "CCL Release v2.4"
+     ]
+    }
+   ]
+  },
+  {
+   "project": "CCL",
+   "name": "CCL Release v2.5",
+   "released": false,
+   "releaseDate": "2026-10-04",
+   "startDate": "2026-09-27",
+   "total": 2,
+   "open": 2,
+   "done": 0,
+   "issues": [
+    {
+     "key": "CCL-3440",
+     "project": "CCL",
+     "summary": "Add Wing-Zone-District ",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Md Sohanur Rahman",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-27",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.5"
+     ]
+    },
+    {
+     "key": "CCL-3445",
+     "project": "CCL",
+     "summary": "Fleet report menu assign inventory role name WS Initiator and MI Initiator-",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Shibly Sohaib",
+     "priority": "Medium",
+     "type": "CR Enhancement",
+     "due": null,
+     "created": "2026-08-27",
+     "updated": "2026-09-10",
+     "versions": [
+      "CCL Release v2.5"
+     ]
+    }
+   ]
+  },
+  {
+   "project": "DO",
+   "name": "MC Release v6.17.1",
+   "released": true,
+   "releaseDate": "2026-09-12",
+   "startDate": "2026-09-05",
+   "total": 2,
+   "open": 0,
+   "done": 2,
+   "issues": [
+    {
+     "key": "DO-5556",
+     "project": "DO",
+     "summary": "Corporate customers service line needs to be updated at the end of the month",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-01",
+     "updated": "2026-09-13",
+     "versions": [
+      "MC Release v6.17.1"
+     ]
+    },
+    {
+     "key": "DO-5561",
+     "project": "DO",
+     "summary": "[MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual MAC Clients (Expired ) from Admin Portal",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Mahbub Alum Talukder",
+     "priority": "Highest",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-09-07",
+     "updated": "2026-09-13",
+     "versions": [
+      "MC Release v6.17.1"
+     ]
+    }
+   ]
+  },
+  {
+   "project": "DO",
+   "name": "MC Release v6.18",
+   "released": false,
+   "releaseDate": null,
+   "startDate": "2026-08-31",
+   "total": 21,
+   "open": 12,
+   "done": 9,
+   "issues": [
+    {
+     "key": "DO-5359",
+     "project": "DO",
+     "summary": "[MC & Associate_Portal]: Client Router login Option from User Profile from Associate Portal and MC system",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-06-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5519",
+     "project": "DO",
+     "summary": "[Associate_Portal]: Need to add date range filter for Payment Undo Log.",
+     "status": "READY FOR DEPLOYMENT",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-08-19",
+     "updated": "2026-09-14",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5542",
+     "project": "DO",
+     "summary": "Download  of customer data, including NAS, POP, PON, and ONU Interface information | FTTX",
+     "status": "Testing",
+     "cat": "In Progress",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-08-30",
+     "updated": "2026-09-15",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5548",
+     "project": "DO",
+     "summary": "Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+     "status": "Testing",
+     "cat": "In Progress",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "High",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-08-30",
+     "updated": "2026-09-16",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5557",
+     "project": "DO",
+     "summary": "Balance check should be removed during bulk recharge preview.",
+     "status": "READY FOR DEPLOYMENT",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-02",
+     "updated": "2026-09-14",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5576",
+     "project": "DO",
+     "summary": "Simple NAS Management System | Exclude the OLT, POP, PON information during NAS creation and updatation",
+     "status": "Testing",
+     "cat": "In Progress",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-09-14",
+     "updated": "2026-09-15",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5580",
+     "project": "DO",
+     "summary": "NAS, OLT & PON info mismatch between customer list & customer details.",
+     "status": "READY FOR DEPLOYMENT",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "High",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-15",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5583",
+     "project": "DO",
+     "summary": "Empty value needs to be removed in ISP Service delivery real IP dropdown.",
+     "status": "READY FOR DEPLOYMENT",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Medium",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-15",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5584",
+     "project": "DO",
+     "summary": "Real IP list needs to be sorted out based on the NAS in ISP Service Delivery.",
+     "status": "READY FOR DEPLOYMENT",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "High",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-16",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5586",
+     "project": "DO",
+     "summary": "Individual \"Shifting NAS/OLT/PON\" not working correctly.",
+     "status": "READY FOR DEPLOYMENT",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "High",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-16",
+     "updated": "2026-09-16",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5587",
+     "project": "DO",
+     "summary": "Pending OLT/PON sync history has been marked as Failed.",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "High",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-16",
+     "updated": "2026-09-16",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5590",
+     "project": "DO",
+     "summary": "Issues regarding router ping & login.",
+     "status": "READY FOR DEPLOYMENT",
+     "cat": "Done",
+     "assignee": "ABM Shihab Uddin",
+     "priority": "Highest",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-17",
+     "updated": "2026-09-17",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5264",
+     "project": "DO",
+     "summary": "Cron Job optimization/streamlining  issue.",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Mahbub Alum Talukder",
+     "priority": "Highest",
+     "type": "Task",
+     "due": null,
+     "created": "2026-05-10",
+     "updated": "2026-09-07",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5477",
+     "project": "DO",
+     "summary": "If radius/pppoe username contain space,realtime graph is not loading from mikrotik",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Mahbub Alum Talukder",
+     "priority": "High",
+     "type": "Task",
+     "due": null,
+     "created": "2026-07-22",
+     "updated": "2026-08-31",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5581",
+     "project": "DO",
+     "summary": "RM only tag himself at comments while BW update request raise. ",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Mahbub Alum Talukder",
+     "priority": "Medium",
+     "type": "Bug",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-15",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5546",
+     "project": "DO",
+     "summary": "Summary simple & consolidated report for associate portal.",
+     "status": "Testing",
+     "cat": "In Progress",
+     "assignee": "Md Zahid Hassan",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-08-30",
+     "updated": "2026-09-17",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5550",
+     "project": "DO",
+     "summary": "Convert all count data (number) into metrics  comma seperated value in MC dashboard",
+     "status": "Testing",
+     "cat": "In Progress",
+     "assignee": "Md Zahid Hassan",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-08-31",
+     "updated": "2026-09-17",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5575",
+     "project": "DO",
+     "summary": "If a customer is availing KOTHON service, it should be clearly reflected in the customer\u2019s service line view.",
+     "status": "To Do",
+     "cat": "To Do",
+     "assignee": "Md Zahid Hassan",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-09-14",
+     "updated": "2026-09-15",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5578",
+     "project": "DO",
+     "summary": "Corporate Invoice Payment Auto settlement FIFO basis like wholesale",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Md Zahid Hassan",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-09-14",
+     "updated": "2026-09-15",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5585",
+     "project": "DO",
+     "summary": "A email with a report to be sent on a specific date with the list of Corporate customer who have not paid MRC for last 3 months with the outstanding amount  ",
+     "status": "QA Testing",
+     "cat": "In Progress",
+     "assignee": "Md Zahid Hassan",
+     "priority": "Medium",
+     "type": "Change Request",
+     "due": null,
+     "created": "2026-09-15",
+     "updated": "2026-09-17",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    },
+    {
+     "key": "DO-5566",
+     "project": "DO",
+     "summary": "Implement Bkash, nagad, SSL Commrz PGW - Retry Posted button",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Saif Ahmed Anik",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-09-07",
+     "updated": "2026-09-13",
+     "versions": [
+      "MC Release v6.18"
+     ]
+    }
+   ]
+  },
+  {
+   "project": "KTBL",
+   "name": "KTBL_Accounting_Module_Release_V1.1",
+   "released": false,
+   "releaseDate": "2026-09-09",
+   "startDate": "2026-09-09",
+   "total": 1,
+   "open": 0,
+   "done": 1,
+   "issues": [
+    {
+     "key": "KTBL-12",
+     "project": "KTBL",
+     "summary": "Voucher List Export Report",
+     "status": "Done",
+     "cat": "Done",
+     "assignee": "Mustakim Rahman",
+     "priority": "Medium",
+     "type": "Task",
+     "due": null,
+     "created": "2026-07-29",
+     "updated": "2026-09-09",
+     "versions": [
+      "KTBL_Accounting_Module_Release_V1.1"
+     ]
+    }
+   ]
+  }
+ ],
+ "people": {
+  "Md Sohanur Rahman": {
+   "release": {
+    "CCL Release v2.2": [
+     "CCL-3487",
+     "CCL-3486",
+     "CCL-3473",
+     "CCL-3469"
+    ],
+    "CCL Release v2.5": [
+     "CCL-3440"
+    ],
+    "CCL Release v2.4": [
+     "CCL-3439"
+    ]
+   },
+   "noversion": [
+    "CCL-3472",
+    "CCL-3421"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "CCL-3484"
+   ]
+  },
+  "Stein Joachim Rebeiro": {
+   "release": {
+    "CCL Release v2.2": [
+     "CCL-3413"
+    ],
+    "CCL Release v2.3": [
+     "CCL-3474",
+     "CCL-3475",
+     "CCL-3477",
+     "CCL-3478",
+     "CCL-3424"
+    ],
+    "CCL Release v2.4": [
+     "CCL-3427"
+    ]
+   },
+   "noversion": [
+    "CCL-3483",
+    "CCL-3482",
+    "CCL-3405",
+    "CCL-3465",
+    "CCL-3342",
+    "CCL-2311",
+    "CCL-3067",
+    "CCL-3303",
+    "KTBL-3"
+   ],
+   "overdue": [
+    "KTBL-3"
+   ],
+   "stale": [],
+   "done": [
+    "CCL-3481",
+    "CCL-3458",
+    "CCL-3138",
+    "CCL-3223",
+    "CCL-1582",
+    "CCL-3457",
+    "CCL-3464",
+    "CCL-3463",
+    "CCL-3446",
+    "CCL-3403",
+    "CCDL-571"
+   ]
+  },
+  "A K M Faisal": {
+   "release": {
+    "CCL Release v2.3": [
+     "CCL-3466",
+     "CCL-3467",
+     "CCL-3468",
+     "CCL-3422"
+    ]
+   },
+   "noversion": [
+    "CCL-3485",
+    "CCL-2444",
+    "CCL-1504",
+    "CCL-1858",
+    "CCL-2793",
+    "CCL-3194"
+   ],
+   "overdue": [],
+   "stale": [
+    "CCL-1858",
+    "CCL-3194"
+   ],
+   "done": [
+    "CCL-2206",
+    "CCL-3470",
+    "CCL-3462",
+    "CCL-3406",
+    "CCL-3214",
+    "CCL-3345",
+    "CCL-3070",
+    "CCL-3429",
+    "CCL-3410",
+    "CCDL-610"
+   ]
+  },
+  "Tasmima Haque": {
+   "release": {
+    "CCL Release v2.3": [
+     "CCL-1867"
+    ]
+   },
+   "noversion": [],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "CCL-3247",
+    "CCL-2412"
+   ]
+  },
+  "Abdullah": {
+   "release": {
+    "CCL Release v2.3": [
+     "CCL-3476"
+    ]
+   },
+   "noversion": [
+    "CCL-3480",
+    "CCL-3433"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": []
+  },
+  "Sharif Rayhan Ahmed": {
+   "release": {
+    "CCL Release v2.4": [
+     "CCL-3423",
+     "CCL-3444",
+     "CCL-3441"
+    ]
+   },
+   "noversion": [
+    "CCL-3479",
+    "CCL-1860"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "CCL-1895",
+    "CCL-1975",
+    "CCL-3184",
+    "CCL-3183"
+   ]
+  },
+  "Shibly Sohaib": {
+   "release": {
+    "CCL Release v2.5": [
+     "CCL-3445"
+    ],
+    "CCL Release v2.4": [
+     "CCL-3443"
+    ]
+   },
+   "noversion": [
+    "CCL-3442",
+    "CCL-3471",
+    "CCL-3455"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": []
+  },
+  "Md Mostafijur Rahman": {
+   "release": {},
+   "noversion": [
+    "CCL-3090"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "CCL-3461"
+   ]
+  },
+  "Mahbub Alum Talukder": {
+   "release": {
+    "MC Release v6.18": [
+     "DO-5581",
+     "DO-5264"
+    ]
+   },
+   "noversion": [
+    "CCL-3460",
+    "CCL-3459",
+    "CCL-3454",
+    "DO-5588",
+    "DO-5589",
+    "DO-5582"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "DO-5561"
+   ]
+  },
+  "ABM Shihab Uddin": {
+   "release": {
+    "MC Release v6.18": [
+     "DO-5359",
+     "DO-5587",
+     "DO-5548",
+     "DO-5542",
+     "DO-5576"
+    ]
+   },
+   "noversion": [
+    "DO-5570",
+    "DO-5569"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "DO-5571"
+   ]
+  },
+  "Md Zahid Hassan": {
+   "release": {
+    "MC Release v6.18": [
+     "DO-5546",
+     "DO-5550",
+     "DO-5585",
+     "DO-5575",
+     "DO-5578"
+    ]
+   },
+   "noversion": [
+    "DO-5568",
+    "DO-5563",
+    "DO-5564"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": []
+  },
+  "Saif Ahmed Anik": {
+   "release": {},
+   "noversion": [
+    "DO-5565"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "DO-5566"
+   ]
+  },
+  "Mustakim Rahman": {
+   "release": {},
+   "noversion": [
+    "CCL-2600",
+    "CCL-2602",
+    "CCDL-510",
+    "KTBL-4"
+   ],
+   "overdue": [],
+   "stale": [
+    "CCDL-510",
+    "KTBL-4"
+   ],
+   "done": [
+    "KTBL-7"
+   ]
+  },
+  "(Unassigned)": {
+   "release": {},
+   "noversion": [
+    "CCL-1354",
+    "CCL-552",
+    "CCL-716",
+    "CCL-732",
+    "CCL-848",
+    "CCL-974",
+    "CCL-1085",
+    "CCL-1483",
+    "CCL-1493",
+    "CCL-1498",
+    "CCL-1572",
+    "CCL-1766",
+    "CCL-1973",
+    "CCL-2179",
+    "CCL-2273",
+    "CCL-2345",
+    "CCL-2356",
+    "CCL-2365",
+    "CCL-2449",
+    "CCL-2779",
+    "CCL-2807",
+    "CCL-2808",
+    "CCL-2915",
+    "CCL-2928",
+    "CCL-3021",
+    "CCL-3187",
+    "CCL-3241",
+    "CCL-3394",
+    "CCDL-596",
+    "KTBL-18"
+   ],
+   "overdue": [],
+   "stale": [],
+   "done": [
+    "CCL-3272",
+    "CCL-3200"
+   ]
+  },
+  "Yousuf": {
+   "release": {},
+   "noversion": [
+    "CCL-1346"
+   ],
+   "overdue": [
+    "CCL-1346"
+   ],
+   "stale": [
+    "CCL-1346"
+   ],
+   "done": []
+  },
+  "S.M. Mustafizur Rahman": {
+   "release": {},
+   "noversion": [
+    "CCDL-579",
+    "CCDL-580",
+    "CCDL-581",
+    "CCDL-582"
+   ],
+   "overdue": [],
+   "stale": [
+    "CCDL-579",
+    "CCDL-580",
+    "CCDL-581",
+    "CCDL-582"
+   ],
+   "done": []
+  }
+ },
+ "issues": {
+  "CCL-3487": {
+   "key": "CCL-3487",
+   "project": "CCL",
+   "summary": "[Purchase Bill] : PO is not charging against Extra Receive Quantity due to tolerance where purchase bill is calculating tolerance quantity receive creating inconsistency.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-17",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3413": {
+   "key": "CCL-3413",
+   "project": "CCL",
+   "summary": "MRR cancel Process/ Vendor Return Adjustment",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3466": {
+   "key": "CCL-3466",
+   "project": "CCL",
+   "summary": "Money Receipt cancel purpose some report are effected need to fix this report issue.",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3474": {
+   "key": "CCL-3474",
+   "project": "CCL",
+   "summary": "[Weight Scale] Other Weight type without Allocation",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3475": {
+   "key": "CCL-3475",
+   "project": "CCL",
+   "summary": "[Weight Scale] Other Weight form \u2014 Driver / Vehicle / Transport",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3477": {
+   "key": "CCL-3477",
+   "project": "CCL",
+   "summary": "[Report] Weight Detail (Raw Material) \u2014 new filters ",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3478": {
+   "key": "CCL-3478",
+   "project": "CCL",
+   "summary": "[Report] Group By in Raw Material WS Report",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3247": {
+   "key": "CCL-3247",
+   "project": "CCL",
+   "summary": "Sales Notification ",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Tasmima Haque",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-11",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3486": {
+   "key": "CCL-3486",
+   "project": "CCL",
+   "summary": "[MRR] : For foreign purchase, unable to re-issue MRR after the Vendor Return adjustment.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-17",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3484": {
+   "key": "CCL-3484",
+   "project": "CCL",
+   "summary": "[MRR] : After billing, the vendor return available quantity should be 0 against that MRR.",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-1867": {
+   "key": "CCL-1867",
+   "project": "CCL",
+   "summary": "Road Plan",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Tasmima Haque",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2025-03-27",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-2412": {
+   "key": "CCL-2412",
+   "project": "CCL",
+   "summary": "Task distribution\u2014Add Notification feature in mobile apk ",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Tasmima Haque",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2025-10-14",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3476": {
+   "key": "CCL-3476",
+   "project": "CCL",
+   "summary": "[Weight Scale Slip] Other Weight (Half A4)",
+   "status": "Issue Found",
+   "cat": "To Do",
+   "assignee": "Abdullah",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-2206": {
+   "key": "CCL-2206",
+   "project": "CCL",
+   "summary": "Sales price increase and decrease -> Depot location column missing in the screen",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2025-08-11",
+   "updated": "2026-09-17",
+   "versions": []
+  },
+  "CCL-3485": {
+   "key": "CCL-3485",
+   "project": "CCL",
+   "summary": "My collection target -> Deposit date wise achivement showing in collection acivement list",
+   "status": "Review",
+   "cat": "In Progress",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-17",
+   "updated": "2026-09-17",
+   "versions": []
+  },
+  "CCL-3480": {
+   "key": "CCL-3480",
+   "project": "CCL",
+   "summary": "QA: Functional Verification & Field Persistence \u2014 Other Weight Mode",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Abdullah",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-17",
+   "versions": []
+  },
+  "CCL-3423": {
+   "key": "CCL-3423",
+   "project": "CCL",
+   "summary": "Tolerance quantity Receiving",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-14",
+   "updated": "2026-09-17",
+   "versions": [
+    "CCL Release v2.4"
+   ]
+  },
+  "CCL-3483": {
+   "key": "CCL-3483",
+   "project": "CCL",
+   "summary": "[Weight Scale] : The Driver Mobile Number field accepts unwanted strings.",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-17",
+   "versions": []
+  },
+  "CCL-3462": {
+   "key": "CCL-3462",
+   "project": "CCL",
+   "summary": "Sales Invoice->Depo sales discount amount is not showing",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2026-09-13",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3470": {
+   "key": "CCL-3470",
+   "project": "CCL",
+   "summary": "Delivery Type(Regular,custing,express) wise unit price and grand total showing wrong for Bulk packing type",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3473": {
+   "key": "CCL-3473",
+   "project": "CCL",
+   "summary": "[Direct Purchase Order] : Confused calculations found for the columns named \"Received\" and \"Bills\" located at the Product tab's table.",
+   "status": "Issue Found",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3469": {
+   "key": "CCL-3469",
+   "project": "CCL",
+   "summary": "[Vendor Return] : Already billed quantity MRR should not load in the Vendor Return 'MRR No.' dropdown field.",
+   "status": "Issue Found",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3481": {
+   "key": "CCL-3481",
+   "project": "CCL",
+   "summary": "QA: Form Validation & Edge Case Testing \u2014 Other Weight Mode",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3482": {
+   "key": "CCL-3482",
+   "project": "CCL",
+   "summary": "QA: Scope Isolation & Regression Testing (With Allocation & Blue Pencil)",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3424": {
+   "key": "CCL-3424",
+   "project": "CCL",
+   "summary": "[Weight Scale] Other Weight",
+   "status": "In Progress",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-14",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-1895": {
+   "key": "CCL-1895",
+   "project": "CCL",
+   "summary": "[Inventory] : New report required named \"PR Wise MRR Tracking\"",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2025-04-29",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-1975": {
+   "key": "CCL-1975",
+   "project": "CCL",
+   "summary": "[Electric Consumption (PDB)] : Need minor changes in the tree view of Electricity Consumption (PDB)",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Low",
+   "type": "Improvement",
+   "due": null,
+   "created": "2025-06-23",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3467": {
+   "key": "CCL-3467",
+   "project": "CCL",
+   "summary": "[VAT Summary] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3184": {
+   "key": "CCL-3184",
+   "project": "CCL",
+   "summary": "[PR, MR] : When adding items to the PR & MR, the price and cost related information are being displayed to the user department, which is not required. These details should be hidden.",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-05-07",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3458": {
+   "key": "CCL-3458",
+   "project": "CCL",
+   "summary": "[Sales Order] : If the bulk / bag price is changed in between SO of same customer, then the new changed price is not applied to the new SO if it is 'DUPLICATED'.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-13",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3183": {
+   "key": "CCL-3183",
+   "project": "CCL",
+   "summary": "[PR, MR] : When adding items to the PR, if a duplicate validation error occurs, the system does not indicate which item is duplicated.",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-05-07",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3468": {
+   "key": "CCL-3468",
+   "project": "CCL",
+   "summary": "[Delivery Register] Show SPC under PCC CEM II-BM in summary (Bag/Bulk separate)",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3479": {
+   "key": "CCL-3479",
+   "project": "CCL",
+   "summary": "[Inventory Reports] : Due to the new vendor return and MRR Adjustment process, some reports need modifications.",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3422": {
+   "key": "CCL-3422",
+   "project": "CCL",
+   "summary": "SPC quantity to show under PCC CEM II-BM in report summary",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-14",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.3"
+   ]
+  },
+  "CCL-3406": {
+   "key": "CCL-3406",
+   "project": "CCL",
+   "summary": "Inventory Move report, Material Ledger Report, Item Register report -> Stock balance mismatch",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-08-09",
+   "updated": "2026-09-16",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3214": {
+   "key": "CCL-3214",
+   "project": "CCL",
+   "summary": "Depot Dashboard",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-04",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3442": {
+   "key": "CCL-3442",
+   "project": "CCL",
+   "summary": "Customer and Retailer Bank Account info tab at Customer, Retailer  Creation UI:",
+   "status": "In Progress",
+   "cat": "In Progress",
+   "assignee": "Shibly Sohaib",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3471": {
+   "key": "CCL-3471",
+   "project": "CCL",
+   "summary": "Retailers and Others Bank Information-Report",
+   "status": "In Progress",
+   "cat": "In Progress",
+   "assignee": "Shibly Sohaib",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3090": {
+   "key": "CCL-3090",
+   "project": "CCL",
+   "summary": "[Order Exhange]-> Order Exchange details should include allocation number and loading slip",
+   "status": "Issue Found",
+   "cat": "To Do",
+   "assignee": "Md Mostafijur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-04-02",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3138": {
+   "key": "CCL-3138",
+   "project": "CCL",
+   "summary": "[Raw Material Weight Scale Report] : Few issues need to be fixed in the summary report.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-04-19",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3345": {
+   "key": "CCL-3345",
+   "project": "CCL",
+   "summary": "In Advice form labor office and retailer field behavior ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-25",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3405": {
+   "key": "CCL-3405",
+   "project": "CCL",
+   "summary": "[Access Error] : On clicking a record from the tree view of Helpdesk > My Tickets that contains an attachment, throws an access right error for executive role.",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-08-09",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3223": {
+   "key": "CCL-3223",
+   "project": "CCL",
+   "summary": "[Access Error] : Access Error for executive role on clicking any record having attachment from the Helpdesk tree view.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-1582": {
+   "key": "CCL-1582",
+   "project": "CCL",
+   "summary": "[Security Information] : GM Sales and Sales Admin will get expiry notification ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Low",
+   "type": "Improvement",
+   "due": null,
+   "created": "2024-12-15",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "CCL-3272": {
+   "key": "CCL-3272",
+   "project": "CCL",
+   "summary": "Fleet -> Reporting -> vehicle requisition summary report permission for Ho Transport initiator role group",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-18",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3200": {
+   "key": "CCL-3200",
+   "project": "CCL",
+   "summary": "[Task distribution (all) ] ->  Need to see all  distributed task in one menu",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-05-19",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3070": {
+   "key": "CCL-3070",
+   "project": "CCL",
+   "summary": "collection summary report -> Corporate,export,indivisual,retailer and adjustment value should show in report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-03-12",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3433": {
+   "key": "CCL-3433",
+   "project": "CCL",
+   "summary": "Customer-> Create User form Add  location column",
+   "status": "Issue Found",
+   "cat": "To Do",
+   "assignee": "Abdullah",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-23",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3457": {
+   "key": "CCL-3457",
+   "project": "CCL",
+   "summary": "[Moves History] : When performing vendor return against an MRR, the 'From' location during MRR and the 'To' location during VR do not match.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-15",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3472": {
+   "key": "CCL-3472",
+   "project": "CCL",
+   "summary": "[Direct Purchase Order] : Already used RFQ should not load in the dropdown of the RFQ field in case of Request for Quotation based Direct Purchase Order creation form.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3461": {
+   "key": "CCL-3461",
+   "project": "CCL",
+   "summary": "[Mobile app]  Customer and Retailer Bank Account info tab at Customer, Retailer  Creation UI:",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "Md Mostafijur Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-13",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3429": {
+   "key": "CCL-3429",
+   "project": "CCL",
+   "summary": "Export Customer related transaction to change in SO and Sales invoice",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-14",
+   "updated": "2026-09-15",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3465": {
+   "key": "CCL-3465",
+   "project": "CCL",
+   "summary": "[C Process] : Loading Slip - gift product data is not synced.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3410": {
+   "key": "CCL-3410",
+   "project": "CCL",
+   "summary": "[Accounting] : MR Process",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-15",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3464": {
+   "key": "CCL-3464",
+   "project": "CCL",
+   "summary": "[Maintenance Work] : The maintenance work tree view does not show the records.",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-14",
+   "updated": "2026-09-15",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3342": {
+   "key": "CCL-3342",
+   "project": "CCL",
+   "summary": "DO Cancel sms",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-25",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "CCL-3463": {
+   "key": "CCL-3463",
+   "project": "CCL",
+   "summary": "[Maintenance Work] : 'Submit' button is not visible to the Maint. Initiator role users.",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-14",
+   "updated": "2026-09-15",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3421": {
+   "key": "CCL-3421",
+   "project": "CCL",
+   "summary": "VAT statement: Export Sales need to show separately with zero value in report summary",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-14",
+   "updated": "2026-09-13",
+   "versions": []
+  },
+  "CCL-3460": {
+   "key": "CCL-3460",
+   "project": "CCL",
+   "summary": "[Mobile app]  Customer and Retailer Bank Account info tab at Customer, Retailer  Creation UI:",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-13",
+   "updated": "2026-09-13",
+   "versions": []
+  },
+  "CCL-3459": {
+   "key": "CCL-3459",
+   "project": "CCL",
+   "summary": "[Mobile app]  Customer and Retailer Bank Account info tab at Customer, Retailer  Creation UI:",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-13",
+   "updated": "2026-09-13",
+   "versions": []
+  },
+  "CCL-3427": {
+   "key": "CCL-3427",
+   "project": "CCL",
+   "summary": "New Purchase order format: Local and Foreign Purchase for C process",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-14",
+   "updated": "2026-09-13",
+   "versions": [
+    "CCL Release v2.4"
+   ]
+  },
+  "CCL-3446": {
+   "key": "CCL-3446",
+   "project": "CCL",
+   "summary": "Customer price will be overwritten when applying price adjustment, need discussion",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-13",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3403": {
+   "key": "CCL-3403",
+   "project": "CCL",
+   "summary": "[Vehicle Requisition Summary Report] : This report is not working as expected. ",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-08-06",
+   "updated": "2026-09-13",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3347": {
+   "key": "CCL-3347",
+   "project": "CCL",
+   "summary": "Report menu option will be a separate menu each and party and brand type filter will be added to all sales report",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-25",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3456": {
+   "key": "CCL-3456",
+   "project": "CCL",
+   "summary": "Vehicle Forwarding Is not working for 2nd Forwarding",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3452": {
+   "key": "CCL-3452",
+   "project": "CCL",
+   "summary": "[Discount] : Discount should be applied on PSO & SO based on the Ordered Date.",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-03",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3455": {
+   "key": "CCL-3455",
+   "project": "CCL",
+   "summary": "C-Process Bug fixing and Script Tuning",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Shibly Sohaib",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-10",
+   "versions": []
+  },
+  "CCL-3453": {
+   "key": "CCL-3453",
+   "project": "CCL",
+   "summary": "BAG QTY AND DELIVERED QTY NEED TO FIXED",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-06",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.2"
+   ]
+  },
+  "CCL-3454": {
+   "key": "CCL-3454",
+   "project": "CCL",
+   "summary": "CCL/CCDL System Improvement",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Medium",
+   "type": "Epic",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-10",
+   "versions": []
+  },
+  "CCL-3411": {
+   "key": "CCL-3411",
+   "project": "CCL",
+   "summary": "[Accounting] : Voucher Auto Post",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3445": {
+   "key": "CCL-3445",
+   "project": "CCL",
+   "summary": "Fleet report menu assign inventory role name WS Initiator and MI Initiator-",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Shibly Sohaib",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.5"
+   ]
+  },
+  "CCL-3440": {
+   "key": "CCL-3440",
+   "project": "CCL",
+   "summary": "Add Wing-Zone-District ",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.5"
+   ]
+  },
+  "CCL-3443": {
+   "key": "CCL-3443",
+   "project": "CCL",
+   "summary": "Combo pack gift items - Process to develop",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Shibly Sohaib",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.4"
+   ]
+  },
+  "CCL-3444": {
+   "key": "CCL-3444",
+   "project": "CCL",
+   "summary": "Executive\u2019s supervisor changing UI needed so that it not need to edit from user creation UI",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.4"
+   ]
+  },
+  "CCL-3441": {
+   "key": "CCL-3441",
+   "project": "CCL",
+   "summary": "Without amendment sales executives assign with dealer option",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.4"
+   ]
+  },
+  "CCL-3439": {
+   "key": "CCL-3439",
+   "project": "CCL",
+   "summary": "DELIVERY REGISTER report filter Packing Type > Bag & Bulk ",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-10",
+   "versions": [
+    "CCL Release v2.4"
+   ]
+  },
+  "CCL-2444": {
+   "key": "CCL-2444",
+   "project": "CCL",
+   "summary": "[Contact] : Dealer field will be a many to many field instead of many to one field",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "A K M Faisal",
+   "priority": "High",
+   "type": "Improvement",
+   "due": null,
+   "created": "2025-10-20",
+   "updated": "2026-09-09",
+   "versions": []
+  },
+  "CCL-3436": {
+   "key": "CCL-3436",
+   "project": "CCL",
+   "summary": "LD-2608-23201936  \u098f\u0987  Loading slip  \u099f\u09bf Transfer  \u09b9\u099a\u09cd\u099b\u09c7 \u09a8\u09be \u0964  Transfer \u0995\u09b0\u09be\u09b0  \u09ac\u09cd\u09af\u09be\u09ac\u09b8\u09cd\u09a5\u09be \u0995\u09b0\u09c7\u09a8\u0964",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-27",
+   "updated": "2026-09-09",
+   "versions": []
+  },
+  "CCL-3416": {
+   "key": "CCL-3416",
+   "project": "CCL",
+   "summary": "Inventory Move -> Depot received Additional bag and Brust bag receive qty should show in report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-08",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-1504": {
+   "key": "CCL-1504",
+   "project": "CCL",
+   "summary": "MR Advice ",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2024-12-03",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2311": {
+   "key": "CCL-2311",
+   "project": "CCL",
+   "summary": "[MIS Report] : MR Initiator is unable to view MIS Reports",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-09-14",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3067": {
+   "key": "CCL-3067",
+   "project": "CCL",
+   "summary": "[LC Reports] : Wizards need few corrections in the Live Server of CCL & CCDL.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-03-11",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3303": {
+   "key": "CCL-3303",
+   "project": "CCL",
+   "summary": "[Quality Control] : After QC is cancelled, there is an amendment button that is not workable.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-06-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3082": {
+   "key": "CCL-3082",
+   "project": "CCL",
+   "summary": "Two new optional fields will to be added in the Customer Creation Form",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-03-30",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-1735": {
+   "key": "CCL-1735",
+   "project": "CCL",
+   "summary": "Vehicle wise Product Consumption Information report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2025-01-26",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3420": {
+   "key": "CCL-3420",
+   "project": "CCL",
+   "summary": "Inventory Balance report->  Finish goods item should show in report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3419": {
+   "key": "CCL-3419",
+   "project": "CCL",
+   "summary": "Item Register report-> Finish goods item should show in the report.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3418": {
+   "key": "CCL-3418",
+   "project": "CCL",
+   "summary": "Material ledger report -> Indirect raw material + Finish goods +gift item should show in report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3414": {
+   "key": "CCL-3414",
+   "project": "CCL",
+   "summary": "Effective date is required for VAT declared price. Remove the word NBR from declared price section with a history report.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3412": {
+   "key": "CCL-3412",
+   "project": "CCL",
+   "summary": "Sales Discount option for Bulk sales",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3417": {
+   "key": "CCL-3417",
+   "project": "CCL",
+   "summary": "Daily cement bag consumption summary report -> Depot transfer additional bag qty should show in report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-13",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3451": {
+   "key": "CCL-3451",
+   "project": "CCL",
+   "summary": "DO Advice Remarks/web view field - make it read only after approved.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-09-03",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-3197": {
+   "key": "CCL-3197",
+   "project": "CCL",
+   "summary": "Daily Invoice wise Delivery Report remove product name from DO NO column and add sales finished good product filter",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-05-19",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3251": {
+   "key": "CCL-3251",
+   "project": "CCL",
+   "summary": "Need to resolve the identified DO Numbers issue",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Abdullah",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-06-13",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3265": {
+   "key": "CCL-3265",
+   "project": "CCL",
+   "summary": "CCL General ledger report-> view report throw server error while month between 1/05/2026 to 31/05/2026",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-06-15",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3363": {
+   "key": "CCL-3363",
+   "project": "CCL",
+   "summary": "Column displace issue at voucher list",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-26",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3365": {
+   "key": "CCL-3365",
+   "project": "CCL",
+   "summary": "Voucher operation report format issue and 2nd print button on voucher ui showing error",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-26",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3366": {
+   "key": "CCL-3366",
+   "project": "CCL",
+   "summary": "Accounting user not getting configuration as per access",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Md Sohanur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-26",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3426": {
+   "key": "CCL-3426",
+   "project": "CCL",
+   "summary": "Vehicle Allocation: Trip type-Purchase-non mandatory purchase order ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "CR Enhancement",
+   "due": null,
+   "created": "2026-08-14",
+   "updated": "2026-09-07",
+   "versions": [
+    "CCL Release v2.1"
+   ]
+  },
+  "CCL-2089": {
+   "key": "CCL-2089",
+   "project": "CCL",
+   "summary": "[System] : Removal of delete button from the system",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2025-07-28",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "DO-5590": {
+   "key": "DO-5590",
+   "project": "DO",
+   "summary": "Issues regarding router ping & login.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-17",
+   "updated": "2026-09-17",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5359": {
+   "key": "DO-5359",
+   "project": "DO",
+   "summary": "[MC & Associate_Portal]: Client Router login Option from User Profile from Associate Portal and MC system",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-06-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5588": {
+   "key": "DO-5588",
+   "project": "DO",
+   "summary": "[TestCases]: [MC & Associate_Portal]: Client Router login Option from User Profile from Associate Portal and MC system",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Medium",
+   "type": "Sub-task",
+   "due": null,
+   "created": "2026-09-17",
+   "updated": "2026-09-17",
+   "versions": []
+  },
+  "DO-5546": {
+   "key": "DO-5546",
+   "project": "DO",
+   "summary": "Summary simple & consolidated report for associate portal.",
+   "status": "Testing",
+   "cat": "In Progress",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-08-30",
+   "updated": "2026-09-17",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5550": {
+   "key": "DO-5550",
+   "project": "DO",
+   "summary": "Convert all count data (number) into metrics  comma seperated value in MC dashboard",
+   "status": "Testing",
+   "cat": "In Progress",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-08-31",
+   "updated": "2026-09-17",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5589": {
+   "key": "DO-5589",
+   "project": "DO",
+   "summary": "DDoS attack on MiME Connect",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-17",
+   "updated": "2026-09-17",
+   "versions": []
+  },
+  "DO-5585": {
+   "key": "DO-5585",
+   "project": "DO",
+   "summary": "A email with a report to be sent on a specific date with the list of Corporate customer who have not paid MRC for last 3 months with the outstanding amount  ",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-17",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5587": {
+   "key": "DO-5587",
+   "project": "DO",
+   "summary": "Pending OLT/PON sync history has been marked as Failed.",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-16",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5548": {
+   "key": "DO-5548",
+   "project": "DO",
+   "summary": "Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+   "status": "Testing",
+   "cat": "In Progress",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "High",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-08-30",
+   "updated": "2026-09-16",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5579": {
+   "key": "DO-5579",
+   "project": "DO",
+   "summary": "[Test Cases]: Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Sub-task",
+   "due": null,
+   "created": "2026-09-14",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "DO-5584": {
+   "key": "DO-5584",
+   "project": "DO",
+   "summary": "Real IP list needs to be sorted out based on the NAS in ISP Service Delivery.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-16",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5586": {
+   "key": "DO-5586",
+   "project": "DO",
+   "summary": "Individual \"Shifting NAS/OLT/PON\" not working correctly.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-16",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5583": {
+   "key": "DO-5583",
+   "project": "DO",
+   "summary": "Empty value needs to be removed in ISP Service delivery real IP dropdown.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-15",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5580": {
+   "key": "DO-5580",
+   "project": "DO",
+   "summary": "NAS, OLT & PON info mismatch between customer list & customer details.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-15",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5542": {
+   "key": "DO-5542",
+   "project": "DO",
+   "summary": "Download  of customer data, including NAS, POP, PON, and ONU Interface information | FTTX",
+   "status": "Testing",
+   "cat": "In Progress",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-08-30",
+   "updated": "2026-09-15",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5576": {
+   "key": "DO-5576",
+   "project": "DO",
+   "summary": "Simple NAS Management System | Exclude the OLT, POP, PON information during NAS creation and updatation",
+   "status": "Testing",
+   "cat": "In Progress",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-09-14",
+   "updated": "2026-09-15",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5574": {
+   "key": "DO-5574",
+   "project": "DO",
+   "summary": "Download button not working correctly for OLT/PON sync feature.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "DO-5573": {
+   "key": "DO-5573",
+   "project": "DO",
+   "summary": "Dropdown not working correctly in OLT/PON sync page.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "DO-5572": {
+   "key": "DO-5572",
+   "project": "DO",
+   "summary": "NAS list needs to be colored based on their active/inactive just the way it has been done throughout MC portal.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "DO-5582": {
+   "key": "DO-5582",
+   "project": "DO",
+   "summary": "Filtering by Company name is not working from Reseller deactivation",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "DO-5581": {
+   "key": "DO-5581",
+   "project": "DO",
+   "summary": "RM only tag himself at comments while BW update request raise. ",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-15",
+   "updated": "2026-09-15",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5575": {
+   "key": "DO-5575",
+   "project": "DO",
+   "summary": "If a customer is availing KOTHON service, it should be clearly reflected in the customer\u2019s service line view.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-09-14",
+   "updated": "2026-09-15",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5578": {
+   "key": "DO-5578",
+   "project": "DO",
+   "summary": "Corporate Invoice Payment Auto settlement FIFO basis like wholesale",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-09-14",
+   "updated": "2026-09-15",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5570": {
+   "key": "DO-5570",
+   "project": "DO",
+   "summary": "[Test Cases]: OLT/PON Sync in FTTX.",
+   "status": "Testing",
+   "cat": "In Progress",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Sub-task",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-14",
+   "versions": []
+  },
+  "DO-5571": {
+   "key": "DO-5571",
+   "project": "DO",
+   "summary": "Duplicate sync button needs to be removed.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-14",
+   "versions": []
+  },
+  "DO-5519": {
+   "key": "DO-5519",
+   "project": "DO",
+   "summary": "[Associate_Portal]: Need to add date range filter for Payment Undo Log.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-08-19",
+   "updated": "2026-09-14",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5557": {
+   "key": "DO-5557",
+   "project": "DO",
+   "summary": "Balance check should be removed during bulk recharge preview.",
+   "status": "READY FOR DEPLOYMENT",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-02",
+   "updated": "2026-09-14",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5556": {
+   "key": "DO-5556",
+   "project": "DO",
+   "summary": "Corporate customers service line needs to be updated at the end of the month",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-09-01",
+   "updated": "2026-09-13",
+   "versions": [
+    "MC Release v6.17.1"
+   ]
+  },
+  "DO-5561": {
+   "key": "DO-5561",
+   "project": "DO",
+   "summary": "[MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual MAC Clients (Expired ) from Admin Portal",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Highest",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-09-07",
+   "updated": "2026-09-13",
+   "versions": [
+    "MC Release v6.17.1"
+   ]
+  },
+  "DO-5559": {
+   "key": "DO-5559",
+   "project": "DO",
+   "summary": "FTTX Observations",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-02",
+   "updated": "2026-09-13",
+   "versions": []
+  },
+  "DO-5566": {
+   "key": "DO-5566",
+   "project": "DO",
+   "summary": "Implement Bkash, nagad, SSL Commrz PGW - Retry Posted button",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Saif Ahmed Anik",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-07",
+   "updated": "2026-09-13",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5569": {
+   "key": "DO-5569",
+   "project": "DO",
+   "summary": "[Test Cases] OLT sync",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "TestExecution",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-10",
+   "versions": []
+  },
+  "DO-5568": {
+   "key": "DO-5568",
+   "project": "DO",
+   "summary": "CR management Portal Test",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Medium",
+   "type": "Service Request",
+   "due": null,
+   "created": "2026-09-10",
+   "updated": "2026-09-10",
+   "versions": []
+  },
+  "DO-5563": {
+   "key": "DO-5563",
+   "project": "DO",
+   "summary": "[Test Case][MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual Clients (Expired ) from Admin Portal",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Highest",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-09-07",
+   "updated": "2026-09-08",
+   "versions": []
+  },
+  "DO-5565": {
+   "key": "DO-5565",
+   "project": "DO",
+   "summary": "There must be a log in Services tab about bundle billable active/inactive.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Saif Ahmed Anik",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-07",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "DO-5549": {
+   "key": "DO-5549",
+   "project": "DO",
+   "summary": "Fix company name on all email",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "ABM Shihab Uddin",
+   "priority": "Medium",
+   "type": "Change Request",
+   "due": null,
+   "created": "2026-08-30",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "DO-5264": {
+   "key": "DO-5264",
+   "project": "DO",
+   "summary": "Cron Job optimization/streamlining  issue.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-05-10",
+   "updated": "2026-09-07",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "DO-5564": {
+   "key": "DO-5564",
+   "project": "DO",
+   "summary": "[Test Case] Cron Job optimization/streamlining  issue.",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "Md Zahid Hassan",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-07",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "DO-5477": {
+   "key": "DO-5477",
+   "project": "DO",
+   "summary": "If radius/pppoe username contain space,realtime graph is not loading from mikrotik",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mahbub Alum Talukder",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2026-07-22",
+   "updated": "2026-08-31",
+   "versions": [
+    "MC Release v6.18"
+   ]
+  },
+  "CCL-2600": {
+   "key": "CCL-2600",
+   "project": "CCL",
+   "summary": "If i discard a draft bill creation, i can not find the bill creation in PO",
+   "status": "DEFERRED",
+   "cat": "To Do",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2025-11-22",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2602": {
+   "key": "CCL-2602",
+   "project": "CCL",
+   "summary": "Bill creation button will be available if i change the PO number",
+   "status": "DEFERRED",
+   "cat": "To Do",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2025-11-22",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2614": {
+   "key": "CCL-2614",
+   "project": "CCL",
+   "summary": "[MRR] : Challan No. is not showing in the Material Receipt report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-11-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2738": {
+   "key": "CCL-2738",
+   "project": "CCL",
+   "summary": "Sales Task-> Achievement percentage calculation is incorrect. ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-12-04",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1354": {
+   "key": "CCL-1354",
+   "project": "CCL",
+   "summary": "[Weight of Filled Bags Entry] : Malfunction in Packaging Unit and Delivery Point columns in the product lines",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2024-10-30",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1858": {
+   "key": "CCL-1858",
+   "project": "CCL",
+   "summary": "Discount",
+   "status": "Issue Found",
+   "cat": "To Do",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2025-03-22",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1860": {
+   "key": "CCL-1860",
+   "project": "CCL",
+   "summary": "Factory Daily Report",
+   "status": "DECISION PENDING",
+   "cat": "To Do",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2025-03-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-552": {
+   "key": "CCL-552",
+   "project": "CCL",
+   "summary": "UAT Feedback [Phase-1]",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2024-04-18",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-716": {
+   "key": "CCL-716",
+   "project": "CCL",
+   "summary": "Factory Daily report (Raw materials, Bags and Production vs. Delivery)",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2024-05-15",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-732": {
+   "key": "CCL-732",
+   "project": "CCL",
+   "summary": "Discount on Order",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2024-05-19",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-848": {
+   "key": "CCL-848",
+   "project": "CCL",
+   "summary": "[Sales Task] : Task of  'Closed' task distribution record is showing in the 'My Task Distribution' tab of users",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2024-08-18",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-974": {
+   "key": "CCL-974",
+   "project": "CCL",
+   "summary": "[ Sales Task > Visit Record ] : Wrong / invalid validation error occurs that blocks the creation of ' Sales Visit Record ' ",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": null,
+   "created": "2024-08-28",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1085": {
+   "key": "CCL-1085",
+   "project": "CCL",
+   "summary": "[Credit Limit] : Current Outstanding is not getting automatically updated. Moreover, when trying to manually update the current outstanding balance by refreshing the Accounting Head, the save button is not working",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2024-09-15",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1483": {
+   "key": "CCL-1483",
+   "project": "CCL",
+   "summary": "[Access Right] : Please remove print button permission for all Manufacturing users in Production Material Issue sub-menu",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2024-11-24",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1493": {
+   "key": "CCL-1493",
+   "project": "CCL",
+   "summary": "[Products] : On-hand quantity smart button of Product menu should show total on hand quantity irrespective of the locations.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2024-11-27",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1498": {
+   "key": "CCL-1498",
+   "project": "CCL",
+   "summary": "[Access Right] : Neither system admin, nor the 'Reviewer' gets 'Confirm' button permission in Maintenance Work sub menu",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2024-11-30",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1572": {
+   "key": "CCL-1572",
+   "project": "CCL",
+   "summary": "[Comparative Statement] CS report change",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2024-12-13",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1766": {
+   "key": "CCL-1766",
+   "project": "CCL",
+   "summary": "[Purchase Order] : For CS based Local and Foreign Purchase Order, all the CS references/ids are loading irrespective of the Vendor id or RFQ id",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-02-09",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1973": {
+   "key": "CCL-1973",
+   "project": "CCL",
+   "summary": "[PI, LC] : Configuration required for few fields",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Improvement",
+   "due": null,
+   "created": "2025-06-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2179": {
+   "key": "CCL-2179",
+   "project": "CCL",
+   "summary": "[Inventory Balance Report] : Inventory Valuation and Inventory Balance Report has data mismatch which should not be possible",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-08-04",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2273": {
+   "key": "CCL-2273",
+   "project": "CCL",
+   "summary": "Sales Module : Price Configuration",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2025-08-28",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2345": {
+   "key": "CCL-2345",
+   "project": "CCL",
+   "summary": "Money Receipt-> Corporate,export and indivisual customer wise depositor name is not showing",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-09-18",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2356": {
+   "key": "CCL-2356",
+   "project": "CCL",
+   "summary": "[Stake Holder] : Characters can be inputted in the Mobile Number fields which is unexpected.",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-09-21",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2365": {
+   "key": "CCL-2365",
+   "project": "CCL",
+   "summary": "CCL Sales Updated Access Right",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Subtask",
+   "due": null,
+   "created": "2025-09-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2449": {
+   "key": "CCL-2449",
+   "project": "CCL",
+   "summary": "[Contact] : As per SRS, contact address will be mandatory text field",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "High",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-10-20",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2779": {
+   "key": "CCL-2779",
+   "project": "CCL",
+   "summary": "[Order Exchanges] : Customer will not get 'Reject' button in the Pending Approval state instead of Access Error.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-12-11",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2793": {
+   "key": "CCL-2793",
+   "project": "CCL",
+   "summary": "Retailer target-> Retailer target should not be grater then the delar target",
+   "status": "DEFERRED",
+   "cat": "To Do",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-12-11",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2807": {
+   "key": "CCL-2807",
+   "project": "CCL",
+   "summary": "[Discount] : Duplicate discount form creation should not be allowed because it is not logical.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-12-21",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2808": {
+   "key": "CCL-2808",
+   "project": "CCL",
+   "summary": "[VAT & Delivery] : Access Control of VAT & Delivery Module",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2025-12-22",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2915": {
+   "key": "CCL-2915",
+   "project": "CCL",
+   "summary": "[Collection Summary Report] : Value mismatch between system and the report.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-01-19",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-2928": {
+   "key": "CCL-2928",
+   "project": "CCL",
+   "summary": "[Transport Vendor Bill Verification] : CFO & MD do not have access to the menu; let alone form view or approval buttons.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-01-21",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3021": {
+   "key": "CCL-3021",
+   "project": "CCL",
+   "summary": "[Product Task] : If parent task is selected, then product details and date range groups' fields should auto load as a read-only field instead of Validation Error.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "High",
+   "type": "Improvement",
+   "due": null,
+   "created": "2026-03-03",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3187": {
+   "key": "CCL-3187",
+   "project": "CCL",
+   "summary": "[Fleet] : Fleet (Vehicle) list is not currently visible for any users.",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-05-07",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3194": {
+   "key": "CCL-3194",
+   "project": "CCL",
+   "summary": "Module wise Dashboard Requirements",
+   "status": "In Progress",
+   "cat": "In Progress",
+   "assignee": "A K M Faisal",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2026-05-17",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3213": {
+   "key": "CCL-3213",
+   "project": "CCL",
+   "summary": "Transport Dashboard",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-04",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3241": {
+   "key": "CCL-3241",
+   "project": "CCL",
+   "summary": "[MRR] : Wrong validation error message is blocking the process of MRR while saving record.",
+   "status": "DUPLICATE",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-06-10",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3394": {
+   "key": "CCL-3394",
+   "project": "CCL",
+   "summary": "[Comparative Statement] : Currency is not showing dynamic currency sign in Compare View.",
+   "status": "MISCELLANEOUS",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-07-22",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-3178": {
+   "key": "CCL-3178",
+   "project": "CCL",
+   "summary": "[Quotation] : SCM Initiator and SCM HoD roles should get quotation edit permission (maintaining the validations) if the quotation is not used in other models. ",
+   "status": "Ready For Deployment",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-05-04",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCL-1346": {
+   "key": "CCL-1346",
+   "project": "CCL",
+   "summary": "CCL Mobile App Core Features for Sales Representative, Employee and Customer",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Yousuf",
+   "priority": "Medium",
+   "type": "Epic",
+   "due": "2025-06-10",
+   "created": "2024-10-28",
+   "updated": "2026-09-03",
+   "versions": []
+  },
+  "CCL-3240": {
+   "key": "CCL-3240",
+   "project": "CCL",
+   "summary": "[Access Error] : CFO Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3239": {
+   "key": "CCL-3239",
+   "project": "CCL",
+   "summary": "[Access Error] : MD Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3238": {
+   "key": "CCL-3238",
+   "project": "CCL",
+   "summary": "[Access Error] : Vat & Delivery HoD Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3237": {
+   "key": "CCL-3237",
+   "project": "CCL",
+   "summary": "[Access Error] : (All) Transport HoD Roles do not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3236": {
+   "key": "CCL-3236",
+   "project": "CCL",
+   "summary": "[Access Error] : Sales Account Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3235": {
+   "key": "CCL-3235",
+   "project": "CCL",
+   "summary": "[Access Error] : Inventory HoD Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3234": {
+   "key": "CCL-3234",
+   "project": "CCL",
+   "summary": "[Access Error] : Packing HoD Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3233": {
+   "key": "CCL-3233",
+   "project": "CCL",
+   "summary": "[Access Error] : Sales Manager Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3232": {
+   "key": "CCL-3232",
+   "project": "CCL",
+   "summary": "[Access Error] : Sales Supervisor Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3231": {
+   "key": "CCL-3231",
+   "project": "CCL",
+   "summary": "[Access Error] : Sales Admin Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3230": {
+   "key": "CCL-3230",
+   "project": "CCL",
+   "summary": "[Access Right] : DO Section Role does not have permission to Helpdesk > Tickets menu which differs from the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3229": {
+   "key": "CCL-3229",
+   "project": "CCL",
+   "summary": "[Access Right] : As per access right sheet, gm_sales role should not have access to forward button permission at New state.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3228": {
+   "key": "CCL-3228",
+   "project": "CCL",
+   "summary": "[Access Right] : As per access sheet, gm_sales role should not get \u2018Solve\u2019 button permission in the Partially Solved state.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3227": {
+   "key": "CCL-3227",
+   "project": "CCL",
+   "summary": "[Access Right] : GM Sales role is getting delete action button permission which should not be possible according to the provided access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3226": {
+   "key": "CCL-3226",
+   "project": "CCL",
+   "summary": "[Access Right] : As per access sheet, executive role should not get \u2018Solve\u2019 button permission in the Partially Solved state.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3225": {
+   "key": "CCL-3225",
+   "project": "CCL",
+   "summary": "[Access Right] : At closed state, no button found named \u201cReopen\u201d for any role where such button related permission has been found in the provided excel access sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3224": {
+   "key": "CCL-3224",
+   "project": "CCL",
+   "summary": "[Access Right] : As per access right sheet, executive role should not have access to forward button permission at New state.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3222": {
+   "key": "CCL-3222",
+   "project": "CCL",
+   "summary": "[Odoo Error] : Helpdesk Tickets > Odoo Error > on clicking the linked text: \u201cAdd a line\u201d.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3221": {
+   "key": "CCL-3221",
+   "project": "CCL",
+   "summary": "[Odoo Error] : Helpdesk Tickets > Odoo Error > on inputting the Quantity in the Qty (MT) field and resetting the value to 0.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3220": {
+   "key": "CCL-3220",
+   "project": "CCL",
+   "summary": "[Odoo Error] : Helpdesk Tickets > Odoo Error > on inputting the Quantity in the Qty (Bag) field and resetting the value to 0.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3219": {
+   "key": "CCL-3219",
+   "project": "CCL",
+   "summary": "[Odoo Error] : Helpdesk Tickets > Odoo Error > on selecting the Delivery Order  number in the delivery order field.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3218": {
+   "key": "CCL-3218",
+   "project": "CCL",
+   "summary": "[Odoo Error] : Helpdesk Tickets > Odoo Error > on selecting the dealer name in the Dealer field.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-3217": {
+   "key": "CCL-3217",
+   "project": "CCL",
+   "summary": "[Odoo Error] : Helpdesk Tickets > Odoo Error > on selecting the executive name in the assigned to field.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2026-06-18",
+   "created": "2026-06-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2676": {
+   "key": "CCL-2676",
+   "project": "CCL",
+   "summary": "[Contact] : MD and CFO is not getting menu permission to only view the Contact feature which is not expected as per Access Control Sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2675": {
+   "key": "CCL-2675",
+   "project": "CCL",
+   "summary": "[Contact] : According to Access Right Sheet, Executive, Supervisor and Sales Manager roles will get Contact creation permission.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2674": {
+   "key": "CCL-2674",
+   "project": "CCL",
+   "summary": "[Contact] : Need to remove unexpected access from the action button.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Samira Binte Khair",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2673": {
+   "key": "CCL-2673",
+   "project": "CCL",
+   "summary": "[Contact] : The 'Archive' / 'Unarchive' button is not functional for GM Sales role; giving Access Error.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2672": {
+   "key": "CCL-2672",
+   "project": "CCL",
+   "summary": "[Contact] : GM Sales User does not get 'New' button permission as per Access Sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2670": {
+   "key": "CCL-2670",
+   "project": "CCL",
+   "summary": "[Customer] : Amendment button is showing access error.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2669": {
+   "key": "CCL-2669",
+   "project": "CCL",
+   "summary": "[Customer] : Neither GM Sales nor Sales Admin will be able to view or click 'Create User' smart button.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2668": {
+   "key": "CCL-2668",
+   "project": "CCL",
+   "summary": "[Customer] : Stakeholder button permission needs to be added; currently showing access error.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Samira Binte Khair",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2667": {
+   "key": "CCL-2667",
+   "project": "CCL",
+   "summary": "[Customer] : GM Sales does not have new button permission which he/she should have, according to CCPLC verified Access Right.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Samira Binte Khair",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2666": {
+   "key": "CCL-2666",
+   "project": "CCL",
+   "summary": "[Customer] : Access Error occurred on-clicking 'Archive' / 'Unarchive' button from the Customer list view.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2665": {
+   "key": "CCL-2665",
+   "project": "CCL",
+   "summary": "[Customer] : Sales Admin and GM Sales is getting unexpected access that needs to be hidden. ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-12-04",
+   "created": "2025-11-30",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2588": {
+   "key": "CCL-2588",
+   "project": "CCL",
+   "summary": "[Service Request] : All the vehicles, regardless of their status, can be used to create, approve and even checkout service request form.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Improvement",
+   "due": "2025-11-25",
+   "created": "2025-11-20",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2583": {
+   "key": "CCL-2583",
+   "project": "CCL",
+   "summary": "[Daily Job Form] : Vehicle number will auto-populate with Job Card number",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Subtask",
+   "due": "2025-11-25",
+   "created": "2025-11-18",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2582": {
+   "key": "CCL-2582",
+   "project": "CCL",
+   "summary": "[Material Requisition] : Cost Head width need to be fixed to a minimum character.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Subtask",
+   "due": "2025-11-25",
+   "created": "2025-11-18",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2581": {
+   "key": "CCL-2581",
+   "project": "CCL",
+   "summary": "[Outdoor Workshop Service Request] : Helper Name non-mandatory",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Subtask",
+   "due": "2025-11-25",
+   "created": "2025-11-18",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2580": {
+   "key": "CCL-2580",
+   "project": "CCL",
+   "summary": "[Service Request] : Driver and Helper Contact number along with driver & helper name",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Subtask",
+   "due": "2025-11-25",
+   "created": "2025-11-18",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2579": {
+   "key": "CCL-2579",
+   "project": "CCL",
+   "summary": "[Fleet] : Transport Operations and Maintenance UAT Feedbacks.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-11-25",
+   "created": "2025-11-18",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2556": {
+   "key": "CCL-2556",
+   "project": "CCL",
+   "summary": "[Approval for Maintenance] : The 'Close' state does not show an appropriate web-ribbon.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Subtask",
+   "due": "2025-11-13",
+   "created": "2025-11-11",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2296": {
+   "key": "CCL-2296",
+   "project": "CCL",
+   "summary": "[Email] : The current email templates need to be updated with the client provided formats.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "RipanBasak",
+   "priority": "Highest",
+   "type": "Improvement",
+   "due": "2025-09-18",
+   "created": "2025-09-02",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2295": {
+   "key": "CCL-2295",
+   "project": "CCL",
+   "summary": "[Email] : Transaction approval pending for 3 working days will trigger an ERP system-generated email notification",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "RipanBasak",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-09-18",
+   "created": "2025-09-02",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2264": {
+   "key": "CCL-2264",
+   "project": "CCL",
+   "summary": "CCPLC - Depot Management Process",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Sharif Rayhan Ahmed",
+   "priority": "Medium",
+   "type": "Epic",
+   "due": "2025-10-31",
+   "created": "2025-08-28",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2234": {
+   "key": "CCL-2234",
+   "project": "CCL",
+   "summary": "[Fleet => Material Requisition] : Need to add Job Card No. and Checked By information in the report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Improvement",
+   "due": "2025-10-16",
+   "created": "2025-08-20",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2224": {
+   "key": "CCL-2224",
+   "project": "CCL",
+   "summary": "[Outdoor Workshop Service] : No operational report has been found for outdoor workshop service request card.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-10-16",
+   "created": "2025-08-14",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2210": {
+   "key": "CCL-2210",
+   "project": "CCL",
+   "summary": "[Job Card] : Used Quantity and Remaining Quantity fields are missing from the Job Card based Material Requisition view",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-11-13",
+   "created": "2025-08-12",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2166": {
+   "key": "CCL-2166",
+   "project": "CCL",
+   "summary": "[Job Card] : Cancel MR will not show in the reports, but it can be shown in the Job Card MR tree view",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Improvement",
+   "due": "2025-11-13",
+   "created": "2025-08-03",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2063": {
+   "key": "CCL-2063",
+   "project": "CCL",
+   "summary": "[Service Request] : Data mismatch found in the form view data and operational report data",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": "2025-10-16",
+   "created": "2025-07-23",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-2061": {
+   "key": "CCL-2061",
+   "project": "CCL",
+   "summary": "[Service Request] : Need minor corrections in the operational report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Improvement",
+   "due": "2025-10-16",
+   "created": "2025-07-23",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1841": {
+   "key": "CCL-1841",
+   "project": "CCL",
+   "summary": "Approval for Maintenance",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1840": {
+   "key": "CCL-1840",
+   "project": "CCL",
+   "summary": "Create Material Requisition",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1839": {
+   "key": "CCL-1839",
+   "project": "CCL",
+   "summary": "Create Daily Job Form",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1838": {
+   "key": "CCL-1838",
+   "project": "CCL",
+   "summary": "Outdoor Service Request",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1837": {
+   "key": "CCL-1837",
+   "project": "CCL",
+   "summary": "Job Card",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1836": {
+   "key": "CCL-1836",
+   "project": "CCL",
+   "summary": "Service Request (Transport)",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1835": {
+   "key": "CCL-1835",
+   "project": "CCL",
+   "summary": "Workshop (Outdoor)",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1834": {
+   "key": "CCL-1834",
+   "project": "CCL",
+   "summary": "Service Category",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCL-1831": {
+   "key": "CCL-1831",
+   "project": "CCL",
+   "summary": "Fleet Maintenance Module",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Epic",
+   "due": "2025-10-16",
+   "created": "2025-03-09",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-610": {
+   "key": "CCDL-610",
+   "project": "CCDL",
+   "summary": "[Purchase Requisition Summary]",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "A K M Faisal",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-16",
+   "updated": "2026-09-17",
+   "versions": []
+  },
+  "CCDL-571": {
+   "key": "CCDL-571",
+   "project": "CCDL",
+   "summary": "[Access Right] : Transport Initiator and Transport HoD should get fleet menu permission to create, edit and view records according to the access right sheet.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-05-21",
+   "updated": "2026-09-13",
+   "versions": []
+  },
+  "CCDL-566": {
+   "key": "CCDL-566",
+   "project": "CCDL",
+   "summary": "[Sales Task] : Selected Executive and then region wise Dealer should load in the Sales Task (i.e. Collection Task).",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "High",
+   "type": "Improvement",
+   "due": null,
+   "created": "2026-05-17",
+   "updated": "2026-09-08",
+   "versions": []
+  },
+  "CCDL-579": {
+   "key": "CCDL-579",
+   "project": "CCDL",
+   "summary": "[Sales Customer Wise Credit Limit Report]  Add filter column party name",
+   "status": "Review",
+   "cat": "In Progress",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2026-05-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-580": {
+   "key": "CCDL-580",
+   "project": "CCDL",
+   "summary": "[Inventory balance report ]   Location multipul selection required",
+   "status": "Review",
+   "cat": "In Progress",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-05-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-581": {
+   "key": "CCDL-581",
+   "project": "CCDL",
+   "summary": "[District average report]  ",
+   "status": "Review",
+   "cat": "In Progress",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-05-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-582": {
+   "key": "CCDL-582",
+   "project": "CCDL",
+   "summary": "[Delivery register (region wise summary )]    Sales executive list only visible sales and marketing department.",
+   "status": "Review",
+   "cat": "In Progress",
+   "assignee": "S.M. Mustafizur Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-05-23",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-600": {
+   "key": "CCDL-600",
+   "project": "CCDL",
+   "summary": "[Reporting] In Accounting module, General Ledger Report is currently not displaying properly.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-06-17",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-587": {
+   "key": "CCDL-587",
+   "project": "CCDL",
+   "summary": "Daily sales statement report is not showing data",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-06-01",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-550": {
+   "key": "CCDL-550",
+   "project": "CCDL",
+   "summary": "Customer can not be send to Legal before Approval",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-04-29",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-548": {
+   "key": "CCDL-548",
+   "project": "CCDL",
+   "summary": "Documentation list Config need to move to sales configuration ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-04-29",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-590": {
+   "key": "CCDL-590",
+   "project": "CCDL",
+   "summary": "Raw Material wise multiple location selection option for Daily Production Entry ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-10",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-604": {
+   "key": "CCDL-604",
+   "project": "CCDL",
+   "summary": "GL Report View ",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-07-22",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-444": {
+   "key": "CCDL-444",
+   "project": "CCDL",
+   "summary": "[Products] : All products have been stored as Raw Materials in the system.",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-10-05",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-465": {
+   "key": "CCDL-465",
+   "project": "CCDL",
+   "summary": "[Report] : The logo is not properly positioned in the reports",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "(Unassigned)",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2025-10-08",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-510": {
+   "key": "CCDL-510",
+   "project": "CCDL",
+   "summary": "List of CCDL observation & CR",
+   "status": "Review",
+   "cat": "In Progress",
+   "assignee": "Mustakim Rahman",
+   "priority": "Highest",
+   "type": "Task",
+   "due": null,
+   "created": "2026-01-12",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-530": {
+   "key": "CCDL-530",
+   "project": "CCDL",
+   "summary": "[Products] : While creating a service product for Landed Cost, the Invoicing Policy field in the Product Master is not showing the options \u201cOrdered Quantities\u201d and \u201cDelivered Quantities\u201d, as it appears in CCL.",
+   "status": "Won't Do",
+   "cat": "Done",
+   "assignee": "Mim Jannat Talukder",
+   "priority": "Highest",
+   "type": "Bug",
+   "due": null,
+   "created": "2026-04-01",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-596": {
+   "key": "CCDL-596",
+   "project": "CCDL",
+   "summary": "[Customer] : According to client, sales admin should get customer approve button permission.",
+   "status": "Miscellaneous",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "High",
+   "type": "Task",
+   "due": null,
+   "created": "2026-06-16",
+   "updated": "2026-09-07",
+   "versions": []
+  },
+  "CCDL-544": {
+   "key": "CCDL-544",
+   "project": "CCDL",
+   "summary": "[Sales Incentive] : Sales Admin + Sales GM > Incentive > Manual Approval > Click \u2018Approve\u2019 button in `Sales GM` state > Access Error <account.journal>.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-543": {
+   "key": "CCDL-543",
+   "project": "CCDL",
+   "summary": "[Weight Scale] : WS Initiator > Weight Scale > Calculate > Confirm & Convert > Access Error <stock.picking>.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-542": {
+   "key": "CCDL-542",
+   "project": "CCDL",
+   "summary": "[Stock Delivery Packing] : Vat & Delivery > Packing & Stock Out / Stock Delivery Packing > Click \u2018Packing Done\u2019 / \u2018Cancel\u2019 button > Access Error <stock.picking>.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-541": {
+   "key": "CCDL-541",
+   "project": "CCDL",
+   "summary": "[Vehicle Allocation] : Vehicle Allocation > Click \u2018Save\u2019 button / \u2018Submit\u2019 button > Access Error <delivery.advise>. All permitted users get this access error. Please check access right sheet & resolve.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-540": {
+   "key": "CCDL-540",
+   "project": "CCDL",
+   "summary": "[Money Receipt Report] : Money Receipt > Print Receipt Voucher > 403: Forbidden (Access Error) <account.move). User Role: Executive, Sales Admin, GM Sales, Sales Manager, Sales Coordinator.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-539": {
+   "key": "CCDL-539",
+   "project": "CCDL",
+   "summary": "[Sale Orders] : Executive is getting Sales Order > Confirm , Cancel buttons in \u2018Sales Admin\u2019 state. As per access right sheet, this should not be possible.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-538": {
+   "key": "CCDL-538",
+   "project": "CCDL",
+   "summary": "[Primary Order] : Executive gets access error in Primary Order > Order Site Information > Click \u2018Save\u2019 action-button.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-537": {
+   "key": "CCDL-537",
+   "project": "CCDL",
+   "summary": "[Money Receipt] : Money Receipt > Sales Co-Ordinator > Approved Button > Access Error <party.security.information>",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "CCDL-536": {
+   "key": "CCDL-536",
+   "project": "CCDL",
+   "summary": "[Sales Task] : Sales Task shows ODOO generated error related to Access.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Highest",
+   "type": "Sub-task",
+   "due": "2026-04-13",
+   "created": "2026-04-13",
+   "updated": "2026-08-31",
+   "versions": []
+  },
+  "KTBL-3": {
+   "key": "KTBL-3",
+   "project": "KTBL",
+   "summary": "[Purchase Bill] : Bill amount is showing 0 regardless of the PO price.",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": "2026-07-23",
+   "created": "2026-07-22",
+   "updated": "2026-09-16",
+   "versions": []
+  },
+  "KTBL-7": {
+   "key": "KTBL-7",
+   "project": "KTBL",
+   "summary": "Ledger report As Per KTBL format",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-07-22",
+   "updated": "2026-09-15",
+   "versions": []
+  },
+  "KTBL-12": {
+   "key": "KTBL-12",
+   "project": "KTBL",
+   "summary": "Voucher List Export Report",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-07-29",
+   "updated": "2026-09-09",
+   "versions": [
+    "KTBL_Accounting_Module_Release_V1.1"
+   ]
+  },
+  "KTBL-4": {
+   "key": "KTBL-4",
+   "project": "KTBL",
+   "summary": "Accounting Module Preparation for Pilot",
+   "status": "QA Testing",
+   "cat": "In Progress",
+   "assignee": "Mustakim Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-07-22",
+   "updated": "2026-09-09",
+   "versions": []
+  },
+  "KTBL-19": {
+   "key": "KTBL-19",
+   "project": "KTBL",
+   "summary": "there is no draft item but system showing draft voucher",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Mustakim Rahman",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-09",
+   "updated": "2026-09-09",
+   "versions": []
+  },
+  "KTBL-17": {
+   "key": "KTBL-17",
+   "project": "KTBL",
+   "summary": "Posted by and Post action date value not showing",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-09",
+   "updated": "2026-09-09",
+   "versions": []
+  },
+  "KTBL-18": {
+   "key": "KTBL-18",
+   "project": "KTBL",
+   "summary": "Collection column should show proper value",
+   "status": "To Do",
+   "cat": "To Do",
+   "assignee": "(Unassigned)",
+   "priority": "Medium",
+   "type": "Task",
+   "due": null,
+   "created": "2026-09-09",
+   "updated": "2026-09-09",
+   "versions": []
+  },
+  "KTBL-16": {
+   "key": "KTBL-16",
+   "project": "KTBL",
+   "summary": "[VHD Portal] : In draft state, editing the Bill from Purchase Orders instead of VHD Portal, does not update the bill amount accordingly.",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Bug",
+   "due": "2026-08-10",
+   "created": "2026-08-04",
+   "updated": "2026-09-06",
+   "versions": []
+  },
+  "KTBL-15": {
+   "key": "KTBL-15",
+   "project": "KTBL",
+   "summary": "[VHD Portal] : Manual Test Findings -v_01",
+   "status": "Done",
+   "cat": "Done",
+   "assignee": "Stein Joachim Rebeiro",
+   "priority": "Medium",
+   "type": "Task",
+   "due": "2026-08-10",
+   "created": "2026-08-04",
+   "updated": "2026-09-06",
+   "versions": []
+  }
+ }
+}

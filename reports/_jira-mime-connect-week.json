@@ -1,0 +1,1293 @@
+{
+  "generatedAt": "2026-09-14T07:21:35",
+  "week": {
+    "from": "2026-09-14",
+    "to": "2026-09-20"
+  },
+  "site": "https://digicontc.atlassian.net",
+  "project": "DO",
+  "label": "MiME Connect (DO)",
+  "boards": [
+    {
+      "name": "MC Release v6.16",
+      "released": true,
+      "releaseDate": "2026-08-08",
+      "startDate": "2026-07-19",
+      "total": 14,
+      "done": 14,
+      "open": 0,
+      "pct": 100.0,
+      "byStatus": {
+        "Done": 14
+      },
+      "openIssues": [],
+      "doneIssues": [
+        {
+          "key": "DO-5492",
+          "summary": "Corporate opening closing reduce runtime by batch wise execution ",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Saif Ahmed Anik",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-08-02",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5492"
+        },
+        {
+          "key": "DO-5488",
+          "summary": "[Corporate Collection] Child customer should not be fetch during corporate collection",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-30",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5488"
+        },
+        {
+          "key": "DO-5487",
+          "summary": "[MC]: Need to add Expiration related 3 cards in the dashboard.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-29",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5487"
+        },
+        {
+          "key": "DO-5486",
+          "summary": "[Associate_Portal]: Improvement needed in associate portal.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-29",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5486"
+        },
+        {
+          "key": "DO-5485",
+          "summary": "[Associate_Portal]: Sticky header needs to be implemented throughout the portal.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-28",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5485"
+        },
+        {
+          "key": "DO-5481",
+          "summary": "[Associate_Portal]: Need to add Expiration related 3 cards in the dashboard.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-22",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5481"
+        },
+        {
+          "key": "DO-5490",
+          "summary": "Database systems (django, odoo,mysql) need to be tcp connection alive time tuning",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-30",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5490"
+        },
+        {
+          "key": "DO-5483",
+          "summary": "Updated signed Invoice Format generation on MiME Connect for corporate postpaid customer",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-26",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5483"
+        },
+        {
+          "key": "DO-5482",
+          "summary": "Enable to upload collections via Excel files, multiple times within a month for all segments customers on MiME Connect",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Saif Ahmed Anik",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-26",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5482"
+        },
+        {
+          "key": "DO-5480",
+          "summary": "[MC]: Payment Gateway logs (Bkash web pg, Bkash Paybill, Nagad web pw,SSL web pw)",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-22",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5480"
+        },
+        {
+          "key": "DO-5478",
+          "summary": "Corporte deactivation, require company name alongwith customer name",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Hasin Arman",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-22",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5478"
+        },
+        {
+          "key": "DO-5476",
+          "summary": "Kothon Bulk Recharge timeout issue ",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-21",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5476"
+        },
+        {
+          "key": "DO-5475",
+          "summary": "Bulk Customer validity update and package change using excel upload",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-21",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5475"
+        },
+        {
+          "key": "DO-5433",
+          "summary": "[MC]: Introduce a provision for emergency credit/balance on bundle packages.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Md Zahid Hassan",
+          "fixVersions": [
+            "MC Release v6.16"
+          ],
+          "created": "2026-07-05",
+          "updated": "2026-08-09",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5433"
+        }
+      ]
+    },
+    {
+      "name": "MC Release v6.17",
+      "released": true,
+      "releaseDate": "2026-08-29",
+      "startDate": "2026-08-10",
+      "total": 12,
+      "done": 12,
+      "open": 0,
+      "pct": 100.0,
+      "byStatus": {
+        "Done": 12
+      },
+      "openIssues": [],
+      "doneIssues": [
+        {
+          "key": "DO-5494",
+          "summary": "[MiME Connect] the customer needs to do bulk recharge for MiME Talk numbers as like as MC including each actionable features",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-08-09",
+          "updated": "2026-08-16",
+          "due": null,
+          "priority": "Highest",
+          "url": "https://digicontc.atlassian.net/browse/DO-5494"
+        },
+        {
+          "key": "DO-5355",
+          "summary": "FTTX Network design: ONU real time power and Status show in Client\u2019s profile | FTTX Network Diagram with Device List",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-06-15",
+          "updated": "2026-09-02",
+          "due": null,
+          "priority": "Highest",
+          "url": "https://digicontc.atlassian.net/browse/DO-5355"
+        },
+        {
+          "key": "DO-5543",
+          "summary": "ONU reboot feature option from Associate Portal and MC system",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-08-30",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5543"
+        },
+        {
+          "key": "DO-5377",
+          "summary": "[MC & Associate_Portal]: ONU Details need to show in PPPoE user (customer) profile detail page",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-06-18",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5377"
+        },
+        {
+          "key": "DO-5358",
+          "summary": "[MC & Associate_Portal]: Client Router Point-to-Point Ping Status Check Option from Associate Portal and MC system",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-06-15",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5358"
+        },
+        {
+          "key": "DO-5095",
+          "summary": "[MC & Associate Portal] FTTX Network Diagram (Fiber Path Tracking): POPs -> NAS-> OLT -> PON -> ONU -> Customer ",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Hasibul Islam",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2025-09-06",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5095"
+        },
+        {
+          "key": "DO-5529",
+          "summary": "MiME Talk recharge feature enhancements.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-08-20",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5529"
+        },
+        {
+          "key": "DO-5520",
+          "summary": "[MC]: Need to add loader while searching by keyword in Customer Payment Transactions page.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-08-19",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5520"
+        },
+        {
+          "key": "DO-5517",
+          "summary": "[MC & Associate]: \"Expired Yesterday\" expiration card needs to be added for both MC & Associate.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-08-19",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5517"
+        },
+        {
+          "key": "DO-5498",
+          "summary": "[MC & Myportal] Corporate Invoice Prorate Calculation Revamp if customer onboarded middle of month",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-08-13",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5498"
+        },
+        {
+          "key": "DO-5493",
+          "summary": "[MC]: Dashboard MAC based ISP cards section needs to be more compact.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-08-02",
+          "updated": "2026-08-30",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5493"
+        },
+        {
+          "key": "DO-5489",
+          "summary": "[Live Issue] Sales and revenue data got mismatch due to undo transaction.",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Md Zahid Hassan",
+          "fixVersions": [
+            "MC Release v6.17"
+          ],
+          "created": "2026-07-30",
+          "updated": "2026-08-28",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5489"
+        }
+      ]
+    },
+    {
+      "name": "MC Release v6.18",
+      "released": false,
+      "releaseDate": null,
+      "startDate": "2026-08-31",
+      "total": 13,
+      "done": 4,
+      "open": 9,
+      "pct": 30.8,
+      "byStatus": {
+        "READY FOR DEPLOYMENT": 2,
+        "QA Testing": 4,
+        "Done": 2,
+        "To Do": 5
+      },
+      "openIssues": [
+        {
+          "key": "DO-5548",
+          "summary": "Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+          "status": "QA Testing",
+          "cat": "indeterminate",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-08-30",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5548"
+        },
+        {
+          "key": "DO-5576",
+          "summary": "Simple NAS Management System | Exclude the OLT, POP, PON information during NAS creation and updatation",
+          "status": "QA Testing",
+          "cat": "indeterminate",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-09-14",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5576"
+        },
+        {
+          "key": "DO-5546",
+          "summary": "Summary simple & consolidated report for associate portal.",
+          "status": "QA Testing",
+          "cat": "indeterminate",
+          "assignee": "Md Zahid Hassan",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-08-30",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5546"
+        },
+        {
+          "key": "DO-5542",
+          "summary": "Download  of customer data, including NAS, POP, PON, and ONU Interface information | FTTX",
+          "status": "QA Testing",
+          "cat": "indeterminate",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-08-30",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5542"
+        },
+        {
+          "key": "DO-5264",
+          "summary": "Cron Job optimization/streamlining  issue.",
+          "status": "To Do",
+          "cat": "new",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-05-10",
+          "updated": "2026-09-07",
+          "due": null,
+          "priority": "Highest",
+          "url": "https://digicontc.atlassian.net/browse/DO-5264"
+        },
+        {
+          "key": "DO-5578",
+          "summary": "Corporate Invoice Payment Auto settlement FIFO basis like wholesale",
+          "status": "To Do",
+          "cat": "new",
+          "assignee": "Saif Ahmed Anik",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-09-14",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5578"
+        },
+        {
+          "key": "DO-5575",
+          "summary": "If a customer is availing KOTHON service, it should be clearly reflected in the customer\u2019s service line view.",
+          "status": "To Do",
+          "cat": "new",
+          "assignee": "Saif Ahmed Anik",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-09-14",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5575"
+        },
+        {
+          "key": "DO-5550",
+          "summary": "Convert all count data (number) into metrics  comma seperated value in MC dashboard",
+          "status": "To Do",
+          "cat": "new",
+          "assignee": "Saif Ahmed Anik",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-08-31",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5550"
+        },
+        {
+          "key": "DO-5359",
+          "summary": "[MC & Associate_Portal]: Client Router login Option from User Profile from Associate Portal and MC system",
+          "status": "To Do",
+          "cat": "new",
+          "assignee": "Hasin Arman",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-06-15",
+          "updated": "2026-08-31",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5359"
+        }
+      ],
+      "doneIssues": [
+        {
+          "key": "DO-5557",
+          "summary": "Balance check should be removed during bulk recharge preview.",
+          "status": "READY FOR DEPLOYMENT",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-09-02",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Highest",
+          "url": "https://digicontc.atlassian.net/browse/DO-5557"
+        },
+        {
+          "key": "DO-5519",
+          "summary": "[Associate_Portal]: Need to add date range filter for Payment Undo Log.",
+          "status": "READY FOR DEPLOYMENT",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-08-19",
+          "updated": "2026-09-14",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5519"
+        },
+        {
+          "key": "DO-5477",
+          "summary": "If radius/pppoe username contain space,realtime graph is not loading from mikrotik",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-07-22",
+          "updated": "2026-08-31",
+          "due": null,
+          "priority": "High",
+          "url": "https://digicontc.atlassian.net/browse/DO-5477"
+        },
+        {
+          "key": "DO-5566",
+          "summary": "Implement Bkash, nagad, SSL Commrz PGW - Retry Posted button",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Saif Ahmed Anik",
+          "fixVersions": [
+            "MC Release v6.18"
+          ],
+          "created": "2026-09-07",
+          "updated": "2026-09-13",
+          "due": null,
+          "priority": "Medium",
+          "url": "https://digicontc.atlassian.net/browse/DO-5566"
+        }
+      ]
+    },
+    {
+      "name": "MC Release v6.17.1",
+      "released": true,
+      "releaseDate": "2026-09-12",
+      "startDate": "2026-09-05",
+      "total": 2,
+      "done": 2,
+      "open": 0,
+      "pct": 100.0,
+      "byStatus": {
+        "Done": 2
+      },
+      "openIssues": [],
+      "doneIssues": [
+        {
+          "key": "DO-5561",
+          "summary": "[MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual MAC Clients (Expired ) from Admin Portal",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "Mahbub Alum Talukder",
+          "fixVersions": [
+            "MC Release v6.17.1"
+          ],
+          "created": "2026-09-07",
+          "updated": "2026-09-13",
+          "due": null,
+          "priority": "Highest",
+          "url": "https://digicontc.atlassian.net/browse/DO-5561"
+        },
+        {
+          "key": "DO-5556",
+          "summary": "Corporate customers service line needs to be updated at the end of the month",
+          "status": "Done",
+          "cat": "done",
+          "assignee": "ABM Shihab Uddin",
+          "fixVersions": [
+            "MC Release v6.17.1"
+          ],
+          "created": "2026-09-01",
+          "updated": "2026-09-13",
+          "due": null,
+          "priority": "Highest",
+          "url": "https://digicontc.atlassian.net/browse/DO-5556"
+        }
+      ]
+    }
+  ],
+  "createdSinceSep7": [
+    {
+      "key": "DO-5579",
+      "summary": "[Test Cases]: Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-09-14",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5579"
+    },
+    {
+      "key": "DO-5578",
+      "summary": "Corporate Invoice Payment Auto settlement FIFO basis like wholesale",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Saif Ahmed Anik",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-09-14",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5578"
+    },
+    {
+      "key": "DO-5576",
+      "summary": "Simple NAS Management System | Exclude the OLT, POP, PON information during NAS creation and updatation",
+      "status": "QA Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-09-14",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5576"
+    },
+    {
+      "key": "DO-5575",
+      "summary": "If a customer is availing KOTHON service, it should be clearly reflected in the customer\u2019s service line view.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Saif Ahmed Anik",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-09-14",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5575"
+    },
+    {
+      "key": "DO-5574",
+      "summary": "Download button not working correctly for OLT/PON sync feature.",
+      "status": "QA Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5574"
+    },
+    {
+      "key": "DO-5573",
+      "summary": "Dropdown not working correctly in OLT/PON sync page.",
+      "status": "READY FOR DEPLOYMENT",
+      "cat": "done",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "High",
+      "url": "https://digicontc.atlassian.net/browse/DO-5573"
+    },
+    {
+      "key": "DO-5572",
+      "summary": "NAS list needs to be colored based on their active/inactive just the way it has been done throughout MC portal.",
+      "status": "READY FOR DEPLOYMENT",
+      "cat": "done",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5572"
+    },
+    {
+      "key": "DO-5571",
+      "summary": "Duplicate sync button needs to be removed.",
+      "status": "READY FOR DEPLOYMENT",
+      "cat": "done",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "High",
+      "url": "https://digicontc.atlassian.net/browse/DO-5571"
+    },
+    {
+      "key": "DO-5570",
+      "summary": "[Test Cases]: OLT/PON Sync in FTTX.",
+      "status": "Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5570"
+    },
+    {
+      "key": "DO-5569",
+      "summary": "[Test Cases] OLT sync",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-10",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5569"
+    },
+    {
+      "key": "DO-5568",
+      "summary": "CR management Portal Test",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-10",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5568"
+    },
+    {
+      "key": "DO-5566",
+      "summary": "Implement Bkash, nagad, SSL Commrz PGW - Retry Posted button",
+      "status": "Done",
+      "cat": "done",
+      "assignee": "Saif Ahmed Anik",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-09-07",
+      "updated": "2026-09-13",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5566"
+    },
+    {
+      "key": "DO-5565",
+      "summary": "There must be a log in Services tab about bundle billable active/inactive.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Saif Ahmed Anik",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-07",
+      "due": null,
+      "priority": "High",
+      "url": "https://digicontc.atlassian.net/browse/DO-5565"
+    },
+    {
+      "key": "DO-5564",
+      "summary": "[Test Case] Cron Job optimization/streamlining  issue.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-07",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5564"
+    },
+    {
+      "key": "DO-5563",
+      "summary": "[Test Case][MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual Clients (Expired ) from Admin Portal",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-08",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5563"
+    },
+    {
+      "key": "DO-5561",
+      "summary": "[MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual MAC Clients (Expired ) from Admin Portal",
+      "status": "Done",
+      "cat": "done",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [
+        "MC Release v6.17.1"
+      ],
+      "created": "2026-09-07",
+      "updated": "2026-09-13",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5561"
+    }
+  ],
+  "unversionedOpenUpdatedSinceSep7": [
+    {
+      "key": "DO-5579",
+      "summary": "[Test Cases]: Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-09-14",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5579"
+    },
+    {
+      "key": "DO-5570",
+      "summary": "[Test Cases]: OLT/PON Sync in FTTX.",
+      "status": "Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5570"
+    },
+    {
+      "key": "DO-5574",
+      "summary": "Download button not working correctly for OLT/PON sync feature.",
+      "status": "QA Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5574"
+    },
+    {
+      "key": "DO-5569",
+      "summary": "[Test Cases] OLT sync",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-10",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5569"
+    },
+    {
+      "key": "DO-5568",
+      "summary": "CR management Portal Test",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-10",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5568"
+    },
+    {
+      "key": "DO-5563",
+      "summary": "[Test Case][MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual Clients (Expired ) from Admin Portal",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-08",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5563"
+    },
+    {
+      "key": "DO-5565",
+      "summary": "There must be a log in Services tab about bundle billable active/inactive.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Saif Ahmed Anik",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-07",
+      "due": null,
+      "priority": "High",
+      "url": "https://digicontc.atlassian.net/browse/DO-5565"
+    },
+    {
+      "key": "DO-5564",
+      "summary": "[Test Case] Cron Job optimization/streamlining  issue.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-07",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5564"
+    }
+  ],
+  "keywordOpen": [
+    {
+      "key": "DO-5579",
+      "summary": "[Test Cases]: Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-09-14",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5579"
+    },
+    {
+      "key": "DO-5570",
+      "summary": "[Test Cases]: OLT/PON Sync in FTTX.",
+      "status": "Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5570"
+    },
+    {
+      "key": "DO-5548",
+      "summary": "Dynamic OLT,ONU realtime data mapping throughout the system instead of old dammy models",
+      "status": "QA Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-08-30",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "High",
+      "url": "https://digicontc.atlassian.net/browse/DO-5548"
+    },
+    {
+      "key": "DO-5576",
+      "summary": "Simple NAS Management System | Exclude the OLT, POP, PON information during NAS creation and updatation",
+      "status": "QA Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-09-14",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5576"
+    },
+    {
+      "key": "DO-5546",
+      "summary": "Summary simple & consolidated report for associate portal.",
+      "status": "QA Testing",
+      "cat": "indeterminate",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-08-30",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5546"
+    },
+    {
+      "key": "DO-5574",
+      "summary": "Download button not working correctly for OLT/PON sync feature.",
+      "status": "QA Testing",
+      "cat": "indeterminate",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-14",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5574"
+    },
+    {
+      "key": "DO-5569",
+      "summary": "[Test Cases] OLT sync",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "ABM Shihab Uddin",
+      "fixVersions": [],
+      "created": "2026-09-10",
+      "updated": "2026-09-10",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5569"
+    },
+    {
+      "key": "DO-5563",
+      "summary": "[Test Case][MAC Based] Emergency Balance for 3 days / Grace Period Option for Individual Clients (Expired ) from Admin Portal",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-08",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5563"
+    },
+    {
+      "key": "DO-5264",
+      "summary": "Cron Job optimization/streamlining  issue.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-05-10",
+      "updated": "2026-09-07",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5264"
+    },
+    {
+      "key": "DO-5564",
+      "summary": "[Test Case] Cron Job optimization/streamlining  issue.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-09-07",
+      "updated": "2026-09-07",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5564"
+    },
+    {
+      "key": "DO-5359",
+      "summary": "[MC & Associate_Portal]: Client Router login Option from User Profile from Associate Portal and MC system",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Hasin Arman",
+      "fixVersions": [
+        "MC Release v6.18"
+      ],
+      "created": "2026-06-15",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5359"
+    },
+    {
+      "key": "DO-5357",
+      "summary": "[MC] Active Users report Automation: Input option of NTTN BW Utilization data associate with Portal wise active users report.",
+      "status": "Review",
+      "cat": "indeterminate",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-06-15",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "High",
+      "url": "https://digicontc.atlassian.net/browse/DO-5357"
+    },
+    {
+      "key": "DO-5233",
+      "summary": "[MAC_Agreement]: Need to incorporate the feature of separation child Associate from Parent Agreement and Layer shifting facility.",
+      "status": "Review",
+      "cat": "indeterminate",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-04-20",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5233"
+    },
+    {
+      "key": "DO-5000",
+      "summary": "[MAC_Associate_Summary_List] create an option to filter out inactive reseller in MAC Associate summary report from MC",
+      "status": "Review",
+      "cat": "indeterminate",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2025-07-23",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Highest",
+      "url": "https://digicontc.atlassian.net/browse/DO-5000"
+    },
+    {
+      "key": "DO-5554",
+      "summary": "Associate Mobile App",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-08-31",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5554"
+    },
+    {
+      "key": "DO-5518",
+      "summary": "[Associate_Portal]: \"Customer Payment\" should be \"Self Recharge\" in particular dropdown in master wallet.",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-08-19",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5518"
+    },
+    {
+      "key": "DO-5553",
+      "summary": "MiME Connect System Maintenance",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-08-31",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5553"
+    },
+    {
+      "key": "DO-5552",
+      "summary": "MiME Connect System Improvement",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-08-31",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5552"
+    },
+    {
+      "key": "DO-5551",
+      "summary": "MiME Connect CR Enhacement",
+      "status": "To Do",
+      "cat": "new",
+      "assignee": "Mahbub Alum Talukder",
+      "fixVersions": [],
+      "created": "2026-08-31",
+      "updated": "2026-08-31",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5551"
+    },
+    {
+      "key": "DO-5452",
+      "summary": "[Associate_App]: All Customer's related count should be clickable. ",
+      "status": "Pending",
+      "cat": "new",
+      "assignee": "Md Zahid Hassan",
+      "fixVersions": [],
+      "created": "2026-07-06",
+      "updated": "2026-07-09",
+      "due": null,
+      "priority": "Medium",
+      "url": "https://digicontc.atlassian.net/browse/DO-5452"
+    }
+  ]
+}

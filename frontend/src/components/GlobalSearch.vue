@@ -1,12 +1,14 @@
 <template>
-  <div class="search-wrap">
+  <div class="search-wrap" :class="{ 'search-expanded': expanded }">
     <label class="search-field">
       <i class="ti ti-search"></i>
       <input
+        ref="inputRef"
         v-model="query"
         type="search"
-        placeholder="Search messages, notes, tasks…"
-        @focus="showResults = true"
+        :placeholder="expanded ? 'Search messages, notes, tasks…' : 'Search…'"
+        @focus="onFocus"
+        @blur="onBlur"
         @keydown.escape="close"
         @keydown.enter.prevent="runSearch"
       />
@@ -20,6 +22,7 @@
         v-for="hit in results"
         :key="`${hit.type}-${hit.id}`"
         class="search-hit"
+        @mousedown.prevent
         @click="openHit(hit)"
       >
         <span class="hit-type">{{ typeLabel(hit.type) }}</span>
@@ -31,7 +34,7 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '@/api/client'
 
@@ -40,7 +43,10 @@ const query = ref('')
 const results = ref([])
 const loading = ref(false)
 const showResults = ref(false)
+const expanded = ref(false)
+const inputRef = ref(null)
 let debounceTimer = null
+let blurTimer = null
 
 watch(query, (q) => {
   clearTimeout(debounceTimer)
@@ -55,6 +61,7 @@ onMounted(() => document.addEventListener('click', onDocClick))
 onUnmounted(() => {
   document.removeEventListener('click', onDocClick)
   clearTimeout(debounceTimer)
+  clearTimeout(blurTimer)
 })
 
 function onDocClick(e) {
@@ -81,8 +88,25 @@ function openHit(hit) {
   if (hit.route) router.push(hit.route)
 }
 
+function onFocus() {
+  expanded.value = true
+  showResults.value = true
+}
+
+function onBlur() {
+  blurTimer = setTimeout(() => {
+    if (!showResults.value && !query.value.trim()) {
+      expanded.value = false
+    }
+  }, 200)
+}
+
 function close() {
   showResults.value = false
+  expanded.value = false
+  query.value = ''
+  results.value = []
+  nextTick(() => inputRef.value?.blur())
 }
 
 function typeLabel(type) {
@@ -99,7 +123,12 @@ function typeLabel(type) {
 </script>
 
 <style scoped>
-.search-wrap { position: relative; min-width: 260px; }
+.search-wrap {
+  position: relative;
+  min-width: 260px;
+  max-width: 100%;
+}
+
 .search-field {
   display: flex;
   align-items: center;
@@ -108,6 +137,7 @@ function typeLabel(type) {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.35rem 0.65rem;
+  min-height: 2.25rem;
 }
 .search-field input {
   border: none;
@@ -164,5 +194,79 @@ function typeLabel(type) {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .search-wrap {
+    min-width: 0;
+    width: 2.5rem;
+    flex: 0 0 2.5rem;
+  }
+
+  .search-wrap:not(.search-expanded) .search-field {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .search-wrap:not(.search-expanded) .search-field input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+    opacity: 0;
+  }
+
+  .search-wrap:not(.search-expanded) .search-field i {
+    margin: 0;
+    font-size: 1.15rem;
+    pointer-events: none;
+  }
+
+  .search-wrap.search-expanded {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: calc(0.5rem + env(safe-area-inset-top, 0px));
+    z-index: 60;
+    width: auto;
+    max-width: none;
+    flex: none;
+  }
+
+  .search-wrap.search-expanded .search-field {
+    width: 100%;
+    height: auto;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.65rem;
+    cursor: text;
+  }
+
+  .search-wrap.search-expanded .search-field input {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    opacity: 1;
+    font-size: 1rem;
+  }
+
+  .search-wrap.search-expanded .search-dropdown {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: calc(3.25rem + env(safe-area-inset-top, 0px));
+    max-height: 60dvh;
+    z-index: 70;
+  }
 }
 </style>

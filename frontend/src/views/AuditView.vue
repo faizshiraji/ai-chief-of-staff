@@ -41,6 +41,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import api from '@/api/client'
+import { formatDateTime } from '@/utils/datetime'
 
 const loading = ref(false)
 const events = ref([])
@@ -61,8 +62,7 @@ async function load() {
 }
 
 function formatTime(iso) {
-  if (!iso) return ''
-  return new Date(iso).toLocaleString()
+  return formatDateTime(iso) || ''
 }
 </script>
 

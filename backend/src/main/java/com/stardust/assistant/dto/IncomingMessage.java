@@ -13,5 +13,13 @@ public class IncomingMessage {
     private String content;
     private String rawId;
     private boolean hasMedia;
+    private String chatId;
+    private Boolean isGroup;
     private LocalDateTime receivedAt;
+    /** INBOX | SENT — email only */
+    private String folder;
+    /** INBOUND | OUTBOUND — email only */
+    private String direction;
+    /** Comma-separated lowercase To addresses — email only */
+    private String toEmails;
 }

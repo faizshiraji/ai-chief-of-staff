@@ -1,5 +1,7 @@
 <template>
-  <div class="app-shell">
+  <div class="app-shell" :class="{ 'nav-open': mobileNavOpen }">
+    <div class="sidebar-backdrop" aria-hidden="true" @click="closeNav" />
+
     <aside class="sidebar">
       <div class="brand">
         <i class="ti ti-brain"></i>
@@ -7,46 +9,35 @@
           <div class="brand-title">Chief of Staff</div>
           <div class="brand-sub">Stardust Telecom</div>
         </div>
+        <button type="button" class="sidebar-close mobile-only" aria-label="Close menu" @click="closeNav">
+          <i class="ti ti-x"></i>
+        </button>
       </div>
 
       <nav class="nav">
-        <RouterLink to="/action-center" class="nav-link">
-          <i class="ti ti-layout-dashboard"></i> Action Center
-        </RouterLink>
-        <RouterLink to="/inbox" class="nav-link">
-          <i class="ti ti-inbox"></i> Inbox
-          <span v-if="store.pendingCount" class="badge">{{ store.pendingCount }}</span>
-        </RouterLink>
-        <RouterLink to="/tasks" class="nav-link">
-          <i class="ti ti-checklist"></i> Tasks
-        </RouterLink>
-        <RouterLink to="/outbox" class="nav-link">
-          <i class="ti ti-send"></i> Outbox
-        </RouterLink>
-        <RouterLink to="/contacts" class="nav-link">
-          <i class="ti ti-address-book"></i> Contacts
-        </RouterLink>
-        <RouterLink to="/notes" class="nav-link">
-          <i class="ti ti-notebook"></i> Notes
-        </RouterLink>
-        <RouterLink to="/calendar" class="nav-link">
-          <i class="ti ti-calendar"></i> Calendar
-        </RouterLink>
-        <RouterLink to="/analytics" class="nav-link">
-          <i class="ti ti-chart-bar"></i> Analytics
-        </RouterLink>
-        <RouterLink to="/audit" class="nav-link">
-          <i class="ti ti-history"></i> Audit Log
-        </RouterLink>
-        <RouterLink to="/batch" class="nav-link">
-          <i class="ti ti-stack-2"></i> Batch
-        </RouterLink>
-        <RouterLink to="/connections" class="nav-link">
-          <i class="ti ti-plug-connected"></i> Connections
-        </RouterLink>
-        <RouterLink to="/profile" class="nav-link">
-          <i class="ti ti-user-cog"></i> Profile
-        </RouterLink>
+        <template v-for="item in navItems" :key="item.to">
+          <RouterLink
+            :to="item.to"
+            class="nav-link"
+            :class="{ active: isNavActive(item) }"
+            @click="onNavClick(item, $event)"
+          >
+            <i :class="`ti ${item.icon}`"></i> {{ item.label }}
+            <span v-if="item.badge?.()" class="badge">{{ item.badge() }}</span>
+            <i v-if="item.children" class="ti ti-chevron-down nav-chevron" :class="{ open: isGroupOpen(item) }"></i>
+          </RouterLink>
+          <div v-if="item.children && isGroupOpen(item)" class="nav-children">
+            <RouterLink
+              v-for="child in item.children"
+              :key="child.to"
+              :to="child.to"
+              class="nav-link nav-child"
+              @click="closeNav"
+            >
+              <i :class="`ti ${child.icon}`"></i> {{ child.label }}
+            </RouterLink>
+          </div>
+        </template>
       </nav>
 
       <div class="sidebar-footer">
@@ -66,16 +57,20 @@
 
     <main class="main">
       <header class="topbar">
+        <button type="button" class="mobile-menu-btn mobile-only" aria-label="Open menu" @click="openNav">
+          <i class="ti ti-menu-2"></i>
+        </button>
         <h1>{{ route.meta.title }}</h1>
         <div class="topbar-actions">
           <GlobalSearch />
-          <button type="button" class="btn-capture" @click="captureOpen = true">
-            <i class="ti ti-bolt"></i> Capture
+          <button type="button" class="btn-capture" @click="captureOpen = true" title="Quick capture">
+            <i class="ti ti-bolt"></i>
+            <span class="capture-label">Capture</span>
           </button>
-          <span class="health-pill" :class="store.health.status === 'UP' ? 'ok' : 'err'">
+          <span class="health-pill desktop-only" :class="store.health.status === 'UP' ? 'ok' : 'err'">
             {{ store.health.status || '…' }}
           </span>
-          <a :href="swaggerUrl" target="_blank" class="link-btn">
+          <a :href="swaggerUrl" target="_blank" class="link-btn desktop-only">
             <i class="ti ti-api"></i> Swagger
           </a>
         </div>
@@ -85,12 +80,30 @@
       </section>
     </main>
 
+    <nav class="bottom-nav mobile-only" aria-label="Main navigation">
+      <RouterLink
+        v-for="tab in bottomTabs"
+        :key="tab.to"
+        :to="tab.to"
+        class="bottom-nav-link"
+        :class="{ active: isActiveTab(tab.to) }"
+      >
+        <i :class="`ti ${tab.icon}`"></i>
+        <span>{{ tab.label }}</span>
+        <span v-if="tab.badge?.()" class="nav-badge">{{ tab.badge() }}</span>
+      </RouterLink>
+      <button type="button" class="bottom-nav-link" :class="{ active: mobileNavOpen }" @click="toggleNav">
+        <i class="ti ti-dots"></i>
+        <span>More</span>
+      </button>
+    </nav>
+
     <QuickCapturePanel :open="captureOpen" @close="captureOpen = false" @created="onCaptured" />
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAssistantStore } from '@/stores/assistantStore'
 import { useAuthStore } from '@/stores/authStore'
@@ -104,8 +117,80 @@ const router = useRouter()
 const store = useAssistantStore()
 const auth = useAuthStore()
 const captureOpen = ref(false)
+const mobileNavOpen = ref(false)
 
 const swaggerUrl = computed(() => getSwaggerUrl())
+
+const navItems = [
+  { to: '/action-center', icon: 'ti-layout-dashboard', label: 'Action Center' },
+  { to: '/inbox', icon: 'ti-inbox', label: 'Inbox', badge: () => store.pendingCount || null },
+  { to: '/tasks', icon: 'ti-checklist', label: 'Tasks' },
+  {
+    to: '/jira/issues',
+    icon: 'ti-brand-jira',
+    label: 'Jira',
+    children: [
+      { to: '/jira/issues', icon: 'ti-list', label: 'Issues' },
+      { to: '/jira/done', icon: 'ti-chart-bar', label: 'Done chart' },
+      { to: '/jira/weekly', icon: 'ti-report-analytics', label: 'Weekly report' },
+      { to: '/jira/person', icon: 'ti-user', label: 'Person projects' }
+    ]
+  },
+  { to: '/outbox', icon: 'ti-send', label: 'Outbox' },
+  { to: '/contacts', icon: 'ti-address-book', label: 'Contacts' },
+  { to: '/notes', icon: 'ti-notebook', label: 'Notes' },
+  { to: '/calendar', icon: 'ti-calendar', label: 'Calendar' },
+  { to: '/analytics', icon: 'ti-chart-bar', label: 'Analytics' },
+  { to: '/audit', icon: 'ti-history', label: 'Audit Log' },
+  { to: '/batch', icon: 'ti-stack-2', label: 'Batch' },
+  { to: '/register', icon: 'ti-clipboard-list', label: 'Register' },
+  { to: '/connections', icon: 'ti-plug-connected', label: 'Connections' },
+  { to: '/profile', icon: 'ti-user-cog', label: 'Profile' }
+]
+
+const bottomTabs = [
+  { to: '/action-center', icon: 'ti-layout-dashboard', label: 'Home' },
+  { to: '/inbox', icon: 'ti-inbox', label: 'Inbox', badge: () => store.pendingCount || null },
+  { to: '/tasks', icon: 'ti-checklist', label: 'Tasks' },
+  { to: '/calendar', icon: 'ti-calendar', label: 'Calendar' }
+]
+
+function isActiveTab(path) {
+  return route.path === path || route.path.startsWith(path + '/')
+}
+
+function isNavActive(item) {
+  if (item.children) return route.path.startsWith('/jira')
+  return route.path === item.to || route.path.startsWith(item.to + '/')
+}
+
+function isGroupOpen(item) {
+  return !!item.children && route.path.startsWith('/jira')
+}
+
+function onNavClick(item, event) {
+  if (item.children) {
+    // Parent goes to first child; keep sidebar open briefly handled by route watch
+  }
+  closeNav()
+}
+
+function openNav() {
+  mobileNavOpen.value = true
+  document.body.style.overflow = 'hidden'
+}
+
+function closeNav() {
+  mobileNavOpen.value = false
+  document.body.style.overflow = ''
+}
+
+function toggleNav() {
+  if (mobileNavOpen.value) closeNav()
+  else openNav()
+}
+
+watch(() => route.path, closeNav)
 
 onMounted(() => {
   store.bootstrap()
@@ -114,9 +199,11 @@ onMounted(() => {
 
 onUnmounted(() => {
   store.disconnectWebSocket()
+  document.body.style.overflow = ''
 })
 
 function handleLogout() {
+  closeNav()
   store.disconnectWebSocket()
   auth.logout()
   router.push('/login')
@@ -131,6 +218,27 @@ function onCaptured(result) {
 </script>
 
 <style scoped>
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar-close {
+  display: none;
+  margin-left: auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e7ff;
+  font-size: 1.1rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 .user-row {
   display: flex;
   align-items: center;
@@ -174,6 +282,9 @@ function onCaptured(result) {
   color: #4338ca;
   padding: 0.35rem 0.7rem;
   font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 .btn-capture:hover { background: #e0e7ff; }
 </style>

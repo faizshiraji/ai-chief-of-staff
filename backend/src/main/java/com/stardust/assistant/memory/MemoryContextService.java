@@ -23,8 +23,14 @@ public class MemoryContextService {
     private final AppCacheService cache;
 
     public String buildDynamicContext(Contact sender, Long messageRecordId, String messageSource) {
+        return buildDynamicContext(sender, recordIdSenderName(sender), messageRecordId, messageSource);
+    }
+
+    public String buildDynamicContext(Contact sender, String senderDisplayName,
+                                      Long messageRecordId, String messageSource) {
         Long contactId = sender != null ? sender.getId() : null;
-        String cacheKey = "context:dynamic:" + (contactId != null ? contactId : "none")
+        String nameKey = senderDisplayName != null ? senderDisplayName.trim().toLowerCase() : "none";
+        String cacheKey = "context:dynamic:" + (contactId != null ? contactId : nameKey)
             + ":" + (messageRecordId != null ? messageRecordId : "0");
 
         return cache.get(cacheKey).orElseGet(() -> {
@@ -35,7 +41,8 @@ public class MemoryContextService {
                 sb.append(memoryBrief).append("\n\n");
             }
 
-            String liveContext = analysisContextService.buildContext(sender, messageRecordId, messageSource);
+            String liveContext = analysisContextService.buildContext(
+                sender, senderDisplayName, messageRecordId, messageSource);
             if (!liveContext.isBlank()) {
                 sb.append(liveContext.trim()).append("\n");
             }
@@ -46,6 +53,10 @@ public class MemoryContextService {
             }
             return result;
         });
+    }
+
+    private static String recordIdSenderName(Contact sender) {
+        return sender != null ? sender.getName() : null;
     }
 
     public String buildCachedUserProfileBlock() {

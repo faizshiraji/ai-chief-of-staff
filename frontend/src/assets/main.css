@@ -60,7 +60,26 @@ a:hover { text-decoration: underline; }
   transition: background 0.15s;
 }
 .nav-link:hover { background: rgba(255,255,255,0.08); text-decoration: none; }
-.nav-link.router-link-active { background: rgba(255,255,255,0.15); color: #fff; font-weight: 600; }
+.nav-link.router-link-active,
+.nav-link.active { background: rgba(255,255,255,0.15); color: #fff; font-weight: 600; }
+.nav-chevron {
+  margin-left: auto;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  transition: transform 0.15s;
+}
+.nav-chevron.open { transform: rotate(180deg); }
+.nav-children {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.15rem 0 0.35rem 0.85rem;
+}
+.nav-link.nav-child {
+  font-size: 0.84rem;
+  padding: 0.45rem 0.75rem;
+  color: #a5b4fc;
+}
 .badge {
   margin-left: auto;
   background: #ef4444;
@@ -84,12 +103,13 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   padding: 1rem 1.5rem;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
-.topbar h1 { margin: 0; font-size: 1.25rem; }
-.topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+.topbar h1 { margin: 0; font-size: 1.25rem; flex: 1; min-width: 0; }
+.topbar-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
 .health-pill {
   font-size: 0.75rem;
   font-weight: 600;
@@ -136,3 +156,20 @@ button {
 .btn-dismiss:hover { color: #ef4444; }
 
 a.btn-outline { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+@media print {
+  .no-print,
+  .sidebar,
+  .sidebar-backdrop,
+  .mobile-topbar,
+  .jira-subnav {
+    display: none !important;
+  }
+  .app-shell {
+    display: block;
+  }
+  .content {
+    padding: 0;
+    overflow: visible;
+  }
+}

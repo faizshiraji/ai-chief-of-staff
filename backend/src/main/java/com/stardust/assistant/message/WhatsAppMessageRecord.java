@@ -32,6 +32,11 @@ public class WhatsAppMessageRecord {
     private int wordCount;
     private boolean hasMedia;
 
+    @Column(length = 128)
+    private String chatId;
+
+    private Boolean isGroup;
+
     private LocalDateTime receivedAt;
     private LocalDateTime ingestedAt;
     private LocalDateTime analyzedAt;
@@ -72,6 +77,12 @@ public class WhatsAppMessageRecord {
 
     private String analysisStatus;
 
+    @Column(length = 500)
+    private String lastError;
+
+    @Column(length = 80)
+    private String projectHint;
+
     private String senderMatchReason;
 
     @Column(columnDefinition = "TEXT")
@@ -79,4 +90,23 @@ public class WhatsAppMessageRecord {
 
     @Column(columnDefinition = "TEXT")
     private String fullAnalysisJson;
+
+    /** Phase 7 routing attribution */
+    @Column(length = 12)
+    private String routedTo;
+
+    @Column(length = 20)
+    private String mlUrgency;
+
+    @Column(length = 30)
+    private String mlAction;
+
+    @Column(precision = 4, scale = 3)
+    private BigDecimal mlConfidence;
+
+    @Column(length = 40)
+    private String mlModelVersion;
+
+    @Column(length = 40)
+    private String skipReason;
 }

@@ -15,15 +15,16 @@
           <i class="ti ti-search"></i>
           <input v-model="q" type="search" placeholder="Search notes…" />
         </label>
-        <label class="filter-field">
-          <span>Contact</span>
-          <select v-model="contactId">
-            <option value="all">All contacts</option>
-            <option v-for="c in sortedContacts" :key="c.id" :value="String(c.id)">
-              {{ c.name }} (P{{ c.priority }})
-            </option>
-          </select>
-        </label>
+        <div class="filter-contact">
+          <ContactSearchSelect
+            v-model="filterContactId"
+            :contacts="sortedContacts"
+            label="Contact"
+            placeholder="Search to filter by contact…"
+            none-label="All contacts"
+            :show-all-on-focus="true"
+          />
+        </div>
         <button v-if="hasFilters" type="button" class="btn-clear" @click="clearFilters">
           <i class="ti ti-filter-off"></i> Clear
         </button>
@@ -48,6 +49,9 @@
             <span class="pill">
               <i class="ti ti-calendar"></i> {{ formatTime(n.createdAt) }}
             </span>
+            <button class="btn-icon" title="Edit note" @click="openEdit(n)">
+              <i class="ti ti-edit"></i>
+            </button>
             <button class="btn-icon danger" title="Delete note" @click="removeNote(n.id)">
               <i class="ti ti-trash"></i>
             </button>
@@ -77,17 +81,15 @@
 
     <div v-if="showModal" class="modal-backdrop" @click.self="showModal = false">
       <div class="modal">
-        <h2>New note</h2>
-        <form @submit.prevent="create">
-          <label>
-            <span>Attach to contact (optional)</span>
-            <select v-model="form.contactId">
-              <option :value="null">None</option>
-              <option v-for="c in sortedContacts" :key="c.id" :value="c.id">
-                {{ c.name }} (P{{ c.priority }})
-              </option>
-            </select>
-          </label>
+        <h2>{{ editingId ? 'Edit note' : 'New note' }}</h2>
+        <form @submit.prevent="save">
+          <ContactSearchSelect
+            v-model="form.contactId"
+            :contacts="sortedContacts"
+            label="Attach to contact (optional)"
+            placeholder="Search name, role, email, phone…"
+            :show-all-on-focus="true"
+          />
           <label><span>Title (optional)</span><input v-model="form.title" placeholder="Meeting with client…" /></label>
           <label>
             <span>Instructions / meeting discussion *</span>
@@ -107,6 +109,9 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import api from '@/api/client'
 import { useAssistantStore } from '@/stores/assistantStore'
+import { formatDateTime } from '@/utils/datetime'
+import ContactSearchSelect from '@/components/ContactSearchSelect.vue'
+import { contactOptionLabel } from '@/utils/contactLabels'
 
 const store = useAssistantStore()
 
@@ -114,13 +119,14 @@ const loading = ref(false)
 const notes = ref([])
 
 const q = ref('')
-const contactId = ref('all')
+const filterContactId = ref(null)
 
 const page = ref(1)
 const pageSize = ref(25)
 const totalPages = computed(() => Math.max(1, Math.ceil(filteredNotes.value.length / pageSize.value)))
 
 const showModal = ref(false)
+const editingId = ref(null)
 const form = reactive({
   contactId: null,
   title: '',
@@ -131,12 +137,12 @@ const sortedContacts = computed(() =>
   [...store.contacts].sort((a, b) => (a.name || '').localeCompare(b.name || ''))
 )
 
-const hasFilters = computed(() => q.value.trim() !== '' || contactId.value !== 'all')
+const hasFilters = computed(() => q.value.trim() !== '' || filterContactId.value != null)
 
 const filteredNotes = computed(() => {
   const query = q.value.trim().toLowerCase()
   return notes.value.filter(n => {
-    if (contactId.value !== 'all' && String(n.contactId || '') !== contactId.value) return false
+    if (filterContactId.value != null && n.contactId !== filterContactId.value) return false
     if (!query) return true
     const hay = `${n.title || ''} ${n.content || ''}`.toLowerCase()
     return hay.includes(query)
@@ -163,31 +169,36 @@ const visiblePages = computed(() => {
   return pages
 })
 
-watch([q, contactId, pageSize], () => { page.value = 1 })
+watch([q, filterContactId, pageSize], () => { page.value = 1 })
 watch(filteredNotes, () => { if (page.value > totalPages.value) page.value = totalPages.value })
 
 function clearFilters() {
   q.value = ''
-  contactId.value = 'all'
+  filterContactId.value = null
 }
 
 function contactName(id) {
-  return store.contacts.find(c => c.id === id)?.name || `#${id}`
+  const c = store.contacts.find(c => c.id === id)
+  return c ? contactOptionLabel(c) : `#${id}`
 }
 
 function formatTime(iso) {
-  if (!iso) return '—'
-  try {
-    return new Date(iso).toLocaleString()
-  } catch {
-    return iso
-  }
+  return formatDateTime(iso)
 }
 
 function openCreate() {
+  editingId.value = null
   form.contactId = null
   form.title = ''
   form.content = ''
+  showModal.value = true
+}
+
+function openEdit(note) {
+  editingId.value = note.id
+  form.contactId = note.contactId || null
+  form.title = note.title || ''
+  form.content = note.content || ''
   showModal.value = true
 }
 
@@ -202,15 +213,22 @@ async function load() {
   }
 }
 
-async function create() {
+async function save() {
   const payload = {
     contactId: form.contactId,
     title: form.title || null,
     content: form.content
   }
-  const res = await api.post('/api/notes', payload)
-  notes.value.unshift(res.data)
+  if (editingId.value) {
+    const res = await api.put(`/api/notes/${editingId.value}`, payload)
+    const idx = notes.value.findIndex(n => n.id === editingId.value)
+    if (idx >= 0) notes.value[idx] = res.data
+  } else {
+    const res = await api.post('/api/notes', payload)
+    notes.value.unshift(res.data)
+  }
   showModal.value = false
+  editingId.value = null
 }
 
 async function removeNote(id) {
@@ -248,15 +266,7 @@ onMounted(load)
 .search-field i { color: var(--muted); font-size: 1rem; }
 .search-field input { flex: 1; border: none; background: transparent; font-family: inherit; font-size: 0.875rem; outline: none; }
 .filter-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem; color: var(--muted); }
-.filter-field select {
-  padding: 0.45rem 0.55rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 0.85rem;
-  background: #fff;
-  min-width: 180px;
-}
+.filter-contact { flex: 0 1 260px; min-width: 200px; }
 .btn-clear { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.45rem 0.75rem; font-size: 0.8rem; }
 .btn-clear:hover { color: var(--text); background: var(--bg); }
 .filter-summary { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--muted); }
